@@ -7,7 +7,11 @@
  */
 window.BLOG_CONFIG = {
   mode: 'auto',               // 'auto' | 'local' | 'remote'（auto：本地文件预览用 local，经后端访问自动用 remote）
-  apiBase: '',                // 同源部署留空；前后端分离时填 'https://api.example.com'
+  // Cloudflare 主站同源运行。GitHub Pages 作为静态镜像时，把需要后端的
+  // 功能（网易云登录、歌单、文章管理等）转到同一个 Worker API。
+  apiBase: (typeof location !== 'undefined' && /(^|\.)github\.io$/i.test(location.hostname))
+    ? 'https://frud-blog.marathon-radar.workers.dev'
+    : '',
   fallbackToLocal: true,      // 远程接口失败时是否使用本地内容
   overridesUrl: '/api/blog/config', // 启动时从后端读取音乐模式等配置（本地文件预览时自动跳过）
 

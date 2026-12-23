@@ -12,7 +12,11 @@ type BlogContent = Record<string, any>;
 const jsonHeaders = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'no-store',
-  'Access-Control-Allow-Origin': '*',
+  // GitHub Pages is the public static mirror. Reflecting this one trusted
+  // origin keeps credentialed requests valid while the main Worker remains
+  // same-origin.
+  'Access-Control-Allow-Origin': 'https://chenshung.github.io',
+  'Access-Control-Allow-Credentials': 'true',
   'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 };
@@ -50,7 +54,7 @@ function readCookie(request: Request, name: string): string {
 }
 
 function setMusicSidCookie(sid: string, maxAge = MUSIC_SESSION_TTL): string {
-  return `${MUSIC_COOKIE_NAME}=${encodeURIComponent(sid)}; Path=/; Max-Age=${maxAge}; HttpOnly; SameSite=Lax`;
+  return `${MUSIC_COOKIE_NAME}=${encodeURIComponent(sid)}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=None`;
 }
 
 function extractSetCookie(response: Response): string {
