@@ -1,0 +1,13 @@
+name = "frud-blog"
+main = "worker.ts"
+compatibility_date = "2026-12-23"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "BLOG_DATA"
+id = "e0139db1806f4667814adcfefd5bd239"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"

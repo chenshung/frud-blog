@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文章详情 · Frud Blog</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="glass.css?v=glass2">
+<link rel="stylesheet" href="calm-dark.css?v=calm3">
+<style>
+.post-detail{max-width:860px;margin:0 auto;padding:54px 24px 120px;position:relative;z-index:2}
+.post-detail .back{display:inline-block;color:var(--muted);text-decoration:none;font-size:13px;margin-bottom:26px}
+.post-detail .back:hover{color:var(--accent-deep)}
+.post-detail h1{font-family:'Noto Serif SC',serif;font-size:34px;line-height:1.5;margin:0 0 14px}
+.post-detail .meta{font-size:12px;color:var(--muted);display:flex;gap:18px;margin-bottom:26px;flex-wrap:wrap}
+.post-detail .meta .tags{color:var(--accent-deep)}
+.post-detail .cover{width:100%;max-height:360px;object-fit:cover;border-radius:18px;box-shadow:var(--shadow);margin-bottom:28px}
+.post-detail .body{font-family:'Noto Serif SC',serif;font-size:16px;line-height:2.1;color:var(--ink-soft)}
+.post-detail .body p{margin:0 0 18px}
+.post-tools{display:flex;gap:12px;margin-top:38px;padding-top:22px;border-top:1px dashed var(--line)}
+.post-tools a{text-decoration:none;font-size:13px;padding:10px 18px;border-radius:12px;background:rgba(255,255,255,.6);border:1px solid var(--line);color:var(--ink)}
+.post-tools .edit{background:var(--violet);border-color:var(--violet);color:#fff}
+</style>
+</head>
+<body>
+<div class="paper-watermark" aria-hidden="true">Frud's Blog&nbsp;&nbsp;Frud's Blog</div>
+<div class="petals" id="petals" aria-hidden="true"></div>
+<header class="nav"><div class="nav-inner">
+  <a class="logo" href="index.html">Frud <span>🐾</span> Blog</a>
+  <nav class="nav-links"><a href="index.html">返回首页</a><a href="admin.html">编辑后台</a></nav>
+</div></header>
+<main class="post-detail" id="detail">正在加载文章...</main>
+<script src="config.js"></script>
+<script src="data/content.js"></script>
+<script src="js/api.js"></script>
+<script>
+(function(){
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const api = new window.BlogAPI(window.BLOG_CONFIG);
+  const id = new URLSearchParams(location.search).get('id') || '';
+  const box = document.getElementById('detail');
+  api.loadContent().then(content => {
+    const post = (content.posts || []).find(p => p.id === id || p.slug === id);
+    if (!post) { box.innerHTML = '<h1>文章不存在</h1><a class="back" href="index.html">← 返回首页</a>'; return; }
+    const body = (post.body || post.desc || '').split(/\n+/).map(p => '<p>' + esc(p) + '</p>').join('');
+    document.title = post.title + ' · Frud Blog';
+    box.innerHTML = `
+      <a class="back" href="index.html#home">← 返回首页</a>
+      <h1>${esc(post.title)}</h1>
+      <div class="meta"><span>${esc(post.date)}</span><span>◉ ${esc(post.views)}</span><span class="tags">${esc((post.tags || []).join(' / '))}</span></div>
+      ${post.cover ? `<img class="cover" src="${esc(post.cover)}" alt="${esc(post.title)}">` : ''}
+      <div class="body">${body}</div>
+      <div class="post-tools">
+        <a href="index.html#home">← 全部文章</a>
+        <a class="edit" href="admin.html?tab=posts&id=${encodeURIComponent(post.id)}">✎ 编辑这篇文章</a>
+      </div>`;
+  });
+})();
+</script>
+</body>
+</html>

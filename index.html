@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frud Blog · Never Say Never</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="styles.css?v=radar3">
+<link rel="stylesheet" href="intro.css?v=docs1">
+<link rel="stylesheet" href="workbench.css?v=3">
+<link rel="stylesheet" href="home.css?v=widgets8">
+<link rel="stylesheet" href="inspiration.css?v=2">
+<link rel="stylesheet" href="glass.css?v=glass2">
+<link rel="stylesheet" href="calm-dark.css?v=calm3">
+</head>
+<body>
+
+<svg class="mac-sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+  <symbol id="ic-folder" viewBox="0 0 64 64">
+    <path d="M7 15a5 5 0 0 1 5-5h14.4a4 4 0 0 1 3.2 1.6L34 16.5h18a5 5 0 0 1 5 5V51a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5z" fill="rgba(120,70,0,.24)"/>
+    <path d="M7 13a5 5 0 0 1 5-5h14.4a4 4 0 0 1 3.2 1.6L34 14.5h18a5 5 0 0 1 5 5V49a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5z" fill="#ffd979"/>
+    <path d="M7 22h50v27a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5z" fill="#f7b640"/>
+    <path d="M7 22h50" stroke="rgba(255,255,255,.6)" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="ic-music" viewBox="0 0 64 64">
+    <path d="M41 13.5v23.2a7.2 7.2 0 1 1-3-5.9V19.4l-14-3.1v17.4a7.2 7.2 0 1 1-3-5.9V15.2a2.1 2.1 0 0 1 1.7-2.06l16.4-3.1A2 2 0 0 1 41 13.5z" fill="#fff"/>
+  </symbol>
+  <symbol id="ic-photos" viewBox="0 0 64 64">
+    <rect x="10" y="17" width="44" height="32" rx="8" fill="none" stroke="#fff" stroke-width="3.6"/>
+    <circle cx="32" cy="33" r="8.2" fill="none" stroke="#fff" stroke-width="3.6"/>
+    <path d="M22 17l2.6-4.2a3 3 0 0 1 2.5-1.3h9.8a3 3 0 0 1 2.5 1.3L42 17" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round"/>
+    <circle cx="43" cy="25" r="2" fill="#fff"/>
+  </symbol>
+  <symbol id="ic-archive" viewBox="0 0 64 64">
+    <rect x="11" y="15" width="42" height="11" rx="3.5" fill="#fff"/>
+    <path d="M15.5 29h33v18a5 5 0 0 1-5 5h-23a5 5 0 0 1-5-5z" fill="none" stroke="#fff" stroke-width="4"/>
+    <rect x="25" y="35" width="14" height="4.2" rx="2.1" fill="#fff"/>
+  </symbol>
+  <symbol id="ic-kit" viewBox="0 0 64 64">
+    <rect x="10" y="10" width="19" height="19" rx="5" fill="#fff"/>
+    <rect x="35" y="10" width="19" height="19" rx="5" fill="#fff" opacity=".72"/>
+    <rect x="10" y="35" width="19" height="19" rx="5" fill="#fff" opacity=".72"/>
+    <rect x="35" y="35" width="19" height="19" rx="5" fill="#fff"/>
+  </symbol>
+  <symbol id="ic-run" viewBox="0 0 64 64">
+    <path d="M32 8c9 9.6 17 18.4 17 28a17 17 0 0 1-34 0c0-9.6 8-18.4 17-28z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="32" cy="35.5" r="6" fill="#fff"/>
+  </symbol>
+  <symbol id="ic-chat" viewBox="0 0 64 64">
+    <path d="M12 20a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8H31l-10.5 8.2a1.5 1.5 0 0 1-2.4-1.2V44H20a8 8 0 0 1-8-8z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="23" cy="28" r="2.6" fill="#fff"/><circle cx="32" cy="28" r="2.6" fill="#fff"/><circle cx="41" cy="28" r="2.6" fill="#fff"/>
+  </symbol>
+  <symbol id="ic-user" viewBox="0 0 64 64">
+    <circle cx="32" cy="24" r="9" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M14 50c2.2-9 9.4-13.5 18-13.5S47.8 41 50 50" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-moon" viewBox="0 0 64 64">
+    <path d="M43 38.5A17.5 17.5 0 0 1 25.5 14a18 18 0 1 0 24.4 24.6A17.6 17.6 0 0 1 43 38.5z" fill="#fff"/>
+  </symbol>
+  <symbol id="ic-sun" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="11" fill="#fff"/>
+    <g stroke="#fff" stroke-width="4" stroke-linecap="round">
+      <path d="M32 7v7M32 50v7M7 32h7M50 32h7M14.3 14.3l5 5M44.7 44.7l5 5M49.7 14.3l-5 5M19.3 44.7l-5 5"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="paper-watermark" aria-hidden="true">Frud's Blog&nbsp;&nbsp;Frud's Blog&nbsp;&nbsp;Frud's Blog&nbsp;&nbsp;Frud's Blog</div>
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#" data-page="home" aria-label="回到首页">Frud <span>🐾</span> Blog</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#" data-page="home" class="active">首页</a>
+      <a href="#" data-page="projects">开源项目</a>
+      <a href="#" data-page="experiences">经历</a>
+      <a href="#" data-page="resources">资源</a>
+      <a href="#" data-page="archive">归档</a>
+      <a href="#" data-page="docs">专栏</a>
+      <a href="#" data-page="photos">照片墙</a>
+      <a href="#" data-page="music">音乐</a>
+      <a href="#" data-page="talks">说说</a>
+      <a href="#" data-page="messages">留言墙</a>
+      <a href="#" data-page="links">友链</a>
+      <a href="#workbench" data-page="workbench" aria-label="工作台">工作台</a>
+      <a href="#" data-page="about">关于</a>
+      <span class="mac-menubar-clock" id="macBarClock"></span>
+      <button class="theme-btn" id="themeBtn" title="切换主题" aria-label="切换主题">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 首页：首屏全屏画布（多背景 + 幻影交互）→ 向下滑动 / 点击进入桌面式正式主页 -->
+  <section class="page active home-page" id="page-home">
+
+    <!-- ① 首屏画布：背景图片在后台「站点与关于 → 首屏背景轮播」管理，可添加多张 -->
+    <div class="home-canvas" id="homeCanvas">
+      <div class="canvas-slides" id="canvasSlides" aria-hidden="true">
+        <div class="canvas-slide is-active"><img src="assets/hero-art.jpg" alt="" width="2688" height="1536" fetchpriority="high" decoding="async"></div>
+      </div>
+      <div class="canvas-veil" aria-hidden="true"></div>
+      <div class="canvas-spot" id="canvasSpot" aria-hidden="true"></div>
+      <div class="canvas-motes" id="canvasMotes" aria-hidden="true"></div>
+      <div class="canvas-echo" id="canvasEcho" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="canvas-fx" id="canvasFx" aria-hidden="true"></div>
+
+      <div class="canvas-copy" id="homeHero">
+        <p class="home-eyebrow"><span class="home-eyebrow-dot"></span> PERSONAL SPACE <i></i> <span id="heroLocation">宁波 · 中国</span></p>
+        <h1><span class="hero-title-word" id="heroTitle">Frud_</span></h1>
+        <p class="hero-motto" id="heroMotto">Never Say Never.</p>
+        <p class="hero-introduction" id="heroIntro">穷则独善其身，达则兼善天下。</p>
+        <div class="hero-actions">
+          <button class="hero-btn primary" type="button" id="heroExplore">进入我的主页 <span aria-hidden="true">↘</span></button>
+          <button class="hero-btn glass" type="button" data-page="about">认识一下我</button>
+        </div>
+        <p class="canvas-hint" id="canvasHint"><span class="canvas-hint-ico" aria-hidden="true">↓</span> 向下滑动，或点击空白处进入主页</p>
+      </div>
+
+      <div class="canvas-foot">
+        <div class="canvas-slide-nav" id="canvasDots" role="tablist" aria-label="切换首屏背景"></div>
+        <div class="canvas-caption">
+          <span class="canvas-index" id="canvasIndex">01</span>
+          <span class="canvas-caption-txt"><small>FRUD'S BLOG</small><b id="canvasCaption">一方小小的灵感栖息地</b></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ② 正式主页：简约极光底 + 桌面式模块（不使用照片壁纸） -->
+    <div class="mac-desktop" id="macDesktop">
+      <!-- 极光底 -->
+      <div class="mac-aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="mac-grid" aria-hidden="true"></div>
+
+      <!-- 顶部独立搜索栏：半透明玻璃胶囊，悬浮在桌面顶部 -->
+      <div class="mac-spotlight" id="macSpotlight" role="search" aria-label="搜索文章">
+        <label class="mac-spotlight-field">
+          <span class="mac-spotlight-ico" aria-hidden="true">⌕</span>
+          <input id="homeSearch" type="search" placeholder="搜索标题、想法或标签…" autocomplete="off" aria-label="搜索文章">
+          <kbd class="mac-spotlight-kbd" aria-hidden="true">/</kbd>
+        </label>
+      </div>
+
+      <div class="mac-left">
+        <nav class="mac-icons" aria-label="桌面快捷方式">
+          <button class="mac-desk-item" type="button" data-page="docs" title="打开知识专栏">
+            <span class="mac-desk-ico mac-ico-folder" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#ic-folder"/></svg></span>
+            <span class="mac-desk-label">知识专栏</span>
+          </button>
+          <button class="mac-desk-item" type="button" data-page="music" title="打开音乐">
+            <span class="mac-desk-ico"><span class="mac-app mac-app-music"><svg viewBox="0 0 64 64"><use href="#ic-music"/></svg></span></span>
+            <span class="mac-desk-label">音乐</span>
+          </button>
+          <button class="mac-desk-item" type="button" data-page="photos" title="打开照片墙">
+            <span class="mac-desk-ico"><span class="mac-app mac-app-photos"><svg viewBox="0 0 64 64"><use href="#ic-photos"/></svg></span></span>
+            <span class="mac-desk-label">照片墙</span>
+          </button>
+          <button class="mac-desk-item" type="button" data-page="archive" title="打开归档">
+            <span class="mac-desk-ico"><span class="mac-app mac-app-archive"><svg viewBox="0 0 64 64"><use href="#ic-archive"/></svg></span></span>
+            <span class="mac-desk-label">归档</span>
+          </button>
+          <button class="mac-desk-item mac-desk-kit" type="button" id="widgetLibBtn" title="打开桌面组件库" aria-label="打开桌面组件库">
+            <span class="mac-desk-ico"><span class="mac-app mac-app-kit"><svg viewBox="0 0 64 64"><use href="#ic-kit"/></svg></span></span>
+            <span class="mac-desk-label">组件库</span>
+          </button>
+        </nav>
+
+        <!-- 桌面短句 -->
+        <p class="mac-quote">穷则独善其身，达则兼善天下。<small>NEVER SAY NEVER · FRUD_</small></p>
+
+        <section class="home-featured" aria-labelledby="homeFeaturedTitle">
+          <a class="home-project-card" href="#workbench" data-page="workbench" aria-label="打开跑马雷达工作台">
+            <div class="home-project-visual" aria-hidden="true"><img src="assets/workbench-track.webp" alt="" loading="lazy"><span class="home-project-stamp">RUN<br>THE<br>MAP</span></div>
+            <div class="home-project-copy">
+              <span class="home-project-kicker"><i></i> 正在开发 · 个人项目</span>
+              <h2 id="homeFeaturedTitle">跑马雷达</h2>
+              <p>把全国马拉松赛历、报名信息和城市目的地收进一张可探索的地图。</p>
+              <div class="home-project-tags"><span>赛事地图</span><span>报名追踪</span><span>城市探索</span></div>
+              <span class="home-project-cta">进入工作台 <b aria-hidden="true">↗</b></span>
+            </div>
+          </a>
+        </section>
+      </div>
+
+      <!-- 主窗口：最近写下的东西 -->
+      <section class="mac-window" id="featured" aria-labelledby="homePostsTitle">
+        <header class="mac-titlebar">
+          <div class="mac-lights">
+            <button class="mac-light red" type="button" data-win="close" aria-label="关闭窗口" title="关闭"></button>
+            <button class="mac-light yellow" type="button" data-win="min" aria-label="最小化窗口" title="最小化"></button>
+            <button class="mac-light green" type="button" data-win="zoom" aria-label="放大窗口" title="放大 / 还原"></button>
+          </div>
+          <div class="mac-title"><span class="mac-title-dot" aria-hidden="true">▤</span><b id="homePostsTitle">最近写下的东西</b><small>Frud's Blog</small></div>
+          <div class="mac-titlebar-right"><span class="mac-chip">FIELD NOTES</span></div>
+        </header>
+        <div class="mac-window-body" id="macWindowBody">
+          <div class="mac-content-head">
+            <div class="home-section-label"><span>02 / WRITING</span><span class="home-section-line"></span><span>更新于 2026.08</span></div>
+            <span class="home-search-hint">点按任意一条阅读全文</span>
+          </div>
+          <div class="home-post-list" id="postList">
+            <button class="docs-entry filter-item" type="button" data-action="open-docs" data-text="知识专栏 大语言模型基础与实践学习笔记 文件夹 笔记 专栏">
+              <span class="de-ico" aria-hidden="true"><i></i><b></b><em></em></span>
+              <span class="docs-entry-copy">
+                <small>KNOWLEDGE FOLDER · 知识专栏</small>
+                <b>大语言模型基础与实践学习笔记</b>
+                <em><span data-docs-count>200</span> 篇笔记收进了一只文件夹，点开翻一翻</em>
+              </span>
+            </button>
+            <article class="card post filter-item" data-text="从被动检索到主动导航 NapMem 让大模型学会使用记忆 Agent Memory RL"><div class="post-copy"><h3>从被动检索到主动导航：NapMem 让大模型学会“使用记忆”</h3><p>论文阅读笔记：将记忆转化成智能体可以学习使用的结构化动作空间</p><div class="post-meta"><span>2026.07.11</span><span>◉ 11</span><span class="tags">Agent Memory / RL</span></div></div><img src="assets/post-napmem.jpg" alt="NapMem 文章配图" loading="lazy"></article>
+            <article class="card post filter-item" data-text="RL学习笔记 西湖大学赵世钰版 更新中 RL 强化学习"><img src="assets/post-rl.jpg" alt="强化学习笔记配图"><div class="post-copy"><h3>RL学习笔记-西湖大学赵世钰版（更新中）</h3><p>学习强化学习原理的笔记</p><div class="post-meta"><span>2026.06.30</span><span>◉ 35</span><span class="tags">RL</span></div></div></article>
+            <article class="card post filter-item" data-text="FluxMem 把记忆看成一张会不断改写的图 Agent Memory LLM"><div class="post-copy"><h3>FluxMem：把记忆看成一张会不断改写的图</h3><p>论文阅读笔记：从静态检索到动态演化的记忆连接</p><div class="post-meta"><span>2026.05.29</span><span>◉ 9</span><span class="tags">Agent Memory / LLM</span></div></div><img src="assets/post-fluxmem.jpg" alt="FluxMem 文章配图"></article>
+            <article class="card post filter-item" data-text="高质量播客推荐 个人爱听的 Podcast AI"><img src="assets/post-podcast.jpg" alt="播客推荐配图"><div class="post-copy"><h3>高质量播客推荐</h3><p>个人爱听的 Podcast</p><div class="post-meta"><span>2026.05.25</span><span>◉ 5</span><span class="tags">AI / Podcast</span></div></div></article>
+            <div class="pager"><button class="on">1</button><button>2</button><button>3</button><button>4</button></div>
+          </div>
+        </div>
+        <footer class="mac-statusbar"><span><b>5</b> 篇文章</span><span>知识专栏 · <b data-docs-count>200</b> 篇笔记已归档</span></footer>
+      </section>
+
+
+      <!-- 窗口关闭 / 最小化后的重新打开入口 -->
+      <button class="mac-reopen" id="macReopen" type="button" aria-label="重新打开最近文章窗口">
+        <span class="mac-reopen-ico" aria-hidden="true">▤</span>
+        <b>最近写下的东西</b>
+        <small>点按重新打开窗口</small>
+      </button>
+
+      <!-- 组件库应用窗口：左侧圆角玻璃窗，可放大 / 缩小 / 自由调整尺寸 -->
+      <section class="widget-lib" id="widgetLib" hidden aria-label="桌面组件库">
+        <header class="mac-titlebar widget-lib-head">
+          <div class="mac-lights">
+            <button class="mac-light red" type="button" data-lib="close" aria-label="关闭组件库" title="关闭"></button>
+            <button class="mac-light yellow" type="button" data-lib="min" aria-label="最小化组件库" title="最小化"></button>
+            <button class="mac-light green" type="button" data-lib="zoom" aria-label="放大 / 还原组件库" title="放大 / 还原"></button>
+          </div>
+          <div class="mac-title"><span class="mac-title-dot" aria-hidden="true">⊞</span><b>桌面组件库</b><small>Desktop Kit</small></div>
+          <div class="mac-titlebar-right"><span class="mac-chip">KIT</span></div>
+        </header>
+        <div class="widget-lib-body">
+          <div class="wl-sec">
+            <div class="wl-sec-head"><h4>当前桌面</h4><span id="wlActiveHint">拖动 ⠿ 或用 ↑↓ 调整顺序</span></div>
+            <div class="wl-active" id="wlActive"></div>
+          </div>
+          <div class="wl-sec">
+            <div class="wl-sec-head"><h4>全部组件</h4><span>点按添加，或拖到右侧桌面</span></div>
+            <div class="wl-catalog" id="wlCatalog"></div>
+          </div>
+        </div>
+        <footer class="widget-lib-foot">
+          <button type="button" class="wl-reset" id="wlReset">恢复默认布局</button>
+          <button type="button" class="wl-done" data-lib="close">完成</button>
+        </footer>
+        <span class="lib-resize" data-lib-resize aria-hidden="true" title="拖动调整窗口大小"></span>
+      </section>
+
+      <!-- 右侧桌面小组件：可拖拽排序、切换整行/半宽、移除，并从组件库添加 -->
+      <aside class="mac-widgets" id="macWidgets" aria-label="桌面小组件">
+        <div class="mac-widget mac-w-clock" data-widget="clock" data-span="full">
+          <div class="mac-w-clock-l"><small id="clockLabel">LOCAL TIME</small><span id="clock">09 : 37 : 15</span></div>
+          <span class="mac-w-date" id="macDate"></span>
+        </div>
+        <div class="mac-widget calendar-card mac-w-cal" data-widget="calendar" data-span="half">
+          <h4 id="calTitle">2026年12月</h4>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+        <div class="mac-widget weather-card mac-w-weather" data-widget="weather" data-span="full">
+          <div class="weather-top"><span class="city">◈ 宁波市 <small>▼</small></span><span class="temp-big">29°</span></div>
+          <div class="weather-mid"><div><b>阴天</b><small>最高 29° 最低 25°</small></div><span class="weather-ico">☁</span></div>
+          <div class="forecast"><div><span>明天</span><b>29°</b><small>☁ 25°</small></div><div><span>周六</span><b>29°</b><small>☁ 25°</small></div><div><span>周日</span><b>28°</b><small>☁ 25°</small></div><div><span>周一</span><b>28°</b><small>☁ 24°</small></div></div>
+          <div class="weather-foot"><span>湿度 73%</span><span>东风 2级</span><span>AQI 68</span></div>
+        </div>
+        <div class="mac-widget music-mini mac-w-music" data-widget="music" data-span="full">
+          <div class="mini-head"><span>CLOUD MUSIC</span><span class="mini-source">演示曲目</span></div>
+          <div class="mini-body">
+            <div class="mini-disc" data-disc><img src="assets/album.jpg" alt="专辑封面"></div>
+            <div class="mini-info">
+              <b>神探</b><small>丁世光</small>
+              <div class="bar"><i style="width:12%"></i></div>
+              <div class="mini-time"><span>00:00</span><span>04:35</span></div>
+              <div class="mini-controls">
+                <button type="button" data-action="prev" aria-label="上一首" title="上一首">⏮</button>
+                <button type="button" data-action="player" aria-label="播放/暂停" title="播放/暂停">▶</button>
+                <button type="button" data-action="next" aria-label="下一首" title="下一首">⏭</button>
+                <button type="button" class="mini-mode" data-action="playmode" aria-label="播放模式" title="播放模式"><span class="mode-ico" data-playmode-ico>↻</span></button>
+                <button type="button" data-action="open-music" aria-label="打开音乐页" title="打开音乐页">♪</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mac-widget profile-card mac-w-profile" data-widget="profile" data-span="full">
+          <img class="avatar" src="assets/avatars/cat-crown.jpg" alt="Frud 的头像">
+          <h2 class="profile-name">Frud_</h2>
+          <p class="profile-quote">Never forget what you are. The rest of the world will not.</p>
+          <div class="socials"><a href="#" title="GitHub">◉</a><a href="#" title="邮箱">✉</a><a href="#" title="RSS">◍</a></div>
+          <div class="stats"><div><b>5</b><span>文章</span></div><div><b>8</b><span>分类</span></div><div><b>60</b><span>标签</span></div></div>
+        </div>
+      </aside>
+
+      <!-- 程序坞 Dock -->
+      <nav class="mac-dock" id="macDock" aria-label="程序坞">
+        <button class="mac-dock-item is-active" type="button" data-page="home" aria-label="主页">
+          <span class="mac-app mac-app-home"><img src="assets/avatars/cat-crown.jpg" alt=""></span>
+          <i class="mac-dock-dot" aria-hidden="true"></i><span class="mac-dock-tip">主页</span>
+        </button>
+        <button class="mac-dock-item" type="button" data-page="docs" aria-label="知识专栏">
+          <span class="mac-app mac-app-docs"><svg viewBox="0 0 64 64"><use href="#ic-folder"/></svg></span>
+          <i class="mac-dock-dot" aria-hidden="true"></i><span class="mac-dock-tip">知识专栏 · 200 篇笔记</span>
+        </button>
+        <button class="mac-dock-item" type="button" data-page="music" aria-label="音乐">
+          <span class="mac-app mac-app-music"><svg viewBox="0 0 64 64"><use href="#ic-music"/></svg></span>
+          <i class="mac-dock-dot" aria-hidden="true"></i><span class="mac-dock-tip">音乐</span>
+        </button>
+        <button class="mac-dock-item" type="button" data-page="photos" aria-label="照片墙">
+          <span class="mac-app mac-app-photos"><svg viewBox="0 0 64 64"><use href="#ic-photos"/></svg></span>
+          <i class="mac-dock-dot" aria-hidden="true"></i><span class="mac-dock-tip">照片墙</span>
+        </button>
+        <button class="mac-dock-item dock-minor" type="button" data-page="archive" aria-label="归档">
+          <span class="mac-app mac-app-archive"><svg viewBox="0 0 64 64"><use href="#ic-archive"/></svg></span>
+          <i class="mac-dock-dot" aria-hidden="true"></i><span class="mac-dock-tip">归档</span>
+        </button>
+        <button class="mac-dock-item" type="button" data-page="workbench" aria-label="工作台">
+          <span class="mac-app mac-app-run"><svg viewBox="0 0 64 64"><use href="#ic-run"/></svg></span>
+          <i class="mac-dock-dot" aria-hidden="true"></i><span class="mac-dock-tip">工作台 · 跑马雷达</span>
+        </button>
+        <button class="mac-dock-item dock-minor" type="button" data-page="messages" aria-label="留言墙">
+          <span class="mac-app mac-app-chat"><svg viewBox="0 0 64 64"><use href="#ic-chat"/></svg></span>
+          <i class="mac-dock-dot" aria-hidden="true"></i><span class="mac-dock-tip">留言墙</span>
+        </button>
+        <button class="mac-dock-item" type="button" data-page="about" aria-label="关于我">
+          <span class="mac-app mac-app-user"><svg viewBox="0 0 64 64"><use href="#ic-user"/></svg></span>
+          <i class="mac-dock-dot" aria-hidden="true"></i><span class="mac-dock-tip">关于我</span>
+        </button>
+        <span class="mac-dock-sep" aria-hidden="true"></span>
+        <!-- 黄按钮最小化后被收进 Dock 的窗口缩略图（点击恢复） -->
+        <button class="mac-dock-item mac-dock-win" id="macMinItem" type="button" aria-label="恢复最小化的窗口：最近写下的东西">
+          <span class="mac-min-thumb" aria-hidden="true">
+            <span class="mac-min-bar"><i></i><i></i><i></i></span>
+            <span class="mac-min-body"><i></i><i></i><i></i></span>
+          </span>
+          <span class="mac-dock-tip">最近写下的东西 · 已最小化</span>
+        </button>
+        <button class="mac-dock-item" type="button" data-action="theme" aria-label="切换深浅色">
+          <span class="mac-app mac-app-moon"><svg viewBox="0 0 64 64"><use href="#ic-moon"/></svg></span>
+          <i class="mac-dock-dot" aria-hidden="true"></i><span class="mac-dock-tip">切换深浅色</span>
+        </button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 开源项目 -->
+  <section class="page" id="page-projects">
+    <div class="inner">
+      <div class="page-title"><h1>优质开源项目</h1></div>
+      <div class="search-wrap page-search">
+        <div class="search-pill"><span class="search-icon">⌕</span><input class="page-search-input" type="search" placeholder="搜索已有的精选开源项目..." autocomplete="off" data-filter-scope="#projectGrid"></div>
+      </div>
+      <div class="project-grid" id="projectGrid">
+        <div class="card project filter-item" data-text="vLLM 高吞吐 低延迟 LLM 推理与服务引擎 PagedAttention"><span class="folder">📁</span><h3>vLLM</h3><p>高吞吐、低延迟的 LLM 推理与服务引擎。支持 PagedAttention、连续批处理、张量并行等核心技术，可显著提升大模型推理效率，是当前最流行的...</p></div>
+        <div class="card project filter-item" data-text="Claude Code Skills Anthropic Agent Skills 仓库"><span class="folder">📁</span><h3>Claude Code Skills</h3><p>Anthropic 官方发布的 Claude Code Agent Skills 仓库。包含构建 AI Agent 的能力示例、模式与最佳实践，是学习 Agent 开发的权威参考资源。</p></div>
+        <div class="card project filter-item" data-text="LightRAG 轻量 RAG 框架 知识图谱 检索"><span class="folder">📁</span><h3>LightRAG</h3><p>香港大学数据科学实验室开发的轻量级 RAG 框架，基于知识图谱与检索，支持增量更新和混合检索，在性能与成本间取得了极佳的平衡。</p></div>
+        <div class="card project filter-item" data-text="verL 火山引擎 RLHF 训练框架 PPO GRPO"><span class="folder">📁</span><h3>verL</h3><p>字节跳动火山引擎开源的高效强化学习框架，专为 LLM RLHF 训练设计。支持 PPO、GRPO 等算法，可灵活扩展至多机多卡分布式训练。</p></div>
+        <div class="card project filter-item" data-text="learning_research 科研方法论 论文阅读 实验设计"><span class="folder">📁</span><h3>learning_research</h3><p>系统化的科研方法论与经验总结，涵盖论文阅读、实验设计、写作技巧与科研全流程，是研究生和科研新人的必备指南。</p></div>
+        <div class="card project filter-item" data-text="ProDa AI 训练的数据引擎 数据质检"><span class="folder">📁</span><h3>ProDa</h3><p>面向 AI 训练的数据引擎平台，提供从原始语料质量问题检测的全流程工具链，支持数据合成、标注、基准测试等，是数据科学与工程的实用 IDE。</p></div>
+        <div class="card project filter-item" data-text="Mem0 智能体记忆层 个性化 AI"><span class="folder">📁</span><h3>Mem0</h3><p>面向 AI Agent 的长期记忆层，自动提取、整合与检索用户偏好，让对话系统拥有可持续更新的个性化记忆。</p></div>
+        <div class="card project filter-item" data-text="Qwen-Agent 通义千问 智能体框架 工具调用"><span class="folder">📁</span><h3>Qwen-Agent</h3><p>基于通义千问的 Agent 开发框架，内置工具调用、代码解释器和 RAG 能力，可快速搭建具备复杂任务处理能力的智能助手。</p></div>
+      </div>
+      <section class="project-inspiration" id="projectInspiration" aria-labelledby="piTitle">
+        <header class="pi-heading">
+          <div>
+            <span class="pi-kicker">PROJECT CASES · FINAL-YEAR IDEAS</span>
+            <h2 id="piTitle">毕业设计灵感库</h2>
+            <p>按方向检索项目案例、实作思路和技术栈。点击作者原页了解项目，或把感兴趣的条目收藏进你的工作台。</p>
+          </div>
+          <div class="pi-count" aria-label="收录规模">
+            <span><b id="piTotal">41</b><small>个项目案例</small></span>
+            <span><b id="piCategoryTotal">08</b><small>个研究方向</small></span>
+          </div>
+        </header>
+        <aside class="pi-attribution" aria-label="内容来源和许可说明">
+          <span class="pi-attribution-mark" aria-hidden="true">↗</span>
+          <p>项目目录及原始详情来自 <a href="https://happyzouzou.com/projects/" target="_blank" rel="noopener noreferrer">走走的实验室</a>，本站保留作者署名与逐项原文入口。视频提到 40 个项目，作者站点现列 41 个，本站据此收录完整目录。<strong>这些是项目案例，不代表作者已公开对应源码。</strong>卡片下方的开源开发资源为相关上游工具，和作者作品仓库分开标注。</p>
+        </aside>
+        <div class="pi-controls">
+          <label class="pi-search" for="piSearch"><span aria-hidden="true">⌕</span><input id="piSearch" type="text" placeholder="搜索项目、技术名或研究方向" autocomplete="off" spellcheck="false"></label>
+          <output class="pi-result-count" id="piResultCount" aria-live="polite">正在整理目录…</output>
+        </div>
+        <nav class="pi-filters" id="piFilters" aria-label="按研究方向筛选"></nav>
+        <div class="pi-grid" id="piCards" aria-live="polite"></div>
+        <p class="pi-no-results" id="piNoResults" hidden>没有匹配的项目，试试换一个关键词或研究方向。</p>
+      </section>
+    </div>
+  </section>
+
+  <!-- 经历 -->
+  <section class="page" id="page-experiences">
+    <div class="inner narrow">
+      <div class="page-title"><h1>经历</h1><p>走过的路，都算数。</p></div>
+      <div class="exp-list" id="expList"></div>
+    </div>
+  </section>
+
+  <!-- 资源导航 -->
+  <section class="page" id="page-resources">
+    <div class="inner">
+      <div class="page-title"><h1>资源导航</h1><p>好用的工具与站点，随手分享。</p></div>
+      <div class="resource-grid" id="resourceGrid"></div>
+    </div>
+  </section>
+
+  <!-- 归档 -->
+  <section class="page" id="page-archive">
+    <div class="inner narrow">
+      <div class="page-title"><h1>归档</h1><p>把日子写成文章，按时间慢慢翻。</p></div>
+      <div class="timeline">
+        <div class="tl-group"><h2>2026 年 8 月 <span>1 篇</span></h2><a class="card tl-item" href="#"><time>08.07</time><b>DPO：直接偏好优化</b><span class="tags">Agent Memory / DPO</span></a></div>
+        <div class="tl-group"><h2>2026 年 7 月 <span>2 篇</span></h2><a class="card tl-item" href="#"><time>07.27</time><b>GRPO｜DAPO｜GSPO｜ASPO 算法</b><span class="tags">RL</span></a><a class="card tl-item" href="#"><time>07.11</time><b>NapMem 让大模型学会“使用记忆”</b><span class="tags">Agent Memory / RL</span></a></div>
+        <div class="tl-group"><h2>2026 年 6 月 <span>2 篇</span></h2><a class="card tl-item" href="#"><time>06.30</time><b>RL学习笔记-西湖大学赵世钰版</b><span class="tags">RL</span></a><a class="card tl-item" href="#"><time>06.12</time><b>高质量播客推荐</b><span class="tags">AI / Podcast</span></a></div>
+        <div class="tl-group"><h2>2026 年 5 月 <span>1 篇</span></h2><a class="card tl-item" href="#"><time>05.29</time><b>FluxMem：会不断改写的记忆图</b><span class="tags">Agent Memory / LLM</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 照片墙 -->
+  <section class="page" id="page-photos">
+    <div class="inner">
+      <div class="page-title"><h1>照片墙</h1><p>定格时间，封存每一刻的美好心跳</p></div>
+      <div class="search-wrap page-search">
+        <div class="search-pill"><span class="search-icon">⌕</span><input class="page-search-input" type="search" placeholder="搜索相册或照片..." autocomplete="off"></div>
+      </div>
+      <div class="photo-grid" id="photoGrid">
+        <figure class="photo filter-item" data-text="奉化印象 雪窦山 弥勒大佛"><div><img src="assets/photo-1.jpg" alt="奉化印象"></div><figcaption><b>奉化印象</b><small>2026年端午 · 奉化溪口雪窦山与弥勒大佛</small></figcaption></figure>
+        <figure class="photo filter-item" data-text="长沙印象 旅途中"><div><img src="assets/photo-2.jpg" alt="长沙印象"></div><figcaption><b>长沙印象</b><small>2025年6月 · 长沙之旅</small></figcaption></figure>
+        <figure class="photo filter-item" data-text="哈尔滨印象 冰雪世界"><div><img src="assets/photo-3.jpg" alt="哈尔滨印象"></div><figcaption><b>哈尔滨印象</b><small>2024年12月 · 哈尔滨之旅</small></figcaption></figure>
+        <figure class="photo filter-item" data-text="故宫印象 古建筑"><div><img src="assets/photo-4.jpg" alt="故宫印象"></div><figcaption><b>故宫印象</b><small>2024年秋 · 北京</small></figcaption></figure>
+        <figure class="photo filter-item" data-text="古建印象 琉璃"><div><img src="assets/photo-5.jpg" alt="古建印象"></div><figcaption><b>古建印象</b><small>2024年秋 · 北京</small></figcaption></figure>
+        <figure class="photo filter-item" data-text="校园记忆 日常"><div><img src="assets/post-podcast.jpg" alt="校园记忆"></div><figcaption><b>校园记忆</b><small>2023年 · 那些平凡又闪亮的日子</small></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 知识专栏：文件夹 → 书架 -->
+  <section class="page" id="page-docs">
+    <div class="docs-stage" id="docsStage">
+      <div class="docs-cover" id="docsCover">
+        <div class="docs-cover-head">
+          <h1>知识专栏</h1>
+          <p>把厚厚的笔记，收进一只文件夹里</p>
+        </div>
+        <button class="folder" id="docsFolder" type="button" aria-label="打开文件夹：大语言模型基础与实践学习笔记">
+          <span class="folder-tab" aria-hidden="true"><i>LLM</i><em>NOTES</em></span>
+          <span class="folder-back" aria-hidden="true"></span>
+          <span class="folder-papers" aria-hidden="true">
+            <span class="folder-paper p1"><b>NOTE · 01</b><i>Attention 注意力</i><s></s><s class="short"></s></span>
+            <span class="folder-paper p2"><b>NOTE · 02</b><i>Post-training 后训练</i><s></s><s class="short"></s></span>
+            <span class="folder-paper p3"><b>NOTE · 03</b><i>Agent 智能体专项</i><s></s><s class="short"></s></span>
+            <span class="folder-paper p4"><b>NOTE · 04</b><i>Papers 论文阅读笔记</i><s></s><s class="short"></s></span>
+          </span>
+          <span class="folder-front" aria-hidden="true">
+            <span class="fold-line"></span>
+            <span class="folder-label">
+              <small>KNOWLEDGE · FOLDER</small>
+              <strong>大语言模型基础<br>与实践学习笔记</strong>
+              <em id="docsFolderMeta">200 篇笔记 · 16 个章节文件夹</em>
+            </span>
+            <span class="folder-stamp" aria-hidden="true"><b>200</b><span>NOTES</span></span>
+          </span>
+          <span class="folder-ribbon" aria-hidden="true"></span>
+        </button>
+        <p class="docs-cover-hint"><span class="mouse-ico" aria-hidden="true">☝</span> 点击文件夹翻开 · 共 <b id="docsCoverCount">200</b> 篇笔记，从卷首语一路读到持续更新</p>
+      </div>
+
+      <div class="docs-library" id="docsLibrary" aria-hidden="true">
+        <div class="docs-topbar">
+          <button class="docs-back" id="docsClose" type="button"><span class="docs-back-ico" aria-hidden="true"></span>合上文件夹</button>
+          <button class="docs-menu-btn" id="docsMenu" type="button">☰ 章节目录</button>
+          <div class="docs-topbar-title">
+            <b>大语言模型基础与实践学习笔记</b>
+            <small id="docsTopMeta">200 篇 · 16 个章节</small>
+            <span class="docs-progress" aria-hidden="true"><i id="docsProgress"></i></span>
+          </div>
+          <label class="docs-search"><span aria-hidden="true">⌕</span><input id="docsSearch" type="text" placeholder="搜索 200 篇笔记…" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <div class="docs-body" id="docsBody">
+          <aside class="docs-side" id="docsSide" aria-label="章节文件夹"></aside>
+          <main class="docs-reader" id="docsReader"></main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 音乐 -->
+  <section class="page" id="page-music">
+    <div class="inner">
+      <div class="page-title"><h1>云端乐律</h1><p>音乐纯粹 · 爱 V 绝对</p></div>
+      <div class="music-account card" id="musicAccount"></div>
+      <div class="music-search card" id="musicSearch"></div>
+      <div class="music-panel card">
+        <div class="player-side">
+          <div class="turntable" data-turntable>
+            <div class="tt-platter" aria-hidden="true"></div>
+            <div class="vinyl" data-disc role="button" tabindex="0" aria-label="点击唱片播放或暂停，当前：神探">
+              <div class="vinyl-label"><img src="assets/album.jpg" alt="专辑封面"></div>
+              <div class="vinyl-spindle" aria-hidden="true"></div>
+            </div>
+            <div class="tt-armrest" aria-hidden="true"></div>
+            <div class="tonearm" aria-hidden="true">
+              <svg viewBox="0 0 100 262" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="ttMetal" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#f6f8f9"/><stop offset=".28" stop-color="#dfe3e7"/>
+                    <stop offset=".55" stop-color="#aeb6bd"/><stop offset=".78" stop-color="#8d959c"/><stop offset="1" stop-color="#cfd4d9"/>
+                  </linearGradient>
+                  <linearGradient id="ttDark" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#565d63"/><stop offset=".4" stop-color="#2f3438"/>
+                    <stop offset=".75" stop-color="#1c2023"/><stop offset="1" stop-color="#3d4349"/>
+                  </linearGradient>
+                  <linearGradient id="ttBase" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#f1f3f5"/><stop offset=".45" stop-color="#b9c0c6"/><stop offset="1" stop-color="#6f777e"/>
+                  </linearGradient>
+                  <radialGradient id="ttBaseIn" cx=".35" cy=".3" r=".8">
+                    <stop offset="0" stop-color="#e8ecef"/><stop offset=".5" stop-color="#9aa2a9"/><stop offset="1" stop-color="#5e666d"/>
+                  </radialGradient>
+                  <linearGradient id="ttShell" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#434a50"/><stop offset=".35" stop-color="#1f2428"/>
+                    <stop offset=".7" stop-color="#171b1e"/><stop offset="1" stop-color="#30363b"/>
+                  </linearGradient>
+                </defs>
+                <rect x="36" y="0" width="28" height="33" rx="10" fill="url(#ttDark)"/>
+                <rect x="36" y="0" width="28" height="6" rx="3" fill="#0d0f11" opacity=".55"/>
+                <rect x="46" y="2" width="4" height="29" rx="2" fill="#fff" opacity=".22"/>
+                <rect x="46.2" y="46" width="7.6" height="152" rx="3.8" fill="url(#ttMetal)"/>
+                <rect x="47.4" y="48" width="1.8" height="148" rx="1" fill="#fff" opacity=".55"/>
+                <g transform="translate(50 194) rotate(-22)">
+                  <path d="M-11 0 Q0 -6 11 0 L9.2 34 Q0 39 -9.2 34 Z" fill="url(#ttShell)" stroke="#0e1113" stroke-width=".8"/>
+                  <rect x="-7.2" y="25" width="14.4" height="19" rx="3.2" fill="#262b2f" stroke="#4a5157" stroke-width=".7"/>
+                  <rect x="-5.4" y="27.5" width="10.8" height="3" rx="1.5" fill="#8f979e" opacity=".55"/>
+                  <circle cx="-4.6" cy="12" r="1.5" fill="#c9ced3"/>
+                  <circle cx="4.6" cy="12" r="1.5" fill="#c9ced3"/>
+                  <path d="M-2.2 44 L2.2 44 L0.9 57 L-0.9 57 Z" fill="#e3e7ea" stroke="#7c848b" stroke-width=".6"/>
+                  <path d="M-0.9 57 L0.9 57 L0 64 Z" fill="#f4f6f8"/>
+                </g>
+                <circle cx="50" cy="42" r="19" fill="url(#ttBase)" stroke="#586067" stroke-width="1.2"/>
+                <circle cx="50" cy="42" r="13.5" fill="url(#ttBaseIn)" stroke="#454c52" stroke-width="1"/>
+                <circle cx="50" cy="42" r="6.5" fill="#2b3136"/>
+                <circle cx="50" cy="42" r="6.5" fill="none" stroke="#0f1214" stroke-width="1"/>
+                <circle cx="48.2" cy="40.2" r="1.8" fill="#fff" opacity=".6"/>
+              </svg>
+            </div>
+            <span class="tt-led" aria-hidden="true"></span>
+          </div>
+          <div class="tt-hint"><span class="tt-rpm">33⅓ RPM</span><span>点击唱片可播放 / 暂停</span></div>
+          <h2>神探</h2><p>丁世光</p>
+          <div class="bar player-bar"><i style="width:8%"></i></div>
+          <div class="mini-time"><span>00:00</span><span>04:35</span></div>
+          <div class="player-controls"><span>↺</span><span>⏮</span><button class="big-play" data-play>▶</button><span>⏭</span><span>♪</span></div>
+        </div>
+        <div class="lyric-side">
+          <div class="tabs"><button class="on" data-tab="lyric">歌词</button><button data-tab="list">歌单</button></div>
+          <div class="tab-panel active" id="tabLyric">
+            <h3>编曲：丁世光</h3>
+            <p>作词：丁世光 / 叶喜儿 / 李双周</p>
+            <p>作曲：丁世光</p>
+            <p>制作人：叶喜儿</p>
+            <div class="lyric-line">你的眼神 像夜里的光</div>
+            <div class="lyric-line">照见我 藏起来的慌张</div>
+            <div class="lyric-line">如果爱是场 漫长的调查</div>
+            <div class="lyric-line">我愿意 做你的同谋啊</div>
+            <div class="lyric-line">神探 你别急着下结论</div>
+            <div class="lyric-line">答案就藏在 每一次靠近</div>
+          </div>
+          <div class="tab-panel" id="tabList">
+            <div class="track on"><span>01</span><b>神探</b><small>丁世光</small><span>04:35</span></div>
+            <div class="track"><span>02</span><b>神秘嘉宾</b><small>林宥嘉</small><span>04:12</span></div>
+            <div class="track"><span>03</span><b>慢冷</b><small>梁静茹</small><span>04:48</span></div>
+            <div class="track"><span>04</span><b>不相干</b><small>丁世光</small><span>03:56</span></div>
+            <div class="track"><span>05</span><b>如果我们当时一起走</b><small>丁世光</small><span>05:02</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 说说 / 留言墙 -->
+  <section class="page" id="page-messages">
+    <div class="inner">
+      <div class="page-title"><h1>留言墙</h1><p>留下的足迹，每一张便签都是一份温暖</p></div>
+      <div class="board card" id="noteBoard">
+        <div class="note n1"><span class="pin"></span><b>太棒啦！</b><small>2026.07.06 10:31</small><span class="doodle">✿</span></div>
+        <div class="note n2"><span class="pin"></span><b>功不唐捐</b><small>2026.06.09 11:16</small><span class="doodle">❀</span></div>
+        <div class="note n3"><span class="pin"></span><b>凡是过往，皆为序章</b><small>2026.05.22 21:42</small><span class="doodle">☁</span></div>
+        <div class="note n4"><span class="pin"></span><b>Never say never</b><small>2026.06.22 21:41</small><span class="doodle">♡</span></div>
+        <div class="note n5"><span class="pin"></span><b>帮顶！</b><small>2026.05.23 20:37</small><span class="doodle">✿</span></div>
+        <div class="note n6"><span class="pin"></span><b>好久不见</b><small>2026.05.21 20:23</small><span class="doodle">★</span></div>
+        <div class="note n7"><span class="pin"></span><b>不错！</b><small>2026.05.21 20:02</small><span class="doodle">✿</span></div>
+        <div class="note n8"><span class="pin"></span><b>好耶！</b><small>2026.05.21 19:53</small><span class="doodle">❀</span></div>
+        <div class="note n9"><span class="pin"></span><b>测试一下</b><small>2026.05.21 19:55</small><span class="doodle">☁</span></div>
+      </div>
+      <form class="card note-form" id="noteForm">
+        <h3>✎ 写一张便签</h3>
+        <div class="note-form-row">
+          <label>👤 <input id="noteName" type="text" placeholder="你的名字（可选）" maxlength="20"></label>
+          <label>✎ <input id="noteText" type="text" placeholder="写下你想说的话..." maxlength="40" required></label>
+          <button type="submit">✦ 挂上便签</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="page" id="page-workbench" aria-labelledby="wbTitle">
+    <div class="inner wb-shell">
+      <header class="wb-head">
+        <div class="wb-title-block">
+          <small>FRUD / PERSONAL WORKSPACE</small>
+          <h1 id="wbTitle">工作台</h1>
+          <p>把常用的智能体和软件，放进自己的工作空间。</p>
+        </div>
+        <button type="button" id="wbAdd"><span aria-hidden="true">＋</span> 安装应用</button>
+      </header>
+      <section class="wb-desktop" aria-label="个人应用桌面">
+        <header class="wb-deskbar">
+          <span class="wb-desk-brand"><i aria-hidden="true"></i><span>YOUR SPACE<small>个人数字工作空间</small></span></span>
+          <span class="wb-clock"><small>你的本地时间</small><time id="wbClock"></time></span>
+        </header>
+        <div class="wb-welcome">
+          <span class="wb-kicker">A DESK FOR WHAT'S NEXT</span>
+          <h2>下一件想做的事，<br><em>从这里开始。</em></h2>
+          <p>跑步、创作、探索。把常用工具整理在自己的数字桌面上。</p>
+          <span class="wb-orbit wb-orbit-one" aria-hidden="true"></span>
+          <span class="wb-orbit wb-orbit-two" aria-hidden="true"></span>
+          <span class="wb-orbit wb-orbit-three" aria-hidden="true"></span>
+        </div>
+        <div class="wb-desktop-body">
+          <div id="wbApps" aria-live="polite"></div>
+          <aside class="wb-inspector" aria-label="工作空间概览">
+            <div class="wb-inspector-heading"><span>WORKSPACE NOTES</span><span class="wb-live-dot"></span></div>
+            <div class="wb-inspector-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>你的桌面<br>由你慢慢搭建。</h3>
+            <p>把智能体、独立软件和项目灵感收在同一张桌面上，慢慢搭成自己的工作空间。</p>
+            <div class="wb-space-stats"><span><b id="wbCount">01</b><small>个已接入入口</small></span><button type="button" id="wbAddSecondary">＋ 添加一个</button></div>
+            <div class="wb-note"><span aria-hidden="true">✳</span><p>你的快捷入口保存在这台设备的浏览器里。</p></div>
+          </aside>
+        </div>
+        <footer class="wb-desktop-footer"><span>FRUD’S WORKSPACE</span><span>YOUR SPACE · YOUR PACE</span></footer>
+      </section>
+      <dialog id="wbEditor" aria-labelledby="wbEditorTitle">
+        <form id="wbForm">
+          <h2 id="wbEditorTitle">添加应用</h2>
+          <p>快捷方式仅保存在当前浏览器中，其他访客看不到。</p>
+          <label>应用名称<input name="title" maxlength="32" required placeholder="例如，阅读助手" autofocus></label>
+          <label>类型<select name="kind"><option>智能体</option><option>软件</option><option>灵感</option></select></label>
+          <label>访问地址<input name="url" maxlength="2048" required placeholder="https:// 或站内路径 /tools/" inputmode="url"></label>
+          <p id="wbError" role="alert"></p>
+          <footer>
+            <button id="wbDelete" type="button">移除</button>
+            <button id="wbCancel" type="button">取消</button>
+            <button type="submit">保存</button>
+          </footer>
+        </form>
+      </dialog>
+    </div>
+  </section>
+
+  <!-- 跑马雷达：独立构建的赛事模块，样式与博客隔离 -->
+  <section class="page marathon-embed-page" id="page-marathon">
+    <div class="wb-return">
+      <a href="#workbench" data-page="workbench">← 返回工作台</a>
+      <a href="marathon/" target="_blank" rel="noopener">独立打开 ↗</a>
+    </div>
+    <div id="marathonStatus" role="status">正在加载跑马雷达…</div>
+    <iframe id="marathonFrame" class="marathon-embed-frame" data-src="marathon/index.html" title="跑马雷达 · 全国马拉松赛历"></iframe>
+  </section>
+
+  <!-- 说说 -->
+  <section class="page" id="page-talks">
+    <div class="inner narrow">
+      <div class="page-title"><h1>说说</h1><p>一些不成篇的碎片，随手记在这里。</p></div>
+      <div class="talks-list">
+        <div class="card talk"><span class="talk-emoji">🌸</span><div><small>2026.07.12</small><p>博客终于上线啦。兜兜转转好几次，这次总算满意了。</p></div></div>
+        <div class="card talk"><span class="talk-emoji">📚</span><div><small>2026.07.08</small><p>读完 NapMem，突然觉得“记忆”也可以是动作，而不只是仓库。</p></div></div>
+        <div class="card talk"><span class="talk-emoji">☕</span><div><small>2026.06.30</small><p>六点的咖啡店，靠窗的位置，适合把一周的混乱整理成几行字。</p></div></div>
+        <div class="card talk"><span class="talk-emoji">🎧</span><div><small>2026.06.18</small><p>单曲循环《神探》的第 100 天。有些歌是场景，不是声音。</p></div></div>
+        <div class="card talk"><span class="talk-emoji">🌊</span><div><small>2026.05.29</small><p>所谓成长，大概就是不断把记忆改写成一张更温柔的图。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 友链 / 关于 -->
+  <section class="page" id="page-links">
+    <div class="inner narrow">
+      <div class="page-title"><h1>友链</h1><p>一些值得常去逛逛的小站</p></div>
+      <div class="link-list card">
+        <a href="#"><b>📖 星辉的小站</b><span>一个同样喜欢写博客的人</span></a>
+        <a href="#"><b>🧠 LLM 笔记馆</b><span>论文速读与实验记录</span></a>
+        <a href="#"><b>📷 光影簿</b><span>关于摄影与旅行</span></a>
+        <a href="#"><b>🎧 声波邮局</b><span>听歌，也听故事</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-about">
+    <div class="inner narrow">
+      <div class="page-title"><h1>关于</h1><p>穷则独善其身，达则兼济天下</p></div>
+      <div class="card about-card">
+        <img src="assets/avatar-cat.jpg" alt="Frud 头像">
+        <div><h2>你好，我是 Frud_</h2><p>这里记录我的科研经历、生活随笔，以及一路上遇到的人和事。希望这些文字能留存成长过程中的点点滴滴，也希望能给偶然路过的你一点小小的帮助。</p><p>平时关注大模型、智能体记忆与强化学习，偶尔拍照、听歌、写点不着边际的随笔。</p><div class="socials"><a href="#">◉</a><a href="#">✉</a><a href="#">◍</a><a href="#">✕</a></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="grass" aria-hidden="true"></div>
+
+<div class="dock">
+  <div class="dock-disc" data-disc><img src="assets/album.jpg" alt="正在播放"></div>
+  <div class="dock-info"><b>神探</b><small>丁世光</small><div class="bar"><i style="width:12%"></i></div></div>
+  <button class="dock-play" data-action="player" aria-label="播放/暂停" title="播放/暂停">▶</button>
+</div>
+
+<div class="lightbox" id="lightbox"><img id="lightboxImg" src="" alt="大图预览"><span>点击关闭</span></div>
+
+<div class="acct-modal" id="acctModal"><div class="acct-modal-card card" id="acctModalContent"></div><div class="acct-status" id="acctStatus"></div></div>
+<div class="acct-toast" id="acctToast" role="status" aria-live="polite"></div>
+
+<div class="widget-toast" id="widgetToast" role="status" aria-live="polite"></div>
+
+<script src="assets/qrcode.min.js"></script>
+<script src="config.js"></script>
+<script src="data/content.js?v=perf1"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="js/api.js?v=docs1"></script>
+<script src="js/music.js?v=music4"></script>
+<script src="js/effects.js?v=perf1"></script>
+<script src="js/account.js?v=music3"></script>
+<script src="js/appearance.js?v=calm2"></script>
+<script src="js/intro.js?v=perf1"></script>
+<script src="js/docs.js?v=docs1"></script>
+<script src="data/workbench.js?v=2"></script>
+<script src="data/project-inspiration.js?v=1"></script>
+<script src="js/workbench.js?v=3"></script>
+<script src="js/project-inspiration.js?v=2"></script>
+<script src="js/landing.js?v=canvas1"></script>
+<script src="app.js?v=canvas2"></script>
+<script src="js/desktop.js?v=canvas4"></script>
+<script src="js/widgets.js?v=widgets4"></script>
+<script src="js/marathon-embed.js?v=wb2"></script>
+</body>
+</html>
+
+<!-- cloudflare asset refresh 2026-12-23T06:22:43.8318463Z -->
+

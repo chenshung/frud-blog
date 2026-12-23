@@ -1,0 +1,21 @@
+# Runtime and local data
+node_modules/
+data/music-login-profile/
+data/music-session.json
+data/music-device.json
+data/track-log.jsonl
+
+# Generated Cloudflare output
+cloudflare/public/
+cloudflare/.wrangler/
+.wrangler/
+
+# Local secrets and logs
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Original source videos are kept out of the repository to keep the free repo lightweight
+assets/intro/source/

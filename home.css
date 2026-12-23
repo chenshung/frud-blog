@@ -1,0 +1,967 @@
+/* ============================================================
+   首页 · 两段式
+   ① 首屏画布（全屏主视觉：多背景轮播 + 幻影交互）  .home-canvas
+   ② 正式主页（简约极光底 + 桌面式模块，不用照片壁纸） .mac-desktop
+   ============================================================ */
+
+#page-home.home-page{
+  --mac-font:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  /* 桌面底：干净的纸感渐变 + 四团会缓慢游走的极光 */
+  --desk-base:#f4efe8;
+  --desk-bg:
+    radial-gradient(120% 90% at 10% 0%,#fdf7ef 0%,transparent 56%),
+    radial-gradient(110% 100% at 100% 0%,#efe6fb 0%,transparent 56%),
+    radial-gradient(120% 110% at 82% 100%,#e2eefb 0%,transparent 62%),
+    linear-gradient(160deg,#f7f2ec 0%,#efe9f4 48%,#e9eef7 100%);
+  --aur-1:#ffc8a8;
+  --aur-2:#cfb2ff;
+  --aur-3:#aed6ff;
+  --aur-4:#ffbdd4;
+  --aur-op:.7;
+  --mac-glass:rgba(255,251,246,.74);
+  --mac-glass-strong:rgba(255,252,248,.84);
+  --mac-glass-line:rgba(255,255,255,.68);
+  --mac-ink:#2d2229;
+  --mac-muted:#7c6b76;
+  --mac-sep:rgba(74,52,64,.13);
+  --mac-chip:rgba(255,255,255,.56);
+  --mac-tile:rgba(255,255,255,.5);
+  --mac-tile-hover:rgba(255,255,255,.82);
+  --mac-hover:rgba(255,255,255,.55);
+  --mac-shadow:0 22px 48px rgba(22,12,38,.2),0 2px 8px rgba(22,12,38,.1);
+  --mac-shadow-soft:0 12px 28px rgba(22,12,38,.13);
+  position:relative;min-height:100svh;overflow-x:hidden;color:var(--mac-ink);background:#140e24;
+  animation:none; /* 去掉 .page.active 的 fadeUp：其 fill:both 的 transform 会困住 fixed 元素 */
+}
+body.dark #page-home.home-page{
+  --desk-base:#130f1e;
+  --desk-bg:
+    radial-gradient(120% 90% at 12% 0%,#241b3a 0%,transparent 58%),
+    radial-gradient(110% 100% at 100% 0%,#1a2542 0%,transparent 58%),
+    radial-gradient(120% 110% at 78% 100%,#2b1d40 0%,transparent 62%),
+    linear-gradient(160deg,#161122 0%,#110d1c 52%,#0d0a16 100%);
+  --aur-1:#5a3fa8;
+  --aur-2:#3c4ea0;
+  --aur-3:#2f5a9c;
+  --aur-4:#7a3f7e;
+  --aur-op:.56;
+  --mac-glass:rgba(40,34,52,.7);
+  --mac-glass-strong:rgba(38,32,50,.84);
+  --mac-glass-line:rgba(255,255,255,.14);
+  --mac-ink:#f3ecf4;
+  --mac-muted:#b3a5b9;
+  --mac-sep:rgba(255,255,255,.11);
+  --mac-chip:rgba(255,255,255,.09);
+  --mac-tile:rgba(255,255,255,.06);
+  --mac-tile-hover:rgba(255,255,255,.11);
+  --mac-hover:rgba(255,255,255,.09);
+  --mac-shadow:0 22px 48px rgba(0,0,0,.42),0 2px 8px rgba(0,0,0,.28);
+  --mac-shadow-soft:0 12px 28px rgba(0,0,0,.3);
+}
+body.home-active{background:#140e24}
+body.home-active .dock{display:none}
+
+/* ============================================================
+   ① 首屏画布：全屏主视觉 + 幻影交互
+   ============================================================ */
+.home-canvas{
+  position:relative;isolation:isolate;overflow:hidden;color:#fff;
+  height:calc(100svh - var(--nav-h,74px));min-height:520px;
+  display:flex;align-items:center;
+  background:radial-gradient(90% 80% at 70% 35%,#3c2a63 0%,#1b1332 55%,#0f0a1e 100%);
+}
+.home-canvas *{box-sizing:border-box}
+
+/* 背景幻灯片：交叉淡入 + 缓慢推拉 */
+.canvas-slides{position:absolute;inset:-14px;z-index:-4;overflow:hidden;will-change:transform}
+.canvas-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.25s ease;pointer-events:none}
+.canvas-slide.is-active{opacity:1}
+.canvas-slide img{width:100%;height:100%;object-fit:cover;object-position:68% 38%;display:block;transform:scale(1.04)}
+.canvas-slide.is-active img{animation:canvasDrift 18s ease-in-out infinite alternate}
+@keyframes canvasDrift{
+  from{transform:scale(1.035) translate3d(0,0,0)}
+  to{transform:scale(1.105) translate3d(-1.2%,-.8%,0)}
+}
+.canvas-veil{position:absolute;inset:0;z-index:-2;pointer-events:none;background:
+  linear-gradient(90deg,rgba(11,7,26,.88) 0%,rgba(11,7,26,.64) 26%,rgba(11,7,26,.2) 52%,rgba(11,7,26,.04) 76%,rgba(11,7,26,.22) 100%),
+  linear-gradient(180deg,rgba(11,7,26,.46) 0%,rgba(11,7,26,.02) 26%,rgba(11,7,26,0) 60%,rgba(9,6,22,.58) 100%)}
+body.dark .canvas-veil{background:
+  linear-gradient(90deg,rgba(8,5,18,.9) 0%,rgba(8,5,18,.66) 27%,rgba(8,5,18,.24) 54%,rgba(8,5,18,.08) 100%),
+  linear-gradient(180deg,rgba(8,5,18,.5) 0%,rgba(8,5,18,0) 28%,rgba(8,5,18,0) 58%,rgba(8,5,18,.62) 100%)}
+
+/* 幻影①：跟随指针的光晕 */
+.canvas-spot{position:absolute;left:0;top:0;z-index:-1;width:62vmax;height:62vmax;margin:-31vmax 0 0 -31vmax;
+  pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .5s ease;will-change:transform;
+  background:radial-gradient(circle,hsl(var(--accent-hue,36) 92% 74% / .26) 0%,hsl(286 92% 70% / .13) 34%,transparent 62%)}
+.home-canvas.is-pointer .canvas-spot{opacity:1}
+
+/* 幻影②：三层滞后残影圆环 */
+.canvas-echo{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .45s ease}
+.home-canvas.is-pointer .canvas-echo{opacity:1}
+.canvas-echo i{position:absolute;left:0;top:0;border-radius:50%;border:1px solid rgba(255,255,255,.4);
+  width:58px;height:58px;mix-blend-mode:screen;will-change:transform}
+.canvas-echo i:nth-child(1){width:34px;height:34px;background:hsl(var(--accent-hue,36) 96% 80% / .32);border-color:rgba(255,255,255,.55);
+  box-shadow:0 0 24px hsl(var(--accent-hue,36) 96% 76% / .55)}
+.canvas-echo i:nth-child(2){border-color:rgba(255,214,232,.36)}
+.canvas-echo i:nth-child(3){border-color:rgba(206,178,255,.26)}
+
+/* 幻影③：浮尘微粒 */
+.canvas-motes{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.canvas-motes i{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(circle,#fff 0%,hsl(var(--accent-hue,36) 90% 82% / .7) 55%,transparent 72%);
+  filter:blur(.3px);animation:moteRise var(--dur,18s) linear var(--delay,0s) infinite}
+@keyframes moteRise{
+  0%{transform:translate3d(0,0,0) scale(.8);opacity:0}
+  12%{opacity:1}
+  88%{opacity:.85}
+  100%{transform:translate3d(var(--drift,0px),-108svh,0) scale(1.1);opacity:0}
+}
+
+/* 幻影④：点击涟漪 + 花瓣（landing.js 动态生成） */
+.canvas-fx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.fx-ripple{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.78);box-shadow:0 0 26px hsl(var(--accent-hue,36) 96% 78% / .55),inset 0 0 16px rgba(255,255,255,.28);
+  animation:fxRipple .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes fxRipple{from{transform:scale(.3);opacity:.95}to{transform:scale(6.4);opacity:0}}
+.fx-petal{position:absolute;width:10px;height:13px;margin:-6px 0 0 -5px;border-radius:62% 8% 62% 8%;
+  background:linear-gradient(135deg,#ffd3e2,#ff9fc0 55%,#d795ff);
+  box-shadow:0 0 10px rgba(255,170,205,.5);
+  animation:fxPetal 1.1s cubic-bezier(.2,.75,.25,1) forwards}
+@keyframes fxPetal{
+  0%{transform:translate3d(0,0,0) rotate(0deg) scale(.7);opacity:1}
+  100%{transform:translate3d(var(--dx,0px),var(--dy,0px),0) rotate(var(--rot,120deg)) scale(1);opacity:0}
+}
+
+/* 首屏文案 */
+.canvas-copy{position:relative;z-index:3;width:min(640px,90vw);margin-left:clamp(28px,7vw,108px);padding:20px 0 34px;
+  will-change:transform}
+.canvas-copy>*{animation:canvasRise .85s cubic-bezier(.22,1,.36,1) both}
+.canvas-copy>*:nth-child(1){animation-delay:.12s}
+.canvas-copy>*:nth-child(2){animation-delay:.2s}
+.canvas-copy>*:nth-child(3){animation-delay:.32s}
+.canvas-copy>*:nth-child(4){animation-delay:.38s}
+.canvas-copy>*:nth-child(5){animation-delay:.46s}
+.canvas-copy>*:nth-child(6){animation-delay:.56s}
+@keyframes canvasRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.home-canvas .home-eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 20px;color:rgba(255,255,255,.82);
+  font:700 10.5px/1.4 var(--mac-font);letter-spacing:.22em}
+.home-canvas .home-eyebrow-dot{width:7px;height:7px;border-radius:50%;background:#ff9fb4;box-shadow:0 0 0 4px rgba(255,159,180,.22)}
+.home-canvas .home-eyebrow i{width:22px;height:1px;background:rgba(255,255,255,.42)}
+.canvas-copy h1{margin:0;color:#fff;font-family:'Noto Serif SC',serif;font-weight:600;
+  font-size:clamp(3.5rem,7.6vw,6.6rem);line-height:.96;letter-spacing:-.02em;text-shadow:0 6px 34px rgba(10,5,24,.42)}
+.canvas-copy h1::after{content:"";display:block;width:clamp(3.4rem,7vw,6.2rem);height:4px;margin-top:16px;border-radius:99px;
+  background:linear-gradient(90deg,#ff8fb8,#c39bff 58%,transparent)}
+.canvas-copy .hero-motto{margin:18px 0 6px;color:#fff;font-size:clamp(1.05rem,1.55vw,1.28rem);font-weight:600;
+  letter-spacing:.02em;text-shadow:0 2px 14px rgba(10,5,24,.4)}
+.canvas-copy .hero-introduction{max-width:420px;margin:0 0 24px;color:rgba(255,255,255,.8);font-size:13.5px;line-height:1.85;
+  letter-spacing:.05em;text-shadow:0 1px 10px rgba(10,5,24,.4)}
+.canvas-copy .hero-actions{display:flex;flex-wrap:wrap;gap:11px}
+.canvas-copy .hero-btn{border:0;cursor:pointer;border-radius:999px;padding:11px 24px;font-family:var(--mac-font);font-size:13.5px;
+  font-weight:600;letter-spacing:.03em;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.canvas-copy .hero-btn.primary{background:#fff;color:#2a1f3d;box-shadow:0 12px 28px rgba(6,3,16,.36)}
+.canvas-copy .hero-btn.primary:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(6,3,16,.42)}
+.canvas-copy .hero-btn.primary span{margin-left:6px;font-size:15px}
+.canvas-copy .hero-btn.glass{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.34);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.canvas-copy .hero-btn.glass:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
+.canvas-hint{display:inline-flex;align-items:center;gap:8px;margin:26px 0 0;color:rgba(255,255,255,.62);
+  font:500 11px/1.4 var(--mac-font);letter-spacing:.1em}
+.canvas-hint-ico{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.34);
+  font-size:11px;animation:hintBob 2.4s ease-in-out infinite}
+@keyframes hintBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* 画布底部：背景指示点 + 右下角说明卡 */
+.canvas-foot{position:absolute;left:clamp(22px,4vw,56px);right:clamp(22px,4vw,56px);bottom:clamp(18px,3.4vh,34px);z-index:4;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;pointer-events:none}
+.canvas-slide-nav{display:flex;align-items:center;gap:8px;min-height:14px;pointer-events:auto}
+.canvas-dot{width:20px;height:4px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.32);cursor:pointer;
+  transition:width .32s cubic-bezier(.22,1,.36,1),background .3s}
+.canvas-dot:hover{background:rgba(255,255,255,.6)}
+.canvas-dot.is-active{width:38px;background:#fff}
+.canvas-caption{display:flex;align-items:center;gap:11px;padding:10px 16px 10px 13px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(14,10,30,.46);color:#fff;
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 12px 30px rgba(4,2,12,.28)}
+.canvas-index{flex:none;display:grid;place-items:center;min-width:34px;height:32px;padding:0 7px;border-radius:9px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  font:700 12px/1 'Noto Serif SC',serif;letter-spacing:.02em;color:#ffe1ea;white-space:nowrap}
+.canvas-caption-txt small{display:block;font:700 8.5px/1.3 var(--mac-font);letter-spacing:.2em;color:rgba(255,255,255,.56);white-space:nowrap}
+.canvas-caption-txt b{display:block;margin-top:3px;font:600 12.5px/1.4 'Noto Serif SC',serif;letter-spacing:.04em;
+  max-width:min(46vw,280px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ============================================================
+   ② 正式主页：简约极光底 + 桌面式模块
+   ============================================================ */
+.mac-desktop{position:relative;overflow:hidden;isolation:isolate;scroll-margin-top:var(--nav-h,74px);
+  min-height:calc(100svh - var(--nav-h,74px));padding:14px 14px 112px;
+  display:flex;flex-direction:column;gap:12px;
+  background:var(--desk-base);background-image:var(--desk-bg)}
+/* 极光光团：会缓慢游走的四团柔光，替代照片壁纸 */
+.mac-aurora{position:absolute;inset:-6%;z-index:-2;pointer-events:none;overflow:hidden}
+.mac-aurora span{position:absolute;border-radius:50%;filter:blur(46px);opacity:var(--aur-op);will-change:transform}
+.mac-aurora span:nth-child(1){width:48vmax;height:48vmax;left:-10vmax;top:-12vmax;
+  background:radial-gradient(circle,var(--aur-1) 0%,transparent 66%);animation:auroraA 26s ease-in-out infinite alternate}
+.mac-aurora span:nth-child(2){width:40vmax;height:40vmax;right:-8vmax;top:-8vmax;
+  background:radial-gradient(circle,var(--aur-2) 0%,transparent 66%);animation:auroraB 32s ease-in-out infinite alternate}
+.mac-aurora span:nth-child(3){width:38vmax;height:38vmax;right:2vmax;bottom:-14vmax;
+  background:radial-gradient(circle,var(--aur-3) 0%,transparent 66%);animation:auroraC 28s ease-in-out infinite alternate}
+.mac-aurora span:nth-child(4){width:30vmax;height:30vmax;left:18vmax;bottom:-10vmax;
+  background:radial-gradient(circle,var(--aur-4) 0%,transparent 66%);animation:auroraD 34s ease-in-out infinite alternate}
+@keyframes auroraA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(5vmax,4vmax,0) scale(1.12)}}
+@keyframes auroraB{from{transform:translate3d(0,0,0) scale(1.06)}to{transform:translate3d(-5vmax,5vmax,0) scale(.94)}}
+@keyframes auroraC{from{transform:translate3d(0,0,0) scale(.96)}to{transform:translate3d(-6vmax,-3vmax,0) scale(1.1)}}
+@keyframes auroraD{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,-4vmax,0) scale(1.14)}}
+/* 细点阵：给干净的底一点“桌面”质感 */
+.mac-grid{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(96,64,104,.16) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 78% 68% at 50% 42%,#000 24%,transparent 82%);
+  mask-image:radial-gradient(ellipse 78% 68% at 50% 42%,#000 24%,transparent 82%)}
+body.dark .mac-grid{background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.2px)}
+
+/* 内容层压在极光之上 */
+:where(.mac-desktop>*:not(.mac-aurora):not(.mac-grid),.mac-left>*){position:relative;z-index:1}
+.mac-left{display:contents}
+
+/* ---------- 桌面图标 ---------- */
+.mac-icons{order:1;display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px}
+.mac-desk-item{display:flex;flex-direction:column;align-items:center;gap:4px;width:88px;padding:5px 4px 4px;border:0;
+  border-radius:13px;background:transparent;cursor:pointer;color:var(--mac-ink);font-family:var(--mac-font);
+  -webkit-tap-highlight-color:transparent;transition:background .18s ease,transform .18s ease}
+.mac-desk-item:hover{background:var(--mac-hover)}
+.mac-desk-item:active{transform:scale(.96)}
+.mac-desk-item:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px}
+.mac-desk-ico{display:grid;place-items:center;flex:none;filter:drop-shadow(0 8px 14px rgba(30,16,40,.26));
+  transition:transform .22s cubic-bezier(.2,.8,.2,1.25)}
+.mac-desk-item:hover .mac-desk-ico{transform:translateY(-2px) scale(1.05)}
+.mac-desk-ico.mac-ico-folder{width:54px;height:50px}
+.mac-desk-ico.mac-ico-folder svg{width:100%;height:100%;display:block}
+.mac-desk-label{max-width:100%;color:var(--mac-ink);font-size:11px;font-weight:600;line-height:1.3;letter-spacing:.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 桌面短句 ---------- */
+.mac-quote{order:4;margin:0;padding:4px 6px;font-family:'Noto Serif SC',serif;font-size:15px;font-weight:600;line-height:1.5;
+  letter-spacing:.02em;color:var(--mac-ink)}
+.mac-quote small{display:block;margin-top:5px;color:var(--mac-muted);font:700 9px/1 var(--mac-font);letter-spacing:.2em}
+
+/* ---------- 应用图标（桌面 / Dock 共用） ---------- */
+.mac-app{position:relative;display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:13px;overflow:hidden;
+  box-shadow:0 8px 16px rgba(30,16,40,.24),inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 .5px rgba(0,0,0,.08)}
+.mac-app svg{display:block;width:62%;height:62%}
+.mac-app-home{background:linear-gradient(160deg,#fff5ec,#ffd9c7)}
+.mac-app-home img{width:100%;height:100%;object-fit:cover}
+.mac-app-docs{background:linear-gradient(160deg,#fff6e2,#ffe2b2)}
+.mac-app-docs svg{width:72%;height:72%}
+.mac-app-music{background:linear-gradient(155deg,#ff8a9c,#fb3b62 58%,#e01f49)}
+.mac-app-photos{background:linear-gradient(155deg,#7bd1ff,#4a8dff 52%,#7c5cff)}
+.mac-app-archive{background:linear-gradient(155deg,#c7b8ff,#8d7bf2 55%,#6a55d8)}
+.mac-app-kit{background:linear-gradient(155deg,#7ce3d2,#2fb8a6 55%,#158a86)}
+.mac-app-kit svg{width:72%;height:72%}
+.mac-desk-kit.is-lib-open .mac-app{box-shadow:0 0 0 2px var(--accent-deep),0 10px 20px hsl(var(--accent-hue) 70% 46% / .34)}
+.mac-app-run{background:linear-gradient(155deg,#4b86ff,#143ea8 58%,#0a1d5c)}
+.mac-app-chat{background:linear-gradient(155deg,#86f0a8,#20c56c 55%,#0e9d52)}
+.mac-app-user{background:linear-gradient(155deg,#ffd9ac,#ff9f6e 55%,#ef7a52)}
+.mac-app-moon{background:linear-gradient(155deg,#6876a8,#2f3860 58%,#1d2240)}
+
+/* ---------- 项目小组件（正在开发 · 跑马雷达） ---------- */
+#page-home .home-featured{order:5;position:static;margin:0;width:100%;max-width:420px}
+#page-home .home-featured>.home-section-label{display:none}
+#page-home .home-project-card{position:relative;display:block;min-height:0;height:152px;margin:0;padding:0;overflow:hidden;
+  border-radius:19px;border:1px solid rgba(255,255,255,.18);background:#101c32;color:#fff;text-decoration:none;
+  box-shadow:0 18px 38px rgba(8,8,28,.32);transition:transform .24s ease,box-shadow .24s ease}
+#page-home .home-project-card:hover{transform:translateY(-2px);box-shadow:0 24px 46px rgba(8,8,28,.42)}
+#page-home .home-project-visual{position:absolute;inset:0;min-height:0;z-index:0;overflow:hidden}
+#page-home .home-project-visual::before{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(158deg,rgba(9,18,40,.94) 0%,rgba(11,24,52,.68) 46%,rgba(10,20,44,.32) 100%)}
+#page-home .home-project-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center;
+  opacity:.84;transition:transform .5s ease}
+#page-home .home-project-card:hover .home-project-visual img{transform:scale(1.05)}
+#page-home .home-project-stamp{position:absolute;right:10px;bottom:10px;z-index:2;display:grid;width:40px;height:40px;place-items:center;
+  border:1px solid rgba(255,255,255,.45);border-radius:50%;color:rgba(255,255,255,.88);
+  font:700 6px/1.25 ui-monospace,Consolas,monospace;letter-spacing:.1em;text-align:center;transform:rotate(8deg)}
+#page-home .home-project-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;
+  height:100%;padding:13px 14px 11px}
+#page-home .home-project-kicker{display:flex;align-items:center;gap:6px;font-size:8.5px;letter-spacing:.08em;color:rgba(232,242,255,.78)}
+#page-home .home-project-kicker i{width:6px;height:6px;border-radius:50%;background:#a4ec72;box-shadow:0 0 0 3px rgba(164,236,114,.16)}
+#page-home .home-project-copy h2{margin:7px 0 4px;color:#fff;font-family:'Noto Serif SC',serif;font-size:25px;letter-spacing:.03em;line-height:1.15}
+#page-home .home-project-copy p{max-width:180px;margin:0;color:rgba(233,241,252,.76);font-size:10px;line-height:1.66;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#page-home .home-project-tags{display:none}
+#page-home .home-project-cta{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:8px;
+  color:#fff;font-size:10px;font-weight:600;letter-spacing:.03em}
+#page-home .home-project-cta b{display:grid;width:21px;height:21px;place-items:center;border:1px solid rgba(255,255,255,.38);
+  border-radius:50%;font-size:11px;transition:transform .2s}
+#page-home .home-project-card:hover .home-project-cta b{transform:translate(2px,-2px)}
+
+/* ---------- 主窗口：最近写下的东西 ---------- */
+.mac-window{order:2;position:relative;z-index:2;display:flex;flex-direction:column;min-width:0;overflow:hidden;
+  border-radius:18px;background:var(--mac-glass-strong);border:1px solid var(--mac-glass-line);box-shadow:var(--mac-shadow)}
+.mac-titlebar{flex:none;display:flex;align-items:center;gap:10px;height:42px;padding:0 12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.08));border-bottom:1px solid var(--mac-sep)}
+body.dark .mac-titlebar{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.01))}
+.mac-lights{display:flex;align-items:center;gap:7px;flex:none}
+.mac-light{position:relative;width:12px;height:12px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  box-shadow:inset 0 0 0 .5px rgba(0,0,0,.2)}
+.mac-light.red{background:#ff5f57}.mac-light.yellow{background:#febc2e}.mac-light.green{background:#28c840}
+.mac-light::after{position:absolute;inset:0;display:grid;place-items:center;color:rgba(40,10,10,.62);
+  font:700 9px/1 var(--mac-font);opacity:0;transition:opacity .14s}
+.mac-light.red::after{content:"×"}
+.mac-light.yellow::after{content:"−"}
+.mac-light.green::after{content:"+"}
+.mac-lights:hover .mac-light::after{opacity:1}
+.mac-light:focus-visible{outline:2px solid var(--mac-ink);outline-offset:2px}
+.mac-title{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mac-ink);
+  font-family:var(--mac-font);font-size:12px;font-weight:600;letter-spacing:.01em;white-space:nowrap;overflow:hidden}
+.mac-title b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.mac-title small{flex:none;color:var(--mac-muted);font-size:10.5px;font-weight:500}
+.mac-title-dot{flex:none;color:var(--accent-deep);font-size:11px}
+.mac-titlebar-right{flex:none;display:flex;align-items:center;justify-content:flex-end;min-width:44px}
+.mac-chip{display:inline-block;padding:3px 8px;border:1px solid var(--mac-sep);border-radius:99px;color:var(--mac-muted);
+  font:700 8px/1.2 var(--mac-font);letter-spacing:.14em;white-space:nowrap}
+
+/* ---------- 顶部独立搜索栏（半透明玻璃胶囊） ---------- */
+.mac-spotlight{order:0;position:relative;z-index:6;display:flex;align-items:center;width:100%;height:44px;padding:0 12px 0 15px;
+  border-radius:16px;background:rgba(255,252,248,.52);border:1px solid rgba(255,255,255,.66);color:var(--mac-ink);
+  box-shadow:0 12px 28px rgba(30,16,44,.14),inset 0 1px 0 rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(22px) saturate(1.55);backdrop-filter:blur(22px) saturate(1.55);
+  font-family:var(--mac-font);
+  transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,opacity .25s ease}
+body.dark .mac-spotlight{background:rgba(40,33,55,.56);border-color:rgba(255,255,255,.16);
+  box-shadow:0 14px 30px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.1)}
+.mac-spotlight:focus-within{background:rgba(255,253,250,.8);border-color:hsl(var(--accent-hue) 76% 66% / .62);
+  box-shadow:0 16px 36px rgba(30,16,44,.2),0 0 0 4px hsl(var(--accent-hue) 86% 66% / .2),inset 0 1px 0 rgba(255,255,255,.82)}
+body.dark .mac-spotlight:focus-within{background:rgba(48,40,66,.8);border-color:hsl(var(--accent-hue) 76% 68% / .58);
+  box-shadow:0 16px 36px rgba(0,0,0,.46),0 0 0 4px hsl(var(--accent-hue) 86% 66% / .18),inset 0 1px 0 rgba(255,255,255,.12)}
+.mac-spotlight-field{flex:1;min-width:0;display:flex;align-items:center;gap:9px;height:100%;margin:0;cursor:text}
+.mac-spotlight-ico{flex:none;color:var(--mac-muted);font-size:17px;line-height:1;transform:translateY(-.5px)}
+.mac-spotlight input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:none;color:var(--mac-ink);
+  font:500 13px/1.2 var(--mac-font);letter-spacing:.01em}
+.mac-spotlight input::placeholder{color:var(--mac-muted);opacity:.85}
+.mac-spotlight input::-webkit-search-cancel-button{cursor:pointer}
+.mac-spotlight-kbd{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;
+  border-radius:7px;background:rgba(255,255,255,.58);border:1px solid var(--mac-sep);color:var(--mac-muted);
+  font:600 10px/1 var(--mac-font);letter-spacing:.04em;box-shadow:inset 0 -1px 0 rgba(60,40,66,.08)}
+body.dark .mac-spotlight-kbd{background:rgba(255,255,255,.08);box-shadow:none}
+
+/* ---------- 主窗口：最近写下的东西 ---------- */
+.mac-window-body{flex:1;min-height:0;padding:14px 14px 14px;overflow:visible}
+.mac-content-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#page-home .home-section-label{display:flex;align-items:center;gap:8px;color:var(--mac-muted);
+  font:700 8.5px/1.4 var(--mac-font);letter-spacing:.18em;white-space:nowrap}
+#page-home .home-section-line{width:22px;height:1px;background:var(--mac-sep)}
+#page-home .home-search-hint{color:var(--mac-muted);font-size:10px;white-space:nowrap;letter-spacing:.02em}
+
+/* 文章列表（紧凑的 Finder 列表行） */
+#page-home .home-post-list{display:flex;flex-direction:column;gap:8px}
+#page-home .home-post-list .post{position:relative;display:flex;align-items:center;gap:12px;min-height:0;padding:9px 11px;
+  border-radius:13px;border:1px solid var(--mac-sep);background:var(--mac-tile);box-shadow:none;cursor:pointer;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease,border-color .18s ease}
+#page-home .home-post-list .post:hover{transform:translateY(-1px);background:var(--mac-tile-hover);
+  border-color:hsl(var(--accent-hue) 62% 66% / .5);box-shadow:0 8px 20px rgba(28,14,42,.1)}
+#page-home .home-post-list .post img,#page-home .home-post-list .post-gradient-cover{flex:none;width:100px;height:64px;border-radius:9px;
+  object-fit:cover;box-shadow:0 3px 10px rgba(28,16,42,.14)}
+#page-home .home-post-list .post-gradient-cover{display:grid;place-items:center;font-family:'Noto Serif SC',serif;
+  font-size:16px;letter-spacing:.1em}
+#page-home .home-post-list .post-copy{flex:1;min-width:0}
+#page-home .home-post-list .post h3{margin:0 0 3px;color:var(--mac-ink);font-family:'Noto Serif SC',serif;font-size:14px;
+  font-weight:700;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-home .home-post-list .post p{margin:0 0 5px;color:var(--mac-muted);font-size:11px;line-height:1.6;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#page-home .home-post-list .post-meta{display:flex;align-items:center;gap:8px;color:var(--mac-muted);
+  font-size:9.5px;white-space:nowrap;overflow:hidden}
+#page-home .home-post-list .post-meta .tags{max-width:54%;margin-left:auto;overflow:hidden;text-overflow:ellipsis;
+  color:hsl(var(--accent-hue) 58% 40%);font-weight:600}
+body.dark #page-home .home-post-list .post-meta .tags{color:hsl(var(--accent-hue) 70% 72%)}
+
+/* 列表里的知识专栏文件夹条目（renderPosts 会重新插入） */
+#page-home .home-post-list .docs-entry{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;
+  border:1px dashed hsl(var(--accent-hue) 62% 56% / .46);border-radius:13px;overflow:hidden;cursor:pointer;text-align:left;
+  background:linear-gradient(120deg,hsl(var(--accent-hue) 86% 93% / .6),rgba(255,255,255,.42));
+  box-shadow:none;font-family:var(--mac-font);transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+body.dark #page-home .home-post-list .docs-entry{background:linear-gradient(120deg,hsl(var(--accent-hue) 40% 28% / .6),rgba(255,255,255,.05))}
+#page-home .home-post-list .docs-entry:hover{transform:translateY(-1px);border-style:solid;
+  border-color:hsl(var(--accent-hue) 62% 58% / .7);box-shadow:0 8px 20px rgba(28,14,42,.1)}
+#page-home .home-post-list .docs-entry::before{display:none}
+#page-home .home-post-list .docs-entry::after{content:"›";position:static;flex:none;display:grid;place-items:center;
+  width:24px;height:24px;margin-left:auto;border-radius:50%;background:var(--mac-chip);color:var(--accent-deep);
+  font-size:15px;line-height:1;opacity:1;transform:none}
+#page-home .home-post-list .docs-entry .de-ico{flex:none;width:64px;height:52px;transform:scale(.62);transform-origin:left center;margin:0 -22px 0 0}
+#page-home .home-post-list .docs-entry .docs-entry-copy{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+#page-home .home-post-list .docs-entry small{color:var(--accent-deep);font-size:8px;font-weight:700;letter-spacing:.16em}
+#page-home .home-post-list .docs-entry b{color:var(--mac-ink);font-family:'Noto Serif SC',serif;font-size:13px;line-height:1.45;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-home .home-post-list .docs-entry em{font-style:normal;color:var(--mac-muted);font-size:10px;line-height:1.5;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 分页（Finder 式分段） */
+#page-home .home-post-list .pager{display:flex;justify-content:center;gap:6px;padding:6px 0 0}
+#page-home .home-post-list .pager button{width:28px;height:28px;border:1px solid var(--mac-sep);border-radius:8px;
+  background:var(--mac-tile);color:var(--mac-muted);font-family:var(--mac-font);font-size:10.5px;font-weight:600;cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s}
+#page-home .home-post-list .pager button:hover{background:var(--mac-hover);color:var(--mac-ink)}
+#page-home .home-post-list .pager button.on{background:var(--accent-deep);border-color:transparent;color:#fff;
+  box-shadow:0 4px 10px hsl(var(--accent-hue) 70% 46% / .32)}
+
+.mac-statusbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;height:28px;padding:0 14px;
+  border-top:1px solid var(--mac-sep);background:rgba(255,255,255,.18);color:var(--mac-muted);
+  font:500 9.5px/1 var(--mac-font);letter-spacing:.03em;white-space:nowrap;overflow:hidden}
+body.dark .mac-statusbar{background:rgba(255,255,255,.025)}
+.mac-statusbar b{color:var(--mac-ink);font-weight:600}
+
+/* 关闭 / 最小化后的重新打开入口 */
+.mac-reopen{display:none;order:2;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;padding:22px 16px;
+  border:1px dashed var(--mac-glass-line);border-radius:18px;background:var(--mac-glass);color:var(--mac-ink);
+  font-family:var(--mac-font);cursor:pointer;text-align:center;box-shadow:var(--mac-shadow-soft);
+  transition:background .2s,transform .2s}
+.mac-reopen:hover{background:var(--mac-glass-strong);transform:translateY(-1px)}
+.mac-reopen-ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--accent-deep);
+  color:#fff;font-size:19px;margin-bottom:5px;box-shadow:0 8px 18px hsl(var(--accent-hue) 70% 46% / .32)}
+.mac-reopen b{display:block;font-family:'Noto Serif SC',serif;font-size:15px}
+.mac-reopen small{display:block;color:var(--mac-muted);font-size:10.5px}
+#macDesktop.win-closed .mac-window,#macDesktop.win-min .mac-window{display:none}
+#macDesktop.win-closed .mac-reopen,#macDesktop.win-min .mac-reopen{display:flex}
+
+/* ---------- 右侧小组件 ---------- */
+.mac-widgets{order:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.mac-widget[data-span="full"]{grid-column:1/-1}
+.mac-widget[data-span="half"]{grid-column:span 1}
+.mac-widget{position:relative;min-width:0;width:100%;border-radius:19px;background:var(--mac-glass);border:1px solid var(--mac-glass-line);
+  box-shadow:var(--mac-shadow-soft);color:var(--mac-ink);overflow:hidden;font-family:var(--mac-font);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+  transition:box-shadow .2s,border-color .2s,opacity .18s,transform .18s}
+
+/* 时钟 */
+.mac-w-clock{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px}
+.mac-w-clock-l{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mac-w-clock-l small{color:var(--mac-muted);font-size:8.5px;font-weight:700;letter-spacing:.18em;white-space:nowrap}
+#page-home #clock{color:var(--mac-ink);font:700 22px/1.1 var(--mac-font);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.mac-w-date{flex:none;color:var(--mac-muted);font-size:10.5px;font-weight:500;white-space:nowrap;letter-spacing:.02em}
+
+/* 日历 */
+#page-home .mac-w-cal{padding:11px 13px 10px}
+#page-home .calendar-card h4{margin:0 0 7px;text-align:center;color:var(--mac-ink);font:600 11.5px/1.3 var(--mac-font);letter-spacing:.02em}
+#page-home .cal-grid{gap:2px}
+#page-home .cal-grid span{padding:4px 0;border-radius:7px;color:var(--mac-ink);font-size:9.5px}
+#page-home .cal-grid .wd{color:var(--mac-muted);font-size:8.5px;padding-bottom:4px}
+#page-home .cal-grid .today{background:var(--accent);color:#fff;font-weight:600;box-shadow:0 3px 8px rgba(232,163,60,.35)}
+
+/* 天气 */
+#page-home .mac-w-weather{padding:11px 13px 10px;overflow:visible}
+#page-home .weather-top{align-items:flex-start;font-size:11px;color:var(--mac-ink)}
+#page-home .weather-top .city{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:11px}
+#page-home .weather-top .city small{color:var(--mac-muted);font-size:8px}
+#page-home .weather-top .temp-big{font:600 27px/1 var(--mac-font);color:var(--mac-ink);letter-spacing:-.02em}
+#page-home .weather-mid{align-items:center;margin:5px 0 8px}
+#page-home .weather-mid b{font-size:11.5px;font-weight:600}
+#page-home .weather-mid small{font-size:9px;color:var(--mac-muted)}
+#page-home .weather-ico{font-size:25px;color:#f0b95c;filter:drop-shadow(0 3px 6px rgba(230,170,70,.28))}
+#page-home .forecast{gap:3px;padding:8px 0 0;border-top:1px solid var(--mac-sep);border-bottom:0}
+#page-home .forecast div{gap:2px}
+#page-home .forecast span{font-size:8.5px;color:var(--mac-muted)}
+#page-home .forecast b{font-size:10.5px;font-weight:600}
+#page-home .forecast small{font-size:8px;color:#7fa8c9}
+#page-home .weather-foot{margin-top:0;padding-top:8px;border-top:1px solid var(--mac-sep);font-size:8.5px;
+  color:var(--mac-muted);gap:6px}
+#page-home .weather-city-trigger{padding:0;border:0;background:transparent;color:inherit;cursor:pointer;font:inherit;text-align:left}
+#page-home .weather-city-trigger:hover{color:var(--accent-deep)}
+#page-home .weather-card{position:relative}
+#page-home .weather-card.is-loading{opacity:.72}
+#page-home .weather-status{min-height:13px;margin-top:5px;color:var(--mac-muted);font-size:8px;line-height:1.35}
+#page-home .weather-picker{position:absolute;z-index:12;left:8px;right:8px;top:8px;padding:11px;border:1px solid var(--mac-sep);border-radius:14px;background:var(--mac-panel,rgba(255,255,255,.97));box-shadow:0 16px 32px rgba(50,40,30,.18);backdrop-filter:blur(16px)}
+#page-home .weather-picker-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--mac-ink);font-size:11px}
+#page-home .weather-close{width:22px;height:22px;border:0;border-radius:50%;background:var(--mac-chip);color:var(--mac-muted);cursor:pointer;font-size:16px;line-height:1}
+#page-home .weather-picker-row{display:flex;gap:5px}
+#page-home .weather-search{min-width:0;flex:1;height:28px;padding:0 8px;border:1px solid var(--mac-sep);border-radius:8px;background:var(--mac-bg,rgba(255,255,255,.7));color:var(--mac-ink);font-size:10px;outline:none}
+#page-home .weather-picker-row button,.weather-locate{height:28px;padding:0 9px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;font-size:10px}
+#page-home .weather-locate{width:100%;margin-top:6px;background:var(--mac-chip);color:var(--mac-ink);border:1px solid var(--mac-sep)}
+#page-home .weather-results{display:grid;gap:4px;max-height:145px;overflow:auto;margin-top:7px}
+#page-home .weather-result{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:6px 8px;border:1px solid transparent;border-radius:8px;background:var(--mac-chip);color:var(--mac-ink);cursor:pointer;text-align:left}
+#page-home .weather-result:hover{border-color:var(--accent);background:rgba(232,163,60,.12)}
+#page-home .weather-result b{font-size:10px;font-weight:600}
+#page-home .weather-result small,.weather-result-status{color:var(--mac-muted);font-size:8px}
+#page-home .weather-picker-note{display:block;margin-top:7px;color:var(--mac-muted);font-size:7.5px;line-height:1.4}
+
+/* 音乐小组件 */
+#page-home .mac-widgets .music-mini{padding:11px 13px 10px}
+#page-home .mac-widgets .music-mini .mini-head{margin-bottom:8px;color:var(--mac-muted);
+  font:700 8.5px/1.3 var(--mac-font);letter-spacing:.18em}
+#page-home .mac-widgets .mini-source{color:var(--accent-deep);font-size:7.5px;letter-spacing:.04em;opacity:.9}
+#page-home .mac-widgets .mini-body{gap:10px}
+#page-home .mac-widgets .mini-disc{width:52px;height:52px;box-shadow:0 5px 14px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.35)}
+#page-home .mac-widgets .mini-disc img{width:21px;height:21px}
+#page-home .mac-widgets .mini-info b{color:var(--mac-ink);font:600 12.5px/1.35 var(--mac-font);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-home .mac-widgets .mini-info small{color:var(--mac-muted);font-size:9.5px}
+#page-home .mac-widgets .bar{height:3px;margin:7px 0 3px;background:rgba(130,110,130,.22)}
+#page-home .mac-widgets .bar i{background:linear-gradient(90deg,var(--accent),var(--violet))}
+#page-home .mac-widgets .mini-time{font-size:8.5px;color:var(--mac-muted)}
+#page-home .mac-widgets .mini-controls{justify-content:flex-start;gap:4px;margin-top:6px;color:var(--mac-ink)}
+#page-home .mac-widgets .mini-controls button{width:24px;height:24px;font-size:10px;background:var(--mac-chip);
+  color:var(--mac-ink);box-shadow:none;border:1px solid var(--mac-sep);transition:background .18s,transform .18s}
+#page-home .mac-widgets .mini-controls button:hover{background:var(--mac-hover);transform:translateY(-1px)}
+#page-home .mac-widgets .mini-controls button[data-action="player"]{background:var(--violet);border-color:transparent;color:#fff;
+  box-shadow:0 4px 10px rgba(111,97,214,.34)}
+#page-home .mac-widgets .mini-controls .mini-mode{border-radius:8px}
+
+/* 个人名片小组件（renderProfile 渲染 img / h2 / p / socials / stats） */
+#page-home .mac-widgets .profile-card{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:10px;align-items:center;
+  padding:11px 13px 10px;text-align:left}
+#page-home .mac-widgets .profile-card .avatar{grid-row:1/3;width:42px;height:42px;margin:0;border:0;border-radius:12px;
+  object-fit:cover;transform:none;box-shadow:0 4px 12px rgba(16,8,30,.24)}
+#page-home .mac-widgets .profile-card .profile-name{grid-column:2;margin:0;color:var(--mac-ink);
+  font-family:'Noto Serif SC',serif;font-size:14px;line-height:1.25;letter-spacing:.02em}
+#page-home .mac-widgets .profile-card .profile-quote{grid-column:2;margin:0;color:var(--mac-muted);font-family:var(--mac-font);
+  font-style:normal;font-size:9px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#page-home .mac-widgets .profile-card .socials{grid-column:1/-1;display:flex;justify-content:flex-start;gap:5px;
+  margin-top:8px;padding-top:8px;border-top:1px solid var(--mac-sep)}
+#page-home .mac-widgets .profile-card .socials a{width:21px;height:21px;font-size:9.5px;background:var(--mac-chip);
+  border:1px solid var(--mac-sep);color:var(--mac-ink)}
+#page-home .mac-widgets .profile-card .socials a:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+#page-home .mac-widgets .profile-card .stats{grid-column:1/-1;display:flex;gap:14px;margin-top:7px;padding-top:7px;
+  border-top:1px solid var(--mac-sep)}
+#page-home .mac-widgets .profile-card .stats div{display:flex;align-items:baseline;gap:4px}
+#page-home .mac-widgets .profile-card .stats b{font-family:var(--mac-font);font-size:12.5px;font-weight:700;color:var(--accent-deep)}
+#page-home .mac-widgets .profile-card .stats span{font-size:8.5px;color:var(--mac-muted)}
+
+/* ---------- Dock（程序坞） ---------- */
+.mac-dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:36;display:flex;align-items:flex-end;
+  justify-content:center;gap:5px;max-width:calc(100vw - 16px);padding:7px 10px 6px;border-radius:23px;
+  background:rgba(255,250,244,.5);border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 20px 44px rgba(12,6,26,.3),inset 0 1px 0 rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6);overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none}
+.mac-dock::-webkit-scrollbar{display:none}
+body.dark .mac-dock{background:rgba(32,26,42,.58);border-color:rgba(255,255,255,.15)}
+.mac-dock-item{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 2px;
+  border:0;background:none;cursor:pointer;font-family:var(--mac-font);transform-origin:50% 100%;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
+.mac-dock.is-mag .mac-dock-item{transition:none}
+.mac-dock-item .mac-app{width:46px;height:46px;border-radius:12px;transition:box-shadow .18s}
+.mac-dock-item:hover .mac-app{box-shadow:0 14px 24px rgba(12,6,26,.4),inset 0 1px 0 rgba(255,255,255,.45)}
+.mac-dock-item:focus-visible{outline:2px solid var(--accent-deep);outline-offset:3px;border-radius:12px}
+.mac-dock-dot{width:4px;height:4px;border-radius:50%;background:var(--accent-deep);opacity:0;transition:opacity .2s}
+.mac-dock-item.is-active .mac-dock-dot{opacity:1}
+.mac-dock-tip{position:absolute;left:50%;bottom:calc(100% + 11px);z-index:2;transform:translate(-50%,4px);padding:4px 9px;
+  border-radius:8px;background:rgba(28,20,38,.86);color:#fff;font-size:10.5px;font-weight:500;letter-spacing:.02em;
+  white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;box-shadow:0 6px 14px rgba(0,0,0,.28);
+  transition:opacity .15s,transform .15s,visibility .15s}
+.mac-dock-item:hover .mac-dock-tip{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.mac-dock-sep{flex:none;align-self:center;width:1px;height:38px;margin:0 3px;background:rgba(60,40,66,.2)}
+body.dark .mac-dock-sep{background:rgba(255,255,255,.22)}
+
+/* 最小化到 Dock 的窗口缩略图（仅桌面端显示，手机/平板仍用恢复卡片） */
+.mac-dock-win{display:none;position:relative;flex:none;padding:0;border:0;background:none;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.mac-min-thumb{display:flex;flex-direction:column;width:64px;height:46px;border-radius:10px;overflow:hidden;
+  background:linear-gradient(180deg,#fffdf9,#f5eee4);border:1px solid rgba(255,255,255,.78);
+  box-shadow:0 6px 14px rgba(12,6,26,.28),0 0 0 1px rgba(60,40,66,.07);
+  transition:box-shadow .18s ease,transform .18s ease}
+.mac-dock-win:hover .mac-min-thumb{transform:translateY(-1px);
+  box-shadow:0 10px 20px rgba(12,6,26,.36),0 0 0 1.5px hsl(var(--accent-hue) 76% 54% / .6)}
+.mac-min-bar{display:flex;align-items:center;gap:2.5px;height:11px;padding:0 5px;background:rgba(60,40,66,.06)}
+.mac-min-bar i{width:3.5px;height:3.5px;border-radius:50%}
+.mac-min-bar i:nth-child(1){background:#ff5f57}
+.mac-min-bar i:nth-child(2){background:#febc2e}
+.mac-min-bar i:nth-child(3){background:#28c840}
+.mac-min-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:0 6px}
+.mac-min-body i{display:block;height:3px;border-radius:99px;background:rgba(74,52,64,.14)}
+.mac-min-body i:nth-child(1){width:84%;background:linear-gradient(90deg,hsl(var(--accent-hue) 82% 60% / .62),rgba(74,52,64,.14))}
+.mac-min-body i:nth-child(2){width:60%}
+.mac-min-body i:nth-child(3){width:72%}
+body.dark .mac-min-thumb{background:linear-gradient(180deg,#2c2438,#1c1728);border-color:rgba(255,255,255,.14);
+  box-shadow:0 6px 14px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06)}
+body.dark .mac-min-bar{background:rgba(255,255,255,.07)}
+body.dark .mac-min-body i{background:rgba(255,255,255,.16)}
+body.dark .mac-min-body i:nth-child(1){background:linear-gradient(90deg,hsl(var(--accent-hue) 82% 62% / .66),rgba(255,255,255,.16))}
+
+/* ---------- 菜单栏时钟 ---------- */
+.mac-menubar-clock{display:none;align-items:center;gap:6px;margin-left:2px;color:var(--ink-soft);
+  font:600 12px/1 var(--mac-font);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.01em}
+
+/* ============================================================
+   桌面尺寸（≥1180px）
+   ============================================================ */
+@media (min-width:1180px){
+  /* 首页两段一屏吸附：首屏画布 ↔ 桌面 */
+  html:has(body.home-active){scroll-snap-type:y mandatory}
+  .home-canvas,.mac-desktop{scroll-snap-align:start;scroll-snap-stop:always}
+
+  /* 导航栏 → 半透明菜单栏（盖在画布上时完全透明，进入桌面后变毛玻璃） */
+  body.home-active .nav{height:44px;background:rgba(251,247,241,.62);
+    -webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6);
+    border-bottom:1px solid rgba(255,255,255,.3);box-shadow:0 1px 0 rgba(40,20,50,.08);
+    transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
+  body.dark.home-active .nav{background:rgba(25,19,33,.58);border-bottom-color:rgba(255,255,255,.1)}
+  body.home-active:not(.home-scrolled) .nav,
+  body.dark.home-active:not(.home-scrolled) .nav{background:transparent;border-bottom-color:transparent;box-shadow:none;
+    -webkit-backdrop-filter:none;backdrop-filter:none}
+  body.home-active:not(.home-scrolled) .logo{color:#fff}
+  body.home-active:not(.home-scrolled) .nav-links a{color:rgba(255,255,255,.82)}
+  body.home-active:not(.home-scrolled) .nav-links a:hover,
+  body.home-active:not(.home-scrolled) .nav-links a.active{color:#fff}
+  body.home-active:not(.home-scrolled) .mac-menubar-clock{color:rgba(255,255,255,.9)}
+  body.home-active:not(.home-scrolled) .theme-btn{background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
+  body.home-active:not(.home-scrolled) .gs-nav-btn{color:#fff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
+  body.home-active .nav-inner{max-width:none;height:44px;padding:0 20px;gap:14px}
+  body.home-active .logo{font-size:15px;letter-spacing:.01em;transition:color .3s ease}
+  body.home-active .logo span{font-size:13px}
+  body.home-active .nav-links{gap:15px;flex-wrap:nowrap}
+  body.home-active .nav-links a{font-size:12.5px;padding:4px 0;letter-spacing:.02em;transition:color .25s ease}
+  body.home-active .nav-links a.active::after{bottom:-2px;width:4px;height:4px}
+  body.home-active .theme-btn{width:26px;height:26px;font-size:13px;background:rgba(255,255,255,.42);transition:background .3s ease,color .3s ease}
+  body.dark.home-active .theme-btn{background:rgba(255,255,255,.12)}
+  body.home-active .mac-menubar-clock{display:inline-flex;transition:color .3s ease}
+
+  /* ① 画布：一屏铺满（导航之下） */
+  .home-canvas{height:calc(100svh - 44px);min-height:560px}
+  .canvas-copy{margin-left:clamp(40px,7vw,110px);padding:0}
+  .canvas-foot{left:clamp(34px,4vw,60px);right:clamp(34px,4vw,60px);bottom:clamp(24px,4vh,40px)}
+
+  /* ② 正式主页：一屏桌面舞台 */
+  .mac-desktop{display:block;height:calc(100svh - 44px);min-height:0;padding:0;overflow:hidden}
+  .mac-desktop>*{z-index:auto}
+  .mac-aurora,.mac-grid{z-index:0}
+
+  /* 左列：桌面图标（贴顶）→ 短句 → 项目小组件（贴底） */
+  .mac-left{display:flex;flex-direction:column;position:absolute;left:34px;top:24px;bottom:92px;width:252px;z-index:3;gap:4px}
+  .mac-icons{order:0;flex:none;display:flex;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:2px;margin-top:0}
+  .mac-desk-item{width:104px;padding:5px 6px 4px}
+  .mac-desk-ico.mac-ico-folder{width:46px;height:43px}
+  .mac-desk-item .mac-app{width:42px;height:42px;border-radius:11px}
+  .mac-quote{order:1;margin:auto 0 0;padding:0 6px 12px;font-size:15px}
+  #page-home .home-featured{order:2;flex:none;width:244px;margin:0}
+  #page-home .home-project-card{height:150px;border-radius:18px}
+  #page-home .home-project-copy h2{font-size:25px}
+
+  /* 顶部独立搜索栏：悬浮在窗口上方的半透明胶囊，居中于主窗口列 */
+  .mac-desktop>.mac-spotlight{position:absolute;top:12px;left:308px;right:372px;z-index:6;margin:0 auto;
+    width:min(520px,100%);height:40px;padding:0 12px 0 16px;border-radius:999px}
+  .mac-spotlight-ico{font-size:16px}
+  .mac-spotlight input{font-size:12.5px}
+  .mac-spotlight-kbd{min-width:20px;height:20px;padding:0 5px;font-size:9px}
+
+  /* 主窗口 */
+  .mac-window{position:absolute;left:308px;right:372px;top:62px;bottom:92px;z-index:4;min-width:0;border-radius:17px;
+    -webkit-backdrop-filter:blur(24px) saturate(1.45);backdrop-filter:blur(24px) saturate(1.45);
+    transition:left .36s cubic-bezier(.2,.8,.2,1),right .36s cubic-bezier(.2,.8,.2,1),top .36s cubic-bezier(.2,.8,.2,1),bottom .36s cubic-bezier(.2,.8,.2,1)}
+  /* 从最小化 / 关闭恢复时的短弹出（desktop.js 在恢复瞬间加 .is-restoring） */
+  .mac-window.is-restoring{animation:winRestore .28s cubic-bezier(.22,1,.36,1)}
+  @keyframes winRestore{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+  .mac-window-body{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--mac-sep) transparent}
+  .mac-window-body::-webkit-scrollbar{width:8px}
+  .mac-window-body::-webkit-scrollbar-thumb{background:rgba(90,70,95,.24);border-radius:8px;border:2px solid transparent;background-clip:content-box}
+  .mac-window-body::-webkit-scrollbar-track{background:transparent}
+
+  /* 右列小组件：整行 / 半宽双列网格（与参考图红框布局一致） */
+  .mac-widgets{position:absolute;left:auto;right:48px;top:24px;bottom:76px;width:292px;z-index:3;display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;gap:10px;align-content:start;align-items:stretch;
+    overflow-y:auto;overflow-x:hidden;padding:0 3px 4px 0;scrollbar-width:none}
+  .mac-widgets::-webkit-scrollbar{display:none}
+  .mac-widget{min-width:0;width:100%;border-radius:18px}
+  .mac-icons{max-width:210px;gap:2px}
+  .mac-desk-item{width:98px}
+  /* 桌面端收紧日历/天气纵向节奏，让默认 5 个组件一屏放下、留白更舒适 */
+  #page-home .mac-w-cal{padding:10px 12px 8px}
+  #page-home .cal-grid{gap:1px}
+  #page-home .cal-grid span{padding:3px 0}
+  #page-home .mac-w-weather{padding:10px 14px 9px}
+  #page-home .weather-mid{margin:4px 0 6px}
+  #page-home .forecast{padding-top:6px}
+  #page-home .weather-foot{padding-top:6px}
+  #page-home .weather-status{min-height:0;margin-top:2px;font-size:7.5px}
+  #page-home .weather-status:empty{display:none}
+  #page-home .mac-widgets .music-mini{padding:10px 13px 9px}
+  #page-home .mac-widgets .profile-card{padding:10px 13px 9px}
+
+  /* Dock */
+  .mac-dock{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);max-width:none;overflow:visible;padding:7px 10px 6px}
+  .mac-dock-item .mac-app{width:46px;height:46px}
+
+  /* 绿按钮：放大窗口 */
+  #macDesktop.win-zoom .mac-window{left:24px;right:24px;top:12px;bottom:84px;z-index:8}
+  #macDesktop.win-zoom .mac-left,#macDesktop.win-zoom .mac-widgets,#macDesktop.win-zoom .mac-spotlight,
+  #macDesktop.win-zoom .widget-lib{opacity:0;pointer-events:none;transition:opacity .25s ease}
+  #macDesktop.win-zoom .mac-dock{z-index:9}
+  /* 收起窗口后的恢复卡片：只在桌面中央浮出一张小玻璃卡，不遮挡桌面图标、小组件和 Dock */
+  .mac-reopen{display:none;position:absolute;left:50%;top:50%;right:auto;bottom:auto;width:auto;
+    max-width:calc(100% - 48px);
+    transform:translate(-50%,-50%);z-index:5;flex-direction:column;padding:24px 30px 22px;gap:3px;text-align:center;
+    border-radius:22px;border:1px solid var(--mac-glass-line);background:var(--mac-glass-strong);color:var(--mac-ink);
+    box-shadow:var(--mac-shadow);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5)}
+  .mac-reopen:hover{background:var(--mac-glass-strong);transform:translate(-50%,calc(-50% - 3px))}
+  .mac-reopen-ico{width:54px;height:54px;border-radius:15px;font-size:23px;margin-bottom:8px;
+    box-shadow:0 8px 18px hsl(var(--accent-hue) 70% 46% / .36)}
+  .mac-reopen b{font-size:17px;letter-spacing:.01em}
+  .mac-reopen small{color:var(--mac-muted);font-size:11px}
+  /* 红按钮（关闭）：窗口关掉，桌面中央浮出重新打开卡片 */
+  #macDesktop.win-closed .mac-reopen{display:flex;animation:reopenIn .3s cubic-bezier(.22,1,.36,1)}
+  @keyframes reopenIn{from{opacity:0;transform:translate(-50%,-44%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+  /* 黄按钮（最小化）：窗口向 Dock 收拢缩小，收进 Dock 右侧分隔线后的窗口缩略图（不放中央卡片） */
+  #macDesktop.win-min .mac-reopen{display:none}
+  #macDesktop.win-min .mac-window{display:flex;opacity:0;transform:translateY(14px) scale(.06);transform-origin:50% 100%;
+    visibility:hidden;pointer-events:none;
+    transition:opacity .3s ease,transform .38s cubic-bezier(.5,0,.65,.25),visibility 0s linear .38s}
+  #macDesktop.win-min .mac-dock-win{display:flex;animation:minChipIn .38s cubic-bezier(.22,1.35,.36,1)}
+  @keyframes minChipIn{from{opacity:0;transform:translateY(-16px) scale(.3)}to{opacity:1;transform:none}}
+
+  /* 窗口关闭时：Dock 主页图标亮起指示点并轻跳一下，提示点它可重新打开 */
+  #macDesktop.win-closed #macDock [data-page="home"] .mac-dock-dot{opacity:1;background:var(--violet)}
+  #macDesktop.win-closed #macDock [data-page="home"]{animation:dockNudge .62s cubic-bezier(.3,1.2,.4,1)}
+  @keyframes dockNudge{0%,100%{translate:0 0}32%{translate:0 -5px}64%{translate:0 -1px}}
+}
+
+/* 矮屏（1366×768 / 1280×720 等）压缩左列与小组件，保证一屏装下 */
+@media (min-width:1180px) and (max-height:840px){
+  .mac-left{top:18px;bottom:84px}
+  .mac-quote{display:none}
+  .mac-icons{gap:0}
+  .mac-desk-item{padding:3px 6px 3px}
+  .mac-desk-ico.mac-ico-folder{width:38px;height:35px}
+  .mac-desk-item .mac-app{width:34px;height:34px;border-radius:9px}
+  .mac-desk-item .mac-app svg{width:64%;height:64%}
+  .mac-desk-label{font-size:10px}
+  #page-home .home-project-card{height:124px}
+  #page-home .home-project-copy{padding:10px 12px 9px}
+  #page-home .home-project-copy h2{font-size:21px;margin:5px 0 3px}
+  #page-home .home-project-copy p{-webkit-line-clamp:2;font-size:9.5px}
+  .mac-desktop>.mac-spotlight{top:10px;height:38px}
+  .mac-window{top:56px;bottom:84px}
+  .mac-widgets{top:18px;bottom:72px}
+  .mac-desk-item{width:92px}
+  .mac-w-clock{padding:8px 13px}
+  #page-home #clock{font-size:19px}
+  #page-home .mac-w-cal{padding:8px 12px 8px}
+  #page-home .cal-grid span{padding:3px 0}
+  #page-home .mac-w-weather{padding:9px 12px 9px}
+  #page-home .weather-mid{margin:3px 0 6px}
+  #page-home .forecast{padding-top:6px}
+  #page-home .weather-foot{padding-top:6px;margin-top:0}
+  #page-home .mac-widgets .music-mini{padding:9px 12px 9px}
+  .mac-reopen{padding:18px 24px 16px}
+  .mac-reopen-ico{width:46px;height:46px;border-radius:13px;font-size:20px;margin-bottom:6px}
+  .mac-reopen b{font-size:15.5px}
+}
+
+/* ---------- 小屏微调 ---------- */
+@media (max-width:640px){
+  .home-canvas{min-height:520px}
+  .canvas-copy{margin:0;padding:16px 20px 112px;width:100%;max-width:none}
+  .canvas-copy h1{font-size:clamp(3rem,15vw,3.8rem)}
+  .canvas-copy .hero-motto{font-size:15px;margin-top:14px}
+  .canvas-copy .hero-introduction{font-size:11.5px;max-width:300px;margin-bottom:18px}
+  .canvas-copy .hero-btn{padding:10px 18px;font-size:12.5px}
+  .canvas-hint{margin-top:18px;font-size:10px}
+  .canvas-foot{left:18px;right:18px;bottom:80px;align-items:center} /* 避开固定在底部的 Dock */
+  .canvas-caption{padding:8px 12px 8px 10px;border-radius:12px;gap:8px}
+  .canvas-index{min-width:28px;height:26px;font-size:10.5px}
+  .canvas-caption-txt small{font-size:7.5px}
+  .canvas-caption-txt b{font-size:11px;max-width:42vw}
+  .home-canvas .home-eyebrow{font-size:9px;letter-spacing:.18em;margin-bottom:14px}
+
+  #page-home .mac-desktop{padding:12px 12px 110px;gap:11px}
+  .mac-icons{gap:2px}
+  .mac-desk-item{width:76px}
+  .mac-desk-ico.mac-ico-folder{width:46px;height:42px}
+  .mac-desk-item .mac-app{width:40px;height:40px;border-radius:11px}
+  .mac-desk-label{font-size:10.5px}
+  .mac-quote{font-size:13.5px}
+  #page-home .home-post-list .post{padding:8px 9px;gap:10px;border-radius:12px}
+  #page-home .home-post-list .post img,#page-home .home-post-list .post-gradient-cover{width:80px;height:56px;border-radius:8px}
+  #page-home .home-post-list .post h3{font-size:13px}
+  #page-home .home-post-list .post p{display:none}
+  .mac-titlebar{height:40px;padding:0 10px}
+  .mac-chip{display:none}
+  .mac-spotlight{height:42px;padding:0 12px 0 14px;border-radius:15px}
+  .mac-spotlight-kbd{display:none}
+  .mac-window-body{padding:11px 10px 12px}
+  #page-home .home-search-hint{display:none}
+  .mac-statusbar{padding:0 10px;font-size:9px}
+  .mac-statusbar span:last-child{display:none}
+  .mac-dock{left:8px;right:8px;bottom:10px;transform:none;justify-content:center;gap:3px;padding:6px 6px;border-radius:20px}
+  .mac-dock-item .mac-app{width:38px;height:38px;border-radius:11px}
+  .mac-dock-item.dock-minor{display:none}
+  .mac-dock-sep{margin:0 1px;height:32px}
+  body.home-active .appearance-dock{display:none}
+  .mac-widgets{gap:9px}
+  .mac-widget{border-radius:17px}
+  #page-home .mac-w-profile .stats{display:none}
+}
+@media (max-width:400px){
+  .mac-widgets{grid-template-columns:1fr}
+  .mac-widget[data-span="half"],.mac-w-cal,.mac-w-weather{grid-column:1/-1}
+}
+
+/* ---------- 可拖拽 / 可删除的小组件工具条 ---------- */
+.mac-widget-tools{position:absolute;top:6px;right:6px;z-index:15;display:flex;align-items:center;gap:3px;
+  padding:3px;border-radius:10px;background:var(--mac-glass-strong);border:1px solid var(--mac-glass-line);
+  box-shadow:0 6px 16px rgba(20,10,35,.16);opacity:0;pointer-events:none;transform:translateY(-3px);
+  transition:opacity .18s,transform .18s;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.mac-widget:hover .mac-widget-tools,.mac-widget:focus-within .mac-widget-tools,
+#macDesktop.widgets-editing .mac-widget .mac-widget-tools{opacity:1;pointer-events:auto;transform:none}
+.w-tool{flex:none;display:grid;place-items:center;width:19px;height:19px;padding:0;border:0;border-radius:6px;
+  background:transparent;color:var(--mac-muted);font:600 11px/1 var(--mac-font);cursor:pointer;transition:background .16s,color .16s}
+.w-tool:hover{background:var(--mac-hover);color:var(--mac-ink)}
+.w-tool.w-drag{cursor:grab;font-size:12px;letter-spacing:-1px}
+.w-tool.w-drag:active{cursor:grabbing}
+.w-tool.w-del:hover{background:rgba(232,92,96,.18);color:#e45b60}
+.w-tool.w-span.is-full{color:var(--accent-deep)}
+.mac-widget.is-dragging{opacity:.42;transform:scale(.97);box-shadow:var(--mac-shadow)}
+.mac-widget.drop-before{box-shadow:0 -4px 0 0 var(--accent),var(--mac-shadow)}
+.mac-widget.drop-after{box-shadow:0 4px 0 0 var(--accent),var(--mac-shadow)}
+.widget-drop-slot{grid-column:span 1;min-height:74px;border:1.5px dashed var(--accent);border-radius:16px;
+  background:hsl(var(--accent-hue) 80% 60% / .12);display:grid;place-items:center;color:var(--accent-deep);
+  font:600 10px/1.4 var(--mac-font);letter-spacing:.04em}
+
+/* 空半宽槽位：呼应参考图右侧留空卡片，点按直接打开组件库 */
+.widget-slot{grid-column:span 1;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  padding:12px;border-radius:18px;border:1px dashed var(--mac-glass-line);background:hsl(var(--accent-hue) 60% 90% / .12);
+  color:var(--mac-muted);cursor:pointer;font-family:var(--mac-font);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .2s,background .2s,color .2s}
+body.dark .widget-slot{background:rgba(255,255,255,.04)}
+.widget-slot:hover{border-color:var(--accent);background:hsl(var(--accent-hue) 80% 60% / .14);color:var(--mac-ink)}
+.widget-slot i{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;border:1px solid var(--mac-glass-line);
+  background:var(--mac-glass-strong);font-style:normal;font-size:18px;color:var(--accent-deep)}
+.widget-slot b{font-size:11px;font-weight:600}
+.widget-slot small{font-size:8.5px;opacity:.82}
+.widget-slot.drop-before,.widget-slot.drop-after{border-color:var(--accent);border-style:solid;box-shadow:0 0 0 3px hsl(var(--accent-hue) 80% 60% / .22)}
+
+/* 组件库入口：左侧桌面图标，打开后变为左侧独立应用窗口 */
+@media (max-width:1179px){
+  .mac-icons{order:1}
+  .mac-widgets{order:4}
+}
+
+/* 组件库新增组件的内容样式 */
+.w-quote{padding:13px 15px;display:flex;flex-direction:column;gap:6px}
+.w-quote small,.w-note small,.w-countdown small,.w-links small,.w-stats small{
+  color:var(--mac-muted);font:700 8.5px/1.3 var(--mac-font);letter-spacing:.16em}
+.w-quote p{margin:0;color:var(--mac-ink);font:500 12px/1.6 'Noto Serif SC',serif}
+.w-quote span{color:var(--mac-muted);font-size:9px}
+.w-note{padding:11px 13px;display:flex;flex-direction:column;gap:6px}
+.w-note textarea{width:100%;min-height:66px;resize:vertical;border:1px solid var(--mac-sep);border-radius:10px;
+  padding:8px 9px;background:var(--mac-chip);color:var(--mac-ink);font:400 11px/1.55 var(--mac-font);outline:none}
+.w-note textarea:focus{border-color:var(--accent)}
+.w-countdown{padding:11px 13px;display:flex;flex-direction:column;gap:4px}
+.w-countdown strong{color:var(--accent-deep);font:700 27px/1.1 var(--mac-font);font-variant-numeric:tabular-nums}
+.w-countdown strong em{font-style:normal;font-size:10px;font-weight:600;color:var(--mac-muted);margin-left:3px}
+.w-countdown b{color:var(--mac-ink);font-size:10.5px;font-weight:600}
+.w-links{padding:11px 13px;display:flex;flex-direction:column;gap:7px}
+.w-links-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.w-links-row a{display:flex;align-items:center;gap:5px;padding:6px 8px;border-radius:9px;background:var(--mac-chip);
+  border:1px solid var(--mac-sep);color:var(--mac-ink);font:600 10px/1.2 var(--mac-font);text-decoration:none;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;transition:background .18s,border-color .18s}
+.w-links-row a:hover{background:hsl(var(--accent-hue) 80% 60% / .18);border-color:var(--accent)}
+.w-stats{padding:11px 13px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+.w-stats div{display:flex;flex-direction:column;gap:3px;padding:8px 3px;border-radius:10px;background:var(--mac-chip)}
+.w-stats b{color:var(--accent-deep);font:700 16px/1 var(--mac-font)}
+.w-stats span{color:var(--mac-muted);font-size:8.5px}
+
+/* ---------- 桌面组件库：左侧独立应用窗口（与主窗口同款圆角玻璃 + 三色按钮） ---------- */
+.widget-lib{position:relative;display:flex;flex-direction:column;overflow:hidden;
+  --wl-panel:var(--mac-glass-strong);--wl-card:var(--mac-chip);
+  border-radius:17px;border:1px solid var(--mac-glass-line);background:var(--wl-panel);
+  color:var(--mac-ink);box-shadow:var(--mac-shadow);font-family:var(--mac-font);
+  -webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5)}
+body.dark .widget-lib{--wl-card:rgba(255,255,255,.075)}
+.widget-lib[hidden]{display:none}
+.widget-lib.is-opening{animation:wlWinIn .28s cubic-bezier(.22,1,.36,1)}
+@keyframes wlWinIn{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+.widget-lib.lib-min{animation:wlWinOut .24s cubic-bezier(.5,0,.7,.3) forwards;pointer-events:none}
+@keyframes wlWinOut{to{opacity:0;transform:translateX(-28px) scale(.82)}}
+.widget-lib-head{flex:none;height:42px}
+.widget-lib .mac-title small,.widget-lib .mac-chip{display:none}
+.widget-lib.wide .mac-title small,.widget-lib.lib-zoom .mac-title small,
+.widget-lib.wide .mac-chip,.widget-lib.lib-zoom .mac-chip{display:inline}
+.widget-lib.lib-zoom .mac-light.green::after{content:"−"}
+.widget-lib-body{flex:1;min-height:0;overflow-y:auto;padding:12px 13px 16px;scrollbar-width:thin}
+.wl-sec+.wl-sec{margin-top:16px}
+.wl-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
+.wl-sec-head h4{margin:0;font-size:11px;font-weight:700;letter-spacing:.04em}
+.wl-sec-head span{color:var(--mac-muted);font-size:9px}
+.widget-lib:not(.wide):not(.lib-zoom) .wl-sec-head span{display:none}
+.wl-active{display:grid;gap:5px}
+.wl-row{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:11px;background:var(--wl-card);
+  border:1px solid var(--mac-sep);transition:border-color .18s,opacity .18s}
+.wl-row.is-dragging{opacity:.45}
+.wl-row.drop-before{box-shadow:0 -3px 0 0 var(--accent)}
+.wl-row.drop-after{box-shadow:0 3px 0 0 var(--accent)}
+.wl-handle{flex:none;color:var(--mac-muted);font-size:13px;cursor:grab;letter-spacing:-1px;padding:0 2px}
+.wl-row-ico{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;
+  background:hsl(var(--accent-hue) 80% 60% / .16);color:var(--accent-deep);font-size:12px}
+.wl-row-main{flex:1;min-width:0}
+.wl-row-main b{display:block;font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl-row-main small{color:var(--mac-muted);font-size:8.5px}
+.wl-row-ops{flex:none;display:flex;align-items:center;gap:3px}
+.wl-btn{width:21px;height:21px;padding:0;border:1px solid var(--mac-sep);border-radius:6px;background:var(--mac-glass);
+  color:var(--mac-muted);cursor:pointer;font-size:10px;line-height:1;display:grid;place-items:center}
+.wl-btn:hover{color:var(--mac-ink);background:var(--mac-hover);border-color:var(--accent)}
+.wl-btn.wl-del:hover{color:#e45b60;border-color:#e45b60}
+.wl-btn.wl-span-on{color:var(--accent-deep);border-color:hsl(var(--accent-hue) 70% 58% / .5)}
+.wl-catalog{display:grid;grid-template-columns:1fr;gap:7px}
+.widget-lib.wide .wl-catalog,.widget-lib.lib-zoom .wl-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+.widget-lib.xwide .wl-catalog,.widget-lib.lib-zoom.xwide .wl-catalog{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wl-card{display:flex;flex-direction:column;gap:5px;padding:9px 10px;border-radius:12px;border:1px solid var(--mac-sep);
+  background:var(--wl-card);cursor:grab;transition:border-color .18s,background .18s,transform .18s}
+.wl-card:hover{border-color:var(--accent);background:hsl(var(--accent-hue) 80% 60% / .12);transform:translateY(-1px)}
+.wl-card.is-added{opacity:.72;cursor:default}
+.wl-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.wl-card-ico{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--mac-glass-strong);
+  color:var(--accent-deep);font-size:13px}
+.wl-card-size{color:var(--mac-muted);font-size:8.5px;padding:2px 6px;border-radius:6px;border:1px solid var(--mac-sep)}
+.wl-card b{font-size:11px;font-weight:600}
+.wl-card p{margin:0;color:var(--mac-muted);font-size:9px;line-height:1.4}
+.wl-card-add{align-self:flex-start;padding:4px 9px;border:0;border-radius:7px;background:var(--accent);color:#fff;
+  cursor:pointer;font:600 9.5px/1.3 var(--mac-font)}
+.wl-card.is-added .wl-card-add{background:var(--mac-chip);color:var(--mac-muted);border:1px solid var(--mac-sep);cursor:default}
+.widget-lib-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;
+  border-top:1px solid var(--mac-sep);background:hsl(var(--accent-hue) 40% 98% / .42);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+body.dark .widget-lib-foot{background:rgba(255,255,255,.04)}
+.wl-reset,.wl-done{padding:6px 11px;border-radius:9px;cursor:pointer;font:600 10.5px/1.2 var(--mac-font)}
+.wl-reset{border:1px solid var(--mac-sep);background:var(--mac-chip);color:var(--mac-muted)}
+.wl-reset:hover{color:var(--mac-ink);border-color:var(--accent)}
+.wl-done{border:0;background:var(--accent-deep);color:#fff}
+/* 右下角拖拽缩放手柄 */
+.lib-resize{position:absolute;right:2px;bottom:2px;z-index:3;width:18px;height:18px;cursor:nwse-resize;
+  border-right:2px solid var(--mac-muted);border-bottom:2px solid var(--mac-muted);border-bottom-right-radius:6px;opacity:.42;
+  transition:opacity .16s}
+.lib-resize:hover{opacity:.9}
+.widget-lib.lib-zoom .lib-resize{display:none}
+.widget-toast{position:fixed;left:50%;bottom:84px;z-index:130;transform:translate(-50%,10px);display:flex;align-items:center;gap:10px;
+  padding:9px 14px;border-radius:12px;border:1px solid var(--mac-glass-line);background:var(--mac-glass-strong);
+  color:var(--mac-ink);box-shadow:var(--mac-shadow);font:600 11px/1.4 var(--mac-font);opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.widget-toast.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.widget-toast button{border:0;background:transparent;color:var(--accent-deep);font:700 11px/1 var(--mac-font);cursor:pointer;padding:2px 4px}
+.widget-toast button:hover{text-decoration:underline}
+
+@media (max-width:1179px){
+  /* #page-home 自身是 z-index:2 的层叠上下文，打开窗口时整体提到导航之上 */
+  #page-home:has(#widgetLib:not([hidden])){z-index:60}
+  .widget-lib{position:fixed;inset:10px 10px 82px;z-index:120;width:auto;height:auto}
+  .widget-lib.lib-zoom{inset:10px 10px 82px}
+  .widget-lib-body{padding:12px 14px 16px}
+  .wl-catalog,.widget-lib.wide .wl-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lib-resize{display:none}
+}
+@media (max-width:640px){
+  .widget-lib{inset:8px 8px 76px;border-radius:16px}
+  .widget-toast{bottom:70px;max-width:calc(100vw - 24px)}
+}
+/* 桌面端定位放在基础样式之后，避免被 .widget-lib 基础 position 覆盖 */
+@media (min-width:1180px){
+  .widget-lib{position:absolute;left:24px;top:24px;width:274px;height:min(690px,calc(100svh - 160px));bottom:auto;z-index:8}
+  .widget-lib.lib-zoom{left:24px;right:372px;top:12px;bottom:84px;width:auto;height:auto;z-index:9}
+}
+@media (min-width:1180px) and (max-height:840px){
+  .widget-lib{top:18px;height:min(570px,calc(100svh - 124px))}
+  .widget-lib.lib-zoom{top:10px;bottom:76px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .canvas-slide,.canvas-slide img,.canvas-copy>*,.canvas-hint-ico,.mac-aurora span,.mac-desk-ico,.mac-desk-item,
+  .mac-dock-item,.mac-window,.mac-reopen,.mac-spotlight,#page-home .home-post-list .post,#page-home .home-project-card,#page-home .home-project-visual img,
+  .canvas-motes i{animation:none !important;transition:none !important}
+  .canvas-copy>*{opacity:1 !important;transform:none !important}
+  .mac-dock-item:hover,.mac-desk-item:hover .mac-desk-ico,.canvas-copy .hero-btn:hover{transform:none !important}
+  html:has(body.home-active){scroll-snap-type:none}
+}
+/* cloudflare asset refresh 2026-12-23T06:22:43.8318463Z */

@@ -1,0 +1,152 @@
+/* 主页开场动画：全屏画面 + 原声 + 底部半透明控制坞与快捷键提示（素材署名见 assets/intro/CREDITS.md）
+ * 不出影片源自带的 logo/标题/说明；控制坞包含暂停、快退/快进 5 秒、可拖拽进度条、片源切换、声音与跳过 */
+.intro{position:fixed;inset:0;z-index:4000;background:#06070b;color:#fff;overflow:hidden;
+  opacity:0;transition:opacity .5s ease;--intro-accent:#7f9bff}
+.intro[hidden]{display:none}
+.intro.is-on{opacity:1}
+.intro.is-leaving{opacity:0;transform:scale(1.015);transition:opacity .5s ease,transform .7s cubic-bezier(.4,0,.2,1)}
+
+.intro-stage{position:absolute;inset:0;overflow:hidden;cursor:pointer;background:#06070b}
+.intro-video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#06070b;
+  transform:scale(1.02);opacity:0;filter:blur(5px);
+  transition:opacity .6s ease,filter .7s ease,transform 1.1s cubic-bezier(.16,.6,.24,1),brightness .35s ease}
+.intro.is-on .intro-video{transform:scale(1);opacity:1;filter:none}
+.intro.is-switching .intro-video{opacity:0;filter:blur(6px);transform:scale(1.02);transition:opacity .18s ease,filter .18s ease,transform .18s ease}
+.intro.is-paused .intro-video{filter:brightness(.76)}
+.intro.is-ended .intro-video{filter:brightness(.74)}
+.intro.is-ended .intro-stage{cursor:pointer}
+
+/* 缓冲指示 */
+.intro-spin{position:absolute;left:50%;top:50%;z-index:3;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.14);border-top-color:rgba(255,255,255,.85);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.intro.is-buffering .intro-spin{opacity:1;animation:introSpin .9s linear infinite}
+@keyframes introSpin{to{transform:rotate(360deg)}}
+
+/* 顶部轻提示（切换片源 / 快进快退 / 静音状态） */
+.intro-toast{position:absolute;left:50%;top:clamp(18px,4vh,40px);z-index:9;padding:9px 18px;border-radius:99px;
+  font:500 13px/1 "Noto Sans SC",system-ui,sans-serif;letter-spacing:.06em;color:#fff;white-space:nowrap;
+  background:rgba(9,11,18,.78);border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;visibility:hidden;pointer-events:none;
+  transform:translate(-50%,-8px) scale(.96);
+  transition:opacity .28s ease,transform .32s cubic-bezier(.2,.9,.3,1.1),visibility .28s}
+.intro-toast.is-show{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+
+/* 底部控制坞 + 快捷键提示 */
+.intro-hud{position:absolute;left:50%;bottom:clamp(14px,2.4vh,26px);z-index:8;width:min(820px,calc(100vw - 28px));
+  display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateX(-50%) translateY(6px);
+  opacity:0;transition:opacity .45s ease,transform .5s ease;pointer-events:none}
+.intro.is-on .intro-hud{opacity:1;transform:translateX(-50%) translateY(0)}
+.intro.is-idle .intro-hud{opacity:.5}
+.intro.is-idle .intro-hud:hover,.intro.is-idle .intro-hud:focus-within{opacity:1}
+.intro.is-ended .intro-hud,.intro.is-leaving .intro-hud{opacity:0;visibility:hidden;transform:translateX(-50%) translateY(8px);
+  transition:opacity .3s ease,transform .3s ease,visibility .3s}
+
+.intro-bar{pointer-events:auto;display:flex;align-items:center;gap:6px;width:100%;padding:7px 9px;border-radius:16px;
+  background:rgba(9,11,18,.78);border:1px solid rgba(255,255,255,.15);color:#fff;
+  box-shadow:0 14px 40px rgba(0,0,0,.4)}
+
+.intro-btn{flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;cursor:pointer;color:#fff;
+  background:transparent;border:1px solid transparent;
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .15s ease}
+.intro-btn:hover{background:rgba(255,255,255,.14)}
+.intro-btn:active{transform:scale(.92)}
+.intro-btn:focus-visible{outline:2px solid rgba(255,255,255,.8);outline-offset:2px}
+.intro-btn span{display:grid;place-items:center}
+.intro-btn-main{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.16)}
+.intro-btn-main .ic-play{display:none}
+.intro.is-paused .intro-btn-main .ic-pause{display:none}
+.intro.is-paused .intro-btn-main .ic-play{display:grid}
+
+.intro-sound .ic-off{display:none}
+.intro.is-muted .intro-sound .ic-on{display:none}
+.intro.is-muted .intro-sound .ic-off{display:grid}
+.intro.is-muted .intro-sound{color:#ffd27a;background:rgba(255,210,122,.12);border-color:rgba(255,210,122,.32)}
+
+/* 进度条（可点击/拖拽） */
+.intro-progress{flex:1 1 auto;min-width:56px;height:34px;display:flex;align-items:center;cursor:pointer;touch-action:none;padding:0 2px;--p:0%}
+.intro-progress:focus-visible{outline:2px solid rgba(255,255,255,.8);outline-offset:2px;border-radius:8px}
+.intro-progress-track{position:relative;width:100%;height:5px;border-radius:99px;background:rgba(255,255,255,.2);transition:height .18s ease}
+.intro-progress:hover .intro-progress-track,.intro-progress.is-dragging .intro-progress-track{height:7px}
+.intro-progress-fill{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:99px;background:var(--intro-accent,#7f9bff);
+  box-shadow:0 0 12px color-mix(in srgb,var(--intro-accent,#7f9bff) 55%,transparent)}
+.intro-progress-thumb{position:absolute;top:50%;left:var(--p);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.5);transform:scale(.85);transition:transform .18s ease}
+.intro-progress:hover .intro-progress-thumb,.intro-progress.is-dragging .intro-progress-thumb{transform:scale(1.08)}
+
+.intro-time{flex:none;min-width:86px;text-align:center;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,"JetBrains Mono",monospace;
+  letter-spacing:.02em;color:rgba(255,255,255,.82);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 片源切换圆点 */
+.intro-themes{flex:none;display:flex;align-items:center;gap:2px;padding:0 2px}
+.intro-theme{width:20px;height:20px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center}
+.intro-theme i{display:block;width:8px;height:8px;border-radius:50%;background:var(--c,#fff);opacity:.5;
+  transition:opacity .2s ease,transform .2s ease,box-shadow .2s ease}
+.intro-theme:hover i{opacity:.95;transform:scale(1.15)}
+.intro-theme.is-active i{opacity:1;transform:scale(1.25);box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.intro-theme:focus-visible{outline:2px solid rgba(255,255,255,.8);outline-offset:1px}
+
+/* 跳过 */
+.intro-skip{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 12px;margin-left:2px;border-radius:99px;cursor:pointer;
+  color:#fff;font:500 12px/1 "Noto Sans SC",system-ui,sans-serif;letter-spacing:.08em;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);transition:background .2s ease,border-color .2s ease}
+.intro-skip:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.45)}
+.intro-skip:focus-visible{outline:2px solid rgba(255,255,255,.8);outline-offset:2px}
+.intro-skip kbd{height:17px;background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.18)}
+
+/* 键帽 */
+.intro kbd{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:5px;
+  font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#fff;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 -1px 0 rgba(0,0,0,.28)}
+
+/* 快捷键提示条 */
+.intro-hints{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;padding:6px 14px;border-radius:99px;
+  font:500 11px/1.5 "Noto Sans SC",system-ui,sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.86);
+  background:rgba(9,11,18,.64);border:1px solid rgba(255,255,255,.1);
+  text-shadow:0 1px 6px rgba(0,0,0,.55);pointer-events:none;white-space:nowrap}
+.intro-hints span{display:inline-flex;align-items:center;gap:5px}
+.intro-hints kbd{height:17px;margin:0 1px}
+
+/* 播放结束：停在末帧，只提示点击进入 */
+.intro-enter{position:absolute;left:50%;bottom:clamp(30px,7vh,64px);z-index:7;
+  display:inline-flex;align-items:center;gap:10px;padding:12px 26px;border-radius:99px;cursor:pointer;color:#fff;
+  font:500 14px/1 "Noto Sans SC",sans-serif;letter-spacing:.16em;
+  background:rgba(10,12,20,.74);border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 16px 46px rgba(0,0,0,.42);
+  opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,14px) scale(.96);
+  transition:opacity .4s ease,transform .5s cubic-bezier(.2,.9,.3,1.12),visibility .4s,background .25s,border-color .25s}
+.intro-enter i{font-style:normal;font-size:15px;letter-spacing:0;transition:transform .25s ease}
+.intro.is-ended .intro-enter{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0) scale(1)}
+.intro-enter:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.6)}
+.intro-enter:hover i{transform:translateX(3px)}
+.intro-enter:focus-visible{outline:2px solid rgba(255,255,255,.75);outline-offset:4px}
+
+body.intro-lock{overflow:hidden}
+body.intro-arrived main{animation:introMainIn .95s cubic-bezier(.2,.72,.2,1) both}
+body.intro-arrived .nav{animation:introNavIn .8s cubic-bezier(.2,.72,.2,1) both}
+@keyframes introMainIn{from{opacity:0;transform:scale(.985) translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes introNavIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+
+/* 外观坞中的重播入口 */
+.ap-intro-btn{margin-top:12px;width:100%;padding:9px 12px;border-radius:10px;cursor:pointer;font:500 12px/1 "Noto Sans SC",sans-serif;
+  color:var(--ink);background:rgba(255,255,255,.55);border:1px solid var(--line);transition:background .2s,border-color .2s}
+.ap-intro-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+body.dark .ap-intro-btn{background:rgba(255,255,255,.08)}
+
+@media(max-width:720px){
+  .intro-hints{display:none}
+  .intro-themes{display:none}
+  .intro-bar{gap:4px;padding:6px 7px}
+  .intro-time{min-width:0;font-size:10px}
+  .intro-skip kbd{display:none}
+  .intro-skip{padding:0 12px}
+}
+@media(max-width:420px){
+  .intro-time{display:none}
+  .intro-btn{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  .intro-video{transform:none;transition:opacity .3s ease}
+  .intro.is-leaving{transform:none}
+  .intro-enter{transition:opacity .25s ease}
+  .intro-spin{animation-duration:1.8s}
+}

@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "scripts": {
+    "cloudflare:build": "node cloudflare/build.mjs",
+    "cloudflare:deploy": "pnpm cloudflare:build && pnpm dlx wrangler deploy --config cloudflare/wrangler.toml"
+  },
+  "dependencies": {
+    "katex": "^0.16.47",
+    "markdown-it": "^14.3.4",
+    "markdown-it-cjk-friendly": "^3.0.0"
+  }
+}

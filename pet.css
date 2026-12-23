@@ -1,0 +1,169 @@
+/* ============================================================
+   呆猫八条 · 博客可拖拽宠物（2D SVG / 3D Three.js）
+   ============================================================ */
+.pet{
+  position:fixed;right:auto;bottom:auto;left:0;top:0;z-index:38;
+  width:156px;height:156px;cursor:grab;user-select:none;
+  touch-action:none;-webkit-user-select:none;-webkit-user-drag:none;
+  will-change:transform;outline:none;
+  perspective:760px;
+}
+.pet.is-3d{display:none}
+.pet.is-dragging{cursor:grabbing}
+.pet.is-dragging .bata-svg{filter:drop-shadow(0 18px 18px rgba(40,30,22,.22))}
+.pet .bata-rig{
+  width:100%;height:100%;transform-style:preserve-3d;
+  transform-origin:50% 92%;
+  will-change:transform;
+}
+.pet:not(.is-dragging):not(.is-jump):not(.is-trick) .bata-rig{
+  animation:bataBob 3.4s ease-in-out infinite;
+}
+.pet.no-anim .bata-rig{animation:none}
+@keyframes bataBob{
+  0%,100%{transform:translateY(0) scale(1,1)}
+  50%{transform:translateY(-4px) scale(1.012,.988)}
+}
+.pet .bata-tilt{
+  width:100%;height:100%;transform-origin:50% 78%;
+  will-change:transform;transform-style:preserve-3d;
+}
+.pet .bata-svg{
+  display:block;width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 8px 10px rgba(40,30,22,.16));
+  pointer-events:none;
+}
+.pet.is-jump .bata-rig{animation:bataJump .52s cubic-bezier(.22,.8,.32,1)}
+@keyframes bataJump{
+  0%{transform:translateY(0) scale(1.04,.94)}
+  32%{transform:translateY(-34px) scale(.96,1.06)}
+  62%{transform:translateY(-8px) scale(1.02,.98)}
+  78%{transform:translateY(0) scale(1.07,.91)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+.pet.is-trick .bata-rig{animation:bataTrick .9s cubic-bezier(.3,.7,.3,1)}
+@keyframes bataTrick{
+  0%{transform:translateY(0) rotate(0) scale(1)}
+  18%{transform:translateY(-26px) rotate(-14deg) scale(.98,1.04)}
+  55%{transform:translateY(-16px) rotate(190deg) scale(1.02,.98)}
+  82%{transform:translateY(0) rotate(352deg) scale(1.06,.92)}
+  100%{transform:translateY(0) rotate(360deg) scale(1)}
+}
+.pet.is-pet .bata-rig{animation:bataPet .5s ease}
+@keyframes bataPet{
+  0%{transform:scale(1,1)}
+  35%{transform:scale(1.06,.92)}
+  70%{transform:scale(.985,1.02)}
+  100%{transform:scale(1,1)}
+}
+
+/* ---------- 2D SVG 八条 ---------- */
+.bata-svg .bata-eye{transform-box:fill-box;transform-origin:center;transition:transform .07s linear}
+.bata-svg.is-blink .bata-eye{transform:scaleY(.07)}
+.bata-svg.is-wink .bata-eye-l{transform:scaleY(.07)}
+.bata-svg .bata-mouth{display:none}
+.bata-svg[data-mood="neutral"] .m-neutral,
+.bata-svg[data-mood="sleepy"] .m-sleepy,
+.bata-svg[data-mood="happy"] .m-happy,
+.bata-svg[data-mood="wow"] .m-wow,
+.bata-svg[data-mood="tongue"] .m-tongue,
+.bata-svg[data-mood="annoyed"] .m-annoyed,
+.bata-svg[data-mood="wink"] .m-wink{display:block}
+.bata-svg .bata-blush{opacity:0;transition:opacity .25s}
+.bata-svg[data-mood="happy"] .bata-blush,
+.bata-svg[data-mood="tongue"] .bata-blush,
+.bata-svg[data-mood="wink"] .bata-blush{opacity:.62}
+.bata-svg .bata-tail{transform-box:fill-box;transform-origin:0% 70%}
+.pet:not(.is-dragging) .bata-svg .bata-tail{animation:bataTail 2.8s ease-in-out infinite}
+@keyframes bataTail{
+  0%,100%{transform:rotate(0)}
+  50%{transform:rotate(-7deg)}
+}
+.bata-svg .bata-pupil-grp{transition:transform .12s ease-out}
+
+/* ---------- 3D 画布 ---------- */
+.bata-canvas{
+  /* 只渲染宠物周围的小块画布（脚本按位置移动），不再每帧清空整屏 */
+  position:fixed;left:0;top:0;z-index:37;
+  pointer-events:none;display:none;will-change:transform;
+}
+body.bata-3d .bata-canvas{display:block}
+body.bata-3d .pet{display:none}
+
+/* ---------- 气泡 ---------- */
+.bata-say{
+  position:fixed;z-index:41;left:0;top:0;pointer-events:none;
+  max-width:240px;white-space:nowrap;
+  background:rgba(255,253,249,.92);color:var(--ink);
+  border:1px solid var(--line);
+  font-size:12px;line-height:1.5;letter-spacing:.01em;
+  padding:8px 13px;border-radius:15px;
+  box-shadow:0 8px 22px rgba(80,58,36,.16);
+  opacity:0;transform:translate(-50%,6px) scale(.94);
+  transition:opacity .22s ease,transform .26s cubic-bezier(.2,.9,.3,1.3);
+  will-change:transform,opacity;
+}
+.bata-say.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.bata-say::after{
+  content:"";position:absolute;left:50%;bottom:-6px;width:11px;height:11px;
+  background:inherit;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  transform:translateX(-50%) rotate(45deg);border-radius:0 0 3px 0;
+}
+.bata-say.below::after{bottom:auto;top:-6px;transform:translateX(-50%) rotate(225deg);border-radius:0 0 3px 0}
+.bata-say.is-above{transform:translate(-50%,-100%) scale(.94)}
+.bata-say.is-above.show{transform:translate(-50%,-100%) scale(1)}
+body.dark .bata-say{background:rgba(52,46,56,.94);color:#f4ece2;border-color:rgba(255,255,255,.13)}
+.bata-say b{font-weight:600;color:var(--accent-deep)}
+body.dark .bata-say b{color:#ffcf8f}
+
+/* ---------- 宠物旁工具条 ---------- */
+.bata-bar{
+  position:fixed;z-index:42;left:0;top:0;display:flex;gap:4px;
+  padding:4px;border-radius:999px;
+  background:rgba(255,253,249,.9);border:1px solid var(--line);
+  box-shadow:0 6px 18px rgba(80,58,36,.16);
+  opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;
+  pointer-events:none;
+}
+.pet-wrap:hover .bata-bar,.bata-bar.show,.bata-bar:focus-within{opacity:1;transform:none;pointer-events:auto}
+body.bata-3d.bata-hover .bata-bar{opacity:1;transform:none;pointer-events:auto}
+body.dark .bata-bar{background:rgba(52,46,56,.92);border-color:rgba(255,255,255,.13)}
+.bata-bar button{
+  border:0;background:transparent;color:var(--ink-soft);cursor:pointer;
+  font:inherit;font-size:11px;line-height:1;padding:6px 9px;border-radius:999px;
+  transition:background .18s,color .18s;white-space:nowrap;
+}
+.bata-bar button:hover{background:hsl(var(--accent-hue) 80% 90% / .75);color:var(--accent-deep)}
+.bata-bar button.on{background:var(--accent);color:#fff}
+body.dark .bata-bar button{color:#d9cdc0}
+body.dark .bata-bar button:hover{background:rgba(255,255,255,.1);color:#fff}
+body.dark .bata-bar button.on{background:var(--accent);color:#241c14}
+.bata-bar .bata-sep{width:1px;margin:3px 1px;background:var(--line)}
+
+/* ---------- 小爱心 / 星星粒子 ---------- */
+.bata-fx-layer{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+.bata-fx{
+  position:absolute;left:0;top:0;font-size:15px;line-height:1;
+  will-change:transform,opacity;
+  animation:bataFx 1.05s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes bataFx{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+  18%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.05) rotate(var(--rot))}
+}
+.bata-tip{
+  position:fixed;z-index:45;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);
+  background:rgba(40,34,30,.88);color:#fff;font-size:12px;padding:8px 15px;border-radius:999px;
+  opacity:0;transition:.25s;pointer-events:none;
+}
+.bata-tip.show{opacity:1;transform:translateX(-50%)}
+
+@media(max-width:860px){
+  .pet{width:124px;height:124px}
+  .bata-say{font-size:11px;max-width:200px}
+  .bata-bar button{padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pet .bata-rig,.pet .bata-tail{animation:none !important}
+}

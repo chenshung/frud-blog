@@ -1,0 +1,178 @@
+/* ============================================================
+   夜间护眼 · 克制的单色系玻璃 + 图标昼夜切换 + 全站搜索玻璃
+   加载在 glass.css 之后；参考"疏密有度、单一低饱和点缀"的排版气质，
+   不照搬任何参考稿的具体结构。
+   ============================================================ */
+
+/* ---------- 夜间：收敛到一套冷靛蓝，取消多彩色相 ---------- */
+body.dark{
+  --accent-hue:222;
+  --accent:hsl(222 42% 74%);
+  --accent-deep:hsl(222 38% 82%);
+  --accent-soft:hsl(222 34% 68% / .14);
+  --violet:hsl(228 30% 74%);
+  --paper:#0b101b;
+  --paper-2:#0f1625;
+  --ink:#e8edf7;
+  --ink-soft:#c2cce0;
+  --muted:#8e9cb5;
+  --line:rgba(206,222,255,.13);
+
+  --glass-blur:blur(24px) saturate(1.06) brightness(1);
+  --glass-fill:linear-gradient(145deg,rgba(255,255,255,.068),rgba(255,255,255,.028) 52%,rgba(255,255,255,.048) 100%);
+  --glass-fill-strong:linear-gradient(145deg,rgba(28,38,58,.78),rgba(16,23,38,.74));
+  --glass-hover:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.05));
+  --glass-edge:rgba(206,222,255,.15);
+  --glass-inner:inset 0 1px 0 rgba(220,232,255,.19),inset 1px 0 0 rgba(220,232,255,.07),inset 0 -1px 0 rgba(220,232,255,.04);
+  --glass-shadow:0 18px 50px rgba(3,6,14,.52),0 2px 10px rgba(3,6,14,.3);
+  --glass-overlay:rgba(5,8,15,.62);
+  --card:var(--glass-fill);
+  --card-solid:rgba(18,25,40,.85);
+}
+
+/* 夜间背景：深蓝黑底 + 极淡的单一靛蓝光晕，不再四色游走 */
+body.dark:not(.home-active){
+  --paper:#0b101b;
+  --paper-2:#0f1625;
+  background:
+    radial-gradient(1000px 660px at 12% -8%,rgba(74,106,168,.14),transparent 62%),
+    radial-gradient(820px 620px at 92% 84%,rgba(62,88,150,.1),transparent 64%),
+    linear-gradient(160deg,#0b101b 0%,#0e1523 58%,#0b111d 100%);
+}
+body.dark .ambient-bg i{opacity:.34}
+body.dark .ambient-bg i:nth-child(1),
+body.dark .ambient-bg i:nth-child(2),
+body.dark .ambient-bg i:nth-child(3){
+  background:radial-gradient(closest-side,rgba(104,136,204,.13),rgba(104,136,204,.05) 48%,transparent 74%);
+}
+
+/* 夜间首页桌面：极光收敛为单层冷光，网格更轻 */
+body.dark #page-home.home-page{
+  --mac-glass:rgba(24,33,52,.56);
+  --mac-glass-strong:rgba(18,26,43,.76);
+  --mac-glass-line:rgba(206,222,255,.16);
+  --mac-tile:rgba(255,255,255,.045);
+  --mac-tile-hover:rgba(255,255,255,.075);
+  --mac-chip:rgba(255,255,255,.06);
+  --mac-hover:rgba(255,255,255,.075);
+  --mac-sep:rgba(206,222,255,.12);
+  --mac-ink:#e8edf7;
+  --mac-muted:#93a1ba;
+  --aur-op:.22;
+  --aur-1:rgba(78,116,186,.42);
+  --aur-2:rgba(64,92,158,.34);
+  --aur-3:rgba(88,112,170,.3);
+  --aur-4:rgba(56,82,140,.28);
+}
+body.dark .mac-grid{opacity:.45}
+body.dark .home-project-card{
+  background:linear-gradient(140deg,rgba(34,48,78,.82),rgba(21,31,52,.82) 62%,rgba(26,38,64,.78));
+  border:1px solid rgba(206,222,255,.16);
+  box-shadow:var(--glass-inner),var(--mac-shadow-soft);
+}
+body.dark .home-project-kicker i{background:#8fb3f5;box-shadow:0 0 0 3px rgba(143,179,245,.12)}
+body.dark .home-post-list .post:hover{border-color:rgba(143,179,245,.42)}
+body.dark .mac-titlebar{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012))}
+body.dark .mac-spotlight{background:rgba(22,31,50,.72);border-color:rgba(206,222,255,.17)}
+body.dark .mac-spotlight:focus-within{border-color:rgba(143,179,245,.58);box-shadow:var(--glass-inner),0 0 0 4px rgba(143,179,245,.14)}
+body.dark .mac-lights .mac-light{filter:saturate(.58) brightness(.86)}
+body.dark .widget-lib-foot{background:rgba(255,255,255,.025)}
+body.dark .wl-row-ico,body.dark .wl-card-ico{background:rgba(143,179,245,.12);color:#c3d4f4}
+body.dark .wl-card-add,body.dark .wl-done{background:rgba(143,179,245,.24);color:#e4ecfb;border:1px solid rgba(143,179,245,.32)}
+
+/* ---------- 图标昼夜切换：白天活泼彩色，夜间统一低饱和冷灰蓝 ---------- */
+body.dark .mac-app,
+body.dark .mac-desk-ico.mac-ico-folder{
+  background:linear-gradient(155deg,rgba(126,152,204,.19),rgba(62,82,124,.13));
+  border:1px solid rgba(206,222,255,.15);
+  box-shadow:inset 0 1px 0 rgba(220,232,255,.12),0 8px 18px rgba(2,5,12,.32);
+}
+body.dark .mac-app svg{opacity:.86;filter:grayscale(.68) saturate(.42) brightness(1.04)}
+body.dark .mac-app img{filter:saturate(.42) brightness(.88)}
+body.dark .mac-desk-ico.mac-ico-folder svg{filter:grayscale(.68) saturate(.42) brightness(1.04)}
+body.dark .weather-ico,body.dark .forecast small{filter:saturate(.35) brightness(.92)}
+body.dark .profile-card .avatar{filter:saturate(.65) brightness(.92)}
+body.dark .mac-app-moon{background:linear-gradient(155deg,rgba(126,152,204,.2),rgba(62,82,124,.14))}
+body.dark .mac-desk-ico,
+body.dark .mac-dock-item .mac-app{
+  filter:none;
+}
+body.dark .mac-desk-ico.mac-ico-folder svg{opacity:.84}
+body.dark .mac-desk-item:hover .mac-desk-ico{filter:brightness(1.08)}
+body.dark .mac-dock-item:hover .mac-app{box-shadow:0 10px 20px rgba(2,5,12,.4),inset 0 1px 0 rgba(220,232,255,.16)}
+body.dark .mac-dock-dot{background:var(--accent)}
+body.dark .theme-btn{background:rgba(255,255,255,.09);color:#c3d4f4}
+body.dark .appearance-fab{
+  background:linear-gradient(145deg,rgba(72,98,152,.72),rgba(38,54,88,.72));
+  border:1px solid rgba(206,222,255,.18);
+  box-shadow:var(--glass-inner),0 8px 24px rgba(2,5,12,.35);
+  color:#d8e4fa;
+}
+body.dark .appearance-fab:hover{box-shadow:var(--glass-inner),0 10px 28px rgba(2,5,12,.45)}
+
+/* 夜间：高饱和强调色一律柔化，保持正文对比度 */
+body.dark .card:hover,body.dark .pi-card:hover{border-color:rgba(143,179,245,.36)}
+body.dark .pi-count span,body.dark .side-ico,body.dark .exp-chips span,body.dark .source-badge,
+body.dark .gs-head kbd,body.dark .gs-foot kbd,body.dark .gs-type{
+  background:rgba(143,179,245,.11);border-color:rgba(206,222,255,.12);
+  box-shadow:inset 0 1px 0 rgba(220,232,255,.08);
+}
+body.dark .search-pill:focus-within,body.dark .pi-search:focus-within{
+  border-color:rgba(143,179,245,.5);box-shadow:var(--glass-inner),0 0 0 4px rgba(143,179,245,.12)
+}
+body.dark .pager button.on,body.dark .segmented .on,body.dark .acct-tabs .on{
+  background:rgba(143,179,245,.22);color:#e4ecfb;border-color:rgba(143,179,245,.34)
+}
+body.dark #page-docs{--doc-paper:rgba(18,25,40,.84);--doc-line:rgba(206,222,255,.11);
+  --doc-tint:rgba(143,179,245,.09);--doc-tint-2:rgba(143,179,245,.15)}
+body.dark .docs-entry{background:linear-gradient(120deg,var(--glass-fill),rgba(143,179,245,.08))}
+
+/* ---------- 全站搜索：透明磨砂玻璃浮层（亮 / 暗一致） ---------- */
+.global-search{padding-top:11vh}
+.global-search.show .gs-shell{animation:gsGlassIn .26s cubic-bezier(.22,1,.36,1)}
+@keyframes gsGlassIn{from{opacity:0;transform:translateY(-12px) scale(.975)}to{opacity:1;transform:none}}
+.gs-backdrop{
+  background:rgba(252,248,242,.3);
+  backdrop-filter:blur(16px) saturate(1.3);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);
+}
+body.dark .gs-backdrop{background:rgba(4,7,14,.6)}
+.gs-shell{
+  width:min(600px,100%);
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(255,254,252,.74),rgba(255,255,255,.54) 55%,rgba(255,250,244,.62));
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.96),inset 1px 0 0 rgba(255,255,255,.5),
+    0 28px 72px rgba(30,20,42,.24),0 4px 14px rgba(30,20,42,.08);
+  backdrop-filter:blur(30px) saturate(1.6);
+  -webkit-backdrop-filter:blur(30px) saturate(1.6);
+  overflow:hidden;
+}
+body.dark .gs-shell{
+  background:linear-gradient(145deg,rgba(26,35,55,.78),rgba(16,23,38,.74));
+  border:1px solid rgba(206,222,255,.18);
+  box-shadow:inset 0 1px 0 rgba(220,232,255,.2),0 28px 72px rgba(2,5,12,.56);
+  backdrop-filter:blur(30px) saturate(1.06);
+  -webkit-backdrop-filter:blur(30px) saturate(1.06);
+}
+.gs-head{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.62);background:rgba(255,255,255,.2)}
+body.dark .gs-head{border-bottom-color:rgba(206,222,255,.1);background:rgba(255,255,255,.025)}
+.gs-head input{font-size:15.5px;letter-spacing:.01em}
+.gs-ico{color:var(--accent-deep);opacity:.86}
+.gs-status{padding:10px 20px 8px;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.gs-results{padding:0 12px 10px}
+.gs-item{border:1px solid transparent;border-radius:12px;padding:10px 12px}
+.gs-item:hover,.gs-item.on{
+  background:rgba(143,179,245,.16);
+  border-color:rgba(143,179,245,.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+}
+body.dark .gs-item:hover,body.dark .gs-item.on{background:rgba(143,179,245,.14);border-color:rgba(143,179,245,.26)}
+.gs-foot{border-top:1px solid rgba(255,255,255,.62);background:rgba(255,255,255,.16);
+  padding:10px 20px;font-size:10.5px;color:var(--muted)}
+body.dark .gs-foot{border-top-color:rgba(206,222,255,.1);background:rgba(255,255,255,.02)}
+
+/* ---------- 排版节奏：分组留白更舒展，卡片内边距一致 ---------- */
+.widget-lib .wl-sec+.wl-sec{margin-top:18px}
+.widget-lib .wl-card{padding:10px 11px}
+.widget-lib .wl-sec-head{margin-bottom:10px}

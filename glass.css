@@ -1,0 +1,194 @@
+/* ============================================================
+   全站 · 半透明液态玻璃层（Liquid Glass）
+   加载在所有页面样式之后；统一导航、内容卡、控件、浮层与首页桌面
+   ============================================================ */
+
+:root{
+  /* 玻璃材质：透、糊、亮边、柔光 */
+  --glass-blur:blur(26px) saturate(1.85) brightness(1.04);
+  --glass-fill:linear-gradient(145deg,hsla(var(--accent-hue),90%,100%,.56) 0%,rgba(255,255,255,.28) 48%,hsla(calc(var(--accent-hue) + 35),90%,96%,.38) 100%);
+  --glass-fill-strong:linear-gradient(145deg,rgba(255,254,252,.72),rgba(255,253,250,.54));
+  --glass-hover:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,253,250,.52));
+  --glass-edge:rgba(255,255,255,.82);
+  --glass-inner:inset 0 1px 0 rgba(255,255,255,.95),inset 1px 0 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.32);
+  --glass-shadow:0 16px 44px hsla(var(--accent-hue),45%,38%,.12),0 2px 8px hsla(var(--accent-hue),40%,32%,.06);
+  --glass-overlay:rgba(28,22,34,.34);
+
+  /* 全站复用变量 */
+  --card:var(--glass-fill);
+  --card-solid:rgba(255,253,250,.8);
+  --blur:var(--glass-blur);
+}
+body.dark{
+  --glass-fill:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.055) 52%,rgba(255,255,255,.095) 100%);
+  --glass-fill-strong:linear-gradient(145deg,rgba(52,45,68,.76),rgba(34,29,46,.68));
+  --glass-hover:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.09));
+  --glass-edge:rgba(255,255,255,.2);
+  --glass-inner:inset 0 1px 0 rgba(255,255,255,.26),inset 1px 0 0 rgba(255,255,255,.1),inset 0 -1px 0 rgba(255,255,255,.06);
+  --glass-shadow:0 18px 48px rgba(0,0,0,.38),0 2px 10px rgba(0,0,0,.22);
+  --glass-overlay:rgba(8,6,14,.48);
+
+  --card:var(--glass-fill);
+  --card-solid:rgba(40,34,52,.82);
+  --line:rgba(255,255,255,.14);
+}
+
+/* ---------- 背景：让玻璃底下有可透出的流动色层 ---------- */
+body:not(.home-active){
+  background:
+    radial-gradient(1100px 620px at 6% -10%,rgba(255,255,255,.92),transparent 62%),
+    radial-gradient(920px 700px at 94% 12%,hsl(calc(var(--accent-hue) + 35) 100% 86% / .62),transparent 62%),
+    radial-gradient(840px 620px at 10% 76%,hsl(calc(var(--accent-hue) - 25) 100% 90% / .62),transparent 66%),
+    radial-gradient(720px 540px at 88% 88%,hsl(calc(var(--accent-hue) + 190) 90% 88% / .56),transparent 64%),
+    linear-gradient(160deg,var(--paper) 0%,var(--paper-2) 100%);
+}
+body.dark:not(.home-active){
+  --paper:#16121f;
+  --paper-2:#1e1a2a;
+  background:
+    radial-gradient(1100px 680px at 8% -8%,hsl(calc(var(--accent-hue) + 20) 70% 32% / .46),transparent 62%),
+    radial-gradient(900px 640px at 92% 16%,hsl(calc(var(--accent-hue) + 190) 65% 34% / .4),transparent 62%),
+    radial-gradient(820px 620px at 16% 82%,hsl(calc(var(--accent-hue) - 25) 70% 30% / .38),transparent 66%),
+    radial-gradient(700px 560px at 86% 86%,hsl(calc(var(--accent-hue) + 45) 65% 32% / .3),transparent 64%),
+    linear-gradient(160deg,#16121f 0%,#1d1929 55%,#191b2c 100%);
+}
+.ambient-bg i{opacity:1}
+.ambient-bg i:nth-child(1){background:radial-gradient(closest-side,hsl(var(--accent-hue) 92% 72% / .36),hsl(var(--accent-hue) 92% 72% / .14) 48%,transparent 74%)}
+.ambient-bg i:nth-child(2){background:radial-gradient(closest-side,hsl(calc(var(--accent-hue) + 45) 92% 76% / .32),hsl(calc(var(--accent-hue) + 45) 92% 76% / .12) 48%,transparent 74%)}
+.ambient-bg i:nth-child(3){background:radial-gradient(closest-side,hsl(calc(var(--accent-hue) + 190) 88% 76% / .3),hsl(calc(var(--accent-hue) + 190) 88% 76% / .11) 48%,transparent 74%)}
+body.dark .ambient-bg i{opacity:.75}
+
+/* ---------- 主要玻璃面板 ---------- */
+.card,.appearance-panel,.photo,.pi-card,.pi-count span,.music-panel,.board,
+.wb-return,.acct-modal-card,.gs-panel,#wbEditor{
+  background:var(--glass-fill);
+  border:1px solid var(--glass-edge);
+  box-shadow:var(--glass-inner),var(--glass-shadow);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+}
+.card:hover,.pi-card:hover{
+  background:var(--glass-hover);
+  border-color:hsl(var(--accent-hue) 80% 70% / .62);
+  box-shadow:var(--glass-inner),var(--shadow-hover);
+}
+body.dark .card:hover,body.dark .pi-card:hover{border-color:hsl(var(--accent-hue) 80% 74% / .42)}
+.photo{border-radius:18px}
+body.dark .photo{background:var(--glass-fill);border-color:var(--glass-edge)}
+.photo figcaption b{color:var(--ink)}
+.photo figcaption small{color:var(--muted)}
+.pi-card:hover{transform:translateY(-2px);transition:transform .22s ease,background .22s ease,border-color .22s ease}
+.acct-modal-card,.gs-panel,#wbEditor{
+  background:var(--glass-fill-strong);
+  border-radius:var(--radius);
+}
+
+/* ---------- 导航与胶囊控件 ---------- */
+body:not(.home-active) .nav,body.home-active.home-scrolled .nav{
+  background:var(--glass-fill-strong);
+  border-bottom:1px solid var(--glass-edge);
+  box-shadow:var(--glass-inner),0 6px 24px hsla(var(--accent-hue),40%,34%,.07);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+}
+body.dark:not(.home-active) .nav,body.dark.home-active.home-scrolled .nav{
+  background:var(--glass-fill-strong);
+  border-bottom-color:rgba(255,255,255,.16);
+  box-shadow:var(--glass-inner),0 6px 24px rgba(0,0,0,.24);
+}
+@media(min-width:1180px){
+  body.home-active.home-scrolled .nav{height:44px}
+}
+
+.search-pill,.dock,.tabs,.segmented,.acct-tabs,.pager button,.tt-rpm,
+.note-form-row label,.music-search-row input,.song-add,
+.pi-search,.pi-filter,.acct-refresh,.acct-logout,.qr-actions button,
+.fx-top,.pet-bubble,.mac-dock,.mac-spotlight{
+  background:var(--glass-fill-strong);
+  border:1px solid var(--glass-edge);
+  box-shadow:var(--glass-inner),0 8px 24px hsla(var(--accent-hue),42%,36%,.1);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+}
+body.dark .search-pill,body.dark .dock,body.dark .tabs,body.dark .segmented,
+body.dark .acct-tabs,body.dark .pager button,body.dark .tt-rpm,
+body.dark .note-form-row label,body.dark .music-search-row input,body.dark .song-add,
+body.dark .pi-search,body.dark .pi-filter,body.dark .acct-refresh,body.dark .acct-logout,
+body.dark .qr-actions button,body.dark .fx-top,body.dark .pet-bubble{
+  background:var(--glass-fill-strong);
+  border-color:var(--glass-edge);
+  box-shadow:var(--glass-inner),0 8px 24px rgba(0,0,0,.26);
+}
+.search-pill{border-radius:999px}
+.search-pill:focus-within,.pi-search:focus-within{
+  border-color:hsl(var(--accent-hue) 78% 62% / .7);
+  box-shadow:var(--glass-inner),0 0 0 4px hsl(var(--accent-hue) 84% 64% / .16);
+}
+.pager button:hover,.pi-filter:hover,.song-add:hover{
+  background:var(--glass-hover);
+  border-color:hsl(var(--accent-hue) 78% 65% / .6);
+}
+
+/* 小标签 / 键帽：轻玻璃，不额外开模糊以节省渲染 */
+.pi-evidence,.pi-tags span,.pi-license,.gs-head kbd,.gs-foot kbd,.gs-type,
+.side-ico,.exp-chips span,.source-badge{
+  background:hsla(var(--accent-hue),80%,98%,.56);
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+body.dark .pi-evidence,body.dark .pi-tags span,body.dark .pi-license,
+body.dark .gs-head kbd,body.dark .gs-foot kbd,body.dark .gs-type,
+body.dark .side-ico,body.dark .exp-chips span,body.dark .source-badge{
+  background:rgba(255,255,255,.09);
+  border-color:rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+}
+
+/* 弹层遮罩：毛玻璃化 */
+.acct-modal,.gs-backdrop{background:var(--glass-overlay);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+.lightbox{backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+#wbEditor::backdrop{background:rgba(22,17,30,.46);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+/* 音乐唱片面板 / 留言板：保留原有内层结构，外层玻璃更透 */
+.music-panel,.board{background:var(--glass-fill)}
+body.dark .music-panel,body.dark .board{background:var(--glass-fill)}
+.player-side{background:hsla(var(--accent-hue),60%,100%,.4);border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(14px)}
+body.dark .player-side{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+#wbForm input,#wbForm select{background:hsla(var(--accent-hue),60%,100%,.62);backdrop-filter:blur(10px)}
+body.dark #wbForm input,body.dark #wbForm select{background:rgba(255,255,255,.08)}
+.wb-desktop{background:
+  radial-gradient(ellipse at 94% 8%,rgba(71,107,169,.28),transparent 34%),
+  radial-gradient(ellipse at 8% 90%,rgba(207,143,83,.22),transparent 38%),
+  linear-gradient(132deg,rgba(24,34,49,.88),rgba(32,39,59,.86) 54%,rgba(32,35,55,.88));
+  backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4)}
+
+/* ---------- 首页桌面：与全站玻璃材质同步，再透一点 ---------- */
+#page-home.home-page{
+  --mac-glass:rgba(255,252,248,.52);
+  --mac-glass-strong:rgba(255,253,250,.68);
+  --mac-glass-line:rgba(255,255,255,.82);
+  --mac-shadow:var(--glass-shadow);
+  --mac-shadow-soft:0 12px 30px hsla(var(--accent-hue),42%,36%,.1);
+}
+body.dark #page-home.home-page{
+  --mac-glass:rgba(48,40,64,.56);
+  --mac-glass-strong:rgba(38,32,52,.72);
+  --mac-glass-line:rgba(255,255,255,.2);
+  --mac-shadow:var(--glass-shadow);
+  --mac-shadow-soft:0 12px 30px rgba(0,0,0,.28);
+}
+.mac-window,.mac-widget,.mac-reopen,.mac-spotlight,.mac-dock,.home-featured{
+  box-shadow:var(--glass-inner),var(--mac-shadow);
+}
+.mac-window{background:var(--glass-fill-strong);border-color:var(--glass-edge)}
+body.dark .mac-window{background:var(--glass-fill-strong);border-color:var(--glass-edge)}
+.mac-widget,.mac-reopen,.home-featured{background:var(--glass-fill);border-color:var(--glass-edge)}
+.mac-spotlight{background:var(--glass-fill-strong);border-color:var(--glass-edge);box-shadow:var(--glass-inner),0 12px 28px hsla(var(--accent-hue),42%,36%,.14)}
+body.dark .mac-spotlight{background:var(--glass-fill-strong);border-color:var(--glass-edge);box-shadow:var(--glass-inner),0 14px 30px rgba(0,0,0,.36)}
+.mac-spotlight:focus-within{border-color:hsl(var(--accent-hue) 76% 66% / .7);box-shadow:var(--glass-inner),0 0 0 4px hsl(var(--accent-hue) 86% 66% / .2)}
+.home-project-card{border-color:var(--glass-edge);box-shadow:var(--glass-inner),var(--mac-shadow-soft)}
+
+/* 降低动画偏好时关闭装饰性模糊过渡 */
+@media(prefers-reduced-motion:reduce){
+  .card,.pi-card,.mac-window,.mac-widget,.mac-spotlight{transition:none}
+}
