@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -15,6 +15,8 @@ const files = [
   'admin.css', 'inspiration.css', 'glass.css', 'calm-dark.css',
 ];
 const directories = ['assets', 'js', 'marathon', 'data/docs'];
+const videoPartSize = 20 * 1024 * 1024;
+const videoManifest = {};
 
 for (const file of files) await cp(path.join(root, file), path.join(publicDir, file));
 
@@ -28,11 +30,25 @@ async function copyDirectoryFiltered(source, target) {
       continue;
     }
     const size = (await stat(sourcePath)).size;
-    // Workers Static Assets rejects a single file above 25 MiB. Large source
-    // videos remain available in the local build and can be moved to R2 or
-    // Stream later, while posters and lightweight media stay deployable.
+    // Workers Static Assets rejects a single file above 25 MiB. Preserve large
+    // MP4s byte-for-byte in 20 MiB pieces. The Worker serves the original URL
+    // and streams the pieces back with HTTP Range support for video seeking.
     if (size > 24 * 1024 * 1024) {
-      console.warn(`Skipping oversized asset (${Math.round(size / 1024 / 1024)} MiB): ${sourcePath}`);
+      if (path.extname(sourcePath).toLowerCase() !== '.mp4') {
+        console.warn(`Skipping unsupported oversized asset (${Math.round(size / 1024 / 1024)} MiB): ${sourcePath}`);
+        continue;
+      }
+      const bytes = await readFile(sourcePath);
+      const parts = [];
+      for (let offset = 0, index = 0; offset < bytes.length; offset += videoPartSize, index++) {
+        const partName = `${path.basename(sourcePath)}.part-${String(index).padStart(3, '0')}`;
+        const partPath = path.join(target, partName);
+        const part = bytes.subarray(offset, Math.min(offset + videoPartSize, bytes.length));
+        await writeFile(partPath, part);
+        parts.push({ path: `/${path.relative(publicDir, partPath).split(path.sep).join('/')}`, offset, size: part.length });
+      }
+      videoManifest[`/${path.relative(publicDir, targetPath).split(path.sep).join('/')}`] = { size: bytes.length, parts };
+      console.log(`Preserved large video in ${parts.length} deployable pieces: ${sourcePath}`);
       continue;
     }
     await cp(sourcePath, targetPath);
@@ -40,6 +56,9 @@ async function copyDirectoryFiltered(source, target) {
 }
 
 for (const directory of directories) await copyDirectoryFiltered(path.join(root, directory), path.join(publicDir, directory));
+if (Object.keys(videoManifest).length) {
+  await writeFile(path.join(publicDir, 'video-parts.json'), JSON.stringify(videoManifest), 'utf8');
+}
 
 // Keep only browser-readable seed data. Session cookies, browser profiles,
 // device identifiers and interaction logs stay out of the static bundle.

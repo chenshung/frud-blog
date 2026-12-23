@@ -8,6 +8,10 @@ interface Env {
 }
 
 type BlogContent = Record<string, any>;
+type VideoPart = { path: string; offset: number; size: number };
+type VideoEntry = { size: number; parts: VideoPart[] };
+
+let videoManifestPromise: Promise<Record<string, VideoEntry> | null> | null = null;
 
 const jsonHeaders = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -303,12 +307,102 @@ async function handleMarathon(request: Request, url: URL): Promise<Response> {
   return Response.redirect(target, 307);
 }
 
+async function handleChunkedVideo(request: Request, env: Env, url: URL): Promise<Response | null> {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return null;
+  if (!videoManifestPromise) {
+    videoManifestPromise = (async () => {
+      const response = await env.ASSETS.fetch(new Request(new URL('/video-parts.json', url.origin)));
+      if (!response.ok) return null;
+      return await response.json() as Record<string, VideoEntry>;
+    })().catch(() => null);
+  }
+  const manifest = await videoManifestPromise;
+  const entry = manifest?.[url.pathname];
+  if (!entry || !entry.parts?.length) return null;
+
+  const rangeHeader = request.headers.get('Range');
+  let start = 0;
+  let end = entry.size - 1;
+  let partial = false;
+  if (rangeHeader) {
+    const match = rangeHeader.match(/^bytes=(\d*)-(\d*)$/);
+    if (!match || (!match[1] && !match[2])) {
+      return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${entry.size}`, 'Accept-Ranges': 'bytes' } });
+    }
+    if (!match[1]) {
+      const suffixLength = Number(match[2]);
+      if (!suffixLength) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${entry.size}`, 'Accept-Ranges': 'bytes' } });
+      start = Math.max(0, entry.size - suffixLength);
+    } else {
+      start = Number(match[1]);
+      if (match[2]) end = Math.min(entry.size - 1, Number(match[2]));
+    }
+    if (start >= entry.size || end < start) {
+      return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${entry.size}`, 'Accept-Ranges': 'bytes' } });
+    }
+    partial = true;
+  }
+
+  const selected = entry.parts.filter(part => part.offset <= end && part.offset + part.size > start);
+  const headers = new Headers({
+    'Content-Type': 'video/mp4',
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'public, max-age=31536000, immutable',
+    'Content-Length': String(end - start + 1),
+  });
+  if (partial) headers.set('Content-Range', `bytes ${start}-${end}/${entry.size}`);
+  if (request.method === 'HEAD') return new Response(null, { status: partial ? 206 : 200, headers });
+
+  let partIndex = 0;
+  let partReader: ReadableStreamDefaultReader<Uint8Array> | null = null;
+  let bytesReadInPart = 0;
+  const body = new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      try {
+        while (partIndex < selected.length) {
+          const part = selected[partIndex];
+          if (!partReader) {
+            const response = await env.ASSETS.fetch(new Request(new URL(part.path, url.origin)));
+            if (!response.ok || !response.body) throw new Error(`Video piece unavailable: ${part.path}`);
+            partReader = response.body.getReader();
+            bytesReadInPart = 0;
+          }
+          const next = await partReader.read();
+          if (next.done) {
+            partReader = null;
+            partIndex++;
+            continue;
+          }
+          const chunkStart = part.offset + bytesReadInPart;
+          bytesReadInPart += next.value.byteLength;
+          const chunkEnd = chunkStart + next.value.byteLength;
+          const from = Math.max(start, chunkStart);
+          const to = Math.min(end + 1, chunkEnd);
+          if (from < to) {
+            controller.enqueue(next.value.subarray(from - chunkStart, to - chunkStart));
+            return;
+          }
+        }
+        controller.close();
+      } catch (error) {
+        controller.error(error);
+      }
+    },
+    async cancel(reason) {
+      if (partReader) await partReader.cancel(reason);
+    },
+  });
+  return new Response(body, { status: partial ? 206 : 200, headers });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: jsonHeaders });
     if (url.pathname.startsWith('/api/marathon')) return handleMarathon(request, url);
     if (url.pathname.startsWith('/api/blog')) return handleBlog(request, env, url);
+    const videoResponse = await handleChunkedVideo(request, env, url);
+    if (videoResponse) return videoResponse;
     // Keep the standalone radar URL directory-shaped so its relative Vite
     // assets also resolve when a visitor enters /marathon without a slash.
     if (url.pathname === '/marathon') {
