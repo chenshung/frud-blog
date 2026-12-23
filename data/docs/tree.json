@@ -1,0 +1,1857 @@
+{
+ "token": "NeAQwqst2iWgXyk6C1QcaEAUnEc",
+ "title": "大语言模型基础与实践学习笔记",
+ "obj_token": "YeqCdqRqsoTtBxxnNZHc8V4Jn1g",
+ "obj_type": 22,
+ "child_tokens": [
+  "IDUYwwda4i3WwLkoScIc53Jfnxe",
+  "LvUYw3Ryoi3UnmkY1ijcjTzdn3c",
+  "RYAQwBnYCiNtq5kz4uXckIwbn0d",
+  "VWf0wUFZDi7o1VkiCtWcZSLpnrf",
+  "IvvXwbSCSixb7HkJfEdc1SlCn3g",
+  "T9V3w6xX9id01OkeB9Zcb5t6nmf",
+  "O2Waw18o6ibAFjk4ilhcMPZ2n6e",
+  "D2hQwrWSoimBiDkvtxCcMGgRnKt",
+  "Y77JwpwyyiUHU4ki5amcX6lInQe",
+  "I5HDwlFd5iQ2vrkQAE5cPULWnbc",
+  "LZRawdyeVioL7nkrmw7cHD9jnPf",
+  "PEWBw4yuCikG4mkS1HJcQLGMnnb",
+  "NP2uwSWWNi4mKMkJa8dctZrLnGV",
+  "PqbLwr1hIiqoZvkUwNxcpSnNnYd",
+  "S0YPwP2UUibLFIkXFk6c8vhQnFb"
+ ],
+ "children": [
+  {
+   "token": "IDUYwwda4i3WwLkoScIc53Jfnxe",
+   "title": "0 ML&DL 机器学习与深度学习简明入门",
+   "obj_token": "S7a3dA36ao302mxWgXlcfzpEnRg",
+   "obj_type": 22,
+   "child_tokens": [
+    "ZlJKwInzdi3tLKkjATzcJBvGnyd",
+    "DqiEw0sFDiSOzLkiP4qcN1Gwnrd",
+    "HojvwkaaCisiJMkG8xqcVIHrnfd",
+    "Q2s3wg1Y1idT9gkDvv3c0ZUGnyh",
+    "YFcrwjkLsigW8gkZ5dncTzeFn9c",
+    "WcBowPpVUi0hAok0sX0c3xE6nig",
+    "JpJhwHjq7ipulFk3kKicSNGpnjf",
+    "QK3nwxW3WiPjVWkQf9achGF2ngg",
+    "VlDhwr5EmiQasBkGqcgc1QpWnkg",
+    "SjsswBsxXiEBTkkRVJ3cvTL3nof",
+    "NRzbwPUFFiQqWlkv5TFcmIIfnUb",
+    "BwFewkyWmiRTIIkkPHncyhU7nbg",
+    "H1Tdwt103iGgjgkqdDlcKGHQnXe",
+    "QI9zwu7tNin0FVk12OXcotCtnPh",
+    "QA7kwrlWzimOsfkBxD5caM7jnxg",
+    "X0OXwS5DjiO8Bgk1MhWcGRD6nfb",
+    "OfxqwfYsei0Ml0k74secQg1rnKh",
+    "LhD4wh9vPitenbkj83jcOzWInqd",
+    "OnMxw4DAniToWqk7OLHcRNMFn1g",
+    "LmHAwQPxvigqqzkM3HVcw6dknad",
+    "XjCjwfsnhi3CCykPFOQcQPvHnOe"
+   ],
+   "children": [
+    {
+     "token": "ZlJKwInzdi3tLKkjATzcJBvGnyd",
+     "title": "0.1 ML 线性代数的几何观",
+     "obj_token": "PlnIdtVGBoTi4HxrtUjcIEq5nch",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "DqiEw0sFDiSOzLkiP4qcN1Gwnrd",
+     "title": "0.2 ML 优化理论基础",
+     "obj_token": "Q4zldYdaIodMQ4xgPdJcNydXn4g",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "HojvwkaaCisiJMkG8xqcVIHrnfd",
+     "title": "0.3 ML KNN 与 KD-Tree",
+     "obj_token": "J9ZWdB0pWoC6yXx4jGYcu5NBnrb",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "Q2s3wg1Y1idT9gkDvv3c0ZUGnyh",
+     "title": "0.4 ML 线性模型与正则化",
+     "obj_token": "XJuldjGAroTxvgxeDksckzjLntc",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "YFcrwjkLsigW8gkZ5dncTzeFn9c",
+     "title": "0.5 ML 逻辑回归 (Logistic Regression)",
+     "obj_token": "KngjdbsAeoPuYGxAIq9caTvqntg",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "WcBowPpVUi0hAok0sX0c3xE6nig",
+     "title": "0.6 ML 朴素贝叶斯 (Naive Bayes)",
+     "obj_token": "G9KKd0L3aofKkUxa5XCc6vjPnsh",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "JpJhwHjq7ipulFk3kKicSNGpnjf",
+     "title": "0.7 ML 支持向量机与核方法 (SVM and Kernels)",
+     "obj_token": "RoFYdl0mSoJeLQx4ygzc3sT3nF0",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "QK3nwxW3WiPjVWkQf9achGF2ngg",
+     "title": "0.8 ML 决策树与集成学习 (Decision Trees and Ensembles)",
+     "obj_token": "MyM7deSh4odpDLxnfGOcL3rVntd",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "VlDhwr5EmiQasBkGqcgc1QpWnkg",
+     "title": "0.9 ML 偏差-方差权衡 (Bias-Variance Tradeoff)",
+     "obj_token": "ItFEdvArCo8oeFx9HRbcz2Z8nIe",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "SjsswBsxXiEBTkkRVJ3cvTL3nof",
+     "title": "0.10 ML 评估指标与模型选择",
+     "obj_token": "Qs8zdd5P1oekVgxwlvtcgAdGneg",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "NRzbwPUFFiQqWlkv5TFcmIIfnUb",
+     "title": "0.11 ML 聚类算法 (Clustering Algorithms)",
+     "obj_token": "Q5WfdrmXBoXZsTxjSv5c2XKKnQc",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "BwFewkyWmiRTIIkkPHncyhU7nbg",
+     "title": "0.12 DL 感知机与多层感知机",
+     "obj_token": "Pilyd7zfToKhqEx9ujRcTLilnIc",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "H1Tdwt103iGgjgkqdDlcKGHQnXe",
+     "title": "0.13  DL 张量与计算图",
+     "obj_token": "WCqOddOEmoMNggxiVAdcXno2nPh",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "QI9zwu7tNin0FVk12OXcotCtnPh",
+     "title": "0.14  DL 优化与训练基础",
+     "obj_token": "J8Rtdy8rbo0GCHx6DqscNPjGnOb",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "QA7kwrlWzimOsfkBxD5caM7jnxg",
+     "title": "0.15  DL 线性回归",
+     "obj_token": "VEkCdjyzRoRAGkxI2cCcMHPTnIg",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "X0OXwS5DjiO8Bgk1MhWcGRD6nfb",
+     "title": "0.16 DL Softmax回归与多分类",
+     "obj_token": "NjUuddBuio7cA8xENKGcR2vBnSb",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "OfxqwfYsei0Ml0k74secQg1rnKh",
+     "title": "0.17 DL 计算机视觉基础",
+     "obj_token": "OzvLdsv6soXBKZx9LP9c5qUgnUb",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "LhD4wh9vPitenbkj83jcOzWInqd",
+     "title": "0.18 DL 序列建模",
+     "obj_token": "Vq5ldmXNfoAue6x0DdccGUuSnDf",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "OnMxw4DAniToWqk7OLHcRNMFn1g",
+     "title": "0.19 DL 注意力与 Transformer",
+     "obj_token": "NXSYdE3gVoWAxWxIrkIcfaxInDb",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "LmHAwQPxvigqqzkM3HVcw6dknad",
+     "title": "0.20 DL 生成模型",
+     "obj_token": "B37tdh0hBozy11xTrCrcSyXqndf",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "XjCjwfsnhi3CCykPFOQcQPvHnOe",
+     "title": "0.21 DL LLM 基础",
+     "obj_token": "JQC1drIvso92xvxKQsocyyEfnUg",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    }
+   ]
+  },
+  {
+   "token": "LvUYw3Ryoi3UnmkY1ijcjTzdn3c",
+   "title": "1. Architecture 大模型整体架构",
+   "obj_token": "GfVpdLOGSo7NbCx5noWcxSgvnqc",
+   "obj_type": 22,
+   "child_tokens": [
+    "Ee8uw52C2iYS69kbI89cdHrbnHc",
+    "UzJswPO7giQJEOk3oLgcePKlnKe",
+    "SUHDwvtwLiyigUkbMk5c49sPnHW",
+    "YIUMwAOdzikiAwkNifPcVtOJnDg",
+    "UWrpwhKWhigc5DkOqRGcBRLInzb",
+    "Os2swulnTiJuqEkVoarcSZKFnfh",
+    "K6c7wlHebiqxeRkad05cqeeynbg",
+    "BfjpwDdn5iFcsnklI8GcXW8Tnsd"
+   ],
+   "children": [
+    {
+     "token": "Ee8uw52C2iYS69kbI89cdHrbnHc",
+     "title": "1.1 Tokenization 分词",
+     "obj_token": "Xby3d1CCBoh0LaxoIo7cvue8nrg",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "UzJswPO7giQJEOk3oLgcePKlnKe",
+     "title": "1.2 Embedding 词嵌入",
+     "obj_token": "JRmQdI9NpowIhVxeFgvcx1Hkn6g",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "SUHDwvtwLiyigUkbMk5c49sPnHW",
+     "title": "1.3 Attention 注意力",
+     "obj_token": "Oibjdba5WoUZYaxF8T0cQftnnJh",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "YIUMwAOdzikiAwkNifPcVtOJnDg",
+     "title": "1.4 FFN & Add & LN 前馈层、残差、层归一化",
+     "obj_token": "SzcWdExeLoOLyYxPOjQcWciGnvc",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "UWrpwhKWhigc5DkOqRGcBRLInzb",
+     "title": "1.5 Positional Encoding 位置编码",
+     "obj_token": "IgmvdRBPUoQVUMxGgDRcmenTnUe",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "Os2swulnTiJuqEkVoarcSZKFnfh",
+     "title": "1.6 Structure & Decoding 结构和解码",
+     "obj_token": "SDGLdC4foodYDYx9NsSceoV1nwd",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "K6c7wlHebiqxeRkad05cqeeynbg",
+     "title": "1.7 Loop Transformer 循环深度架构",
+     "obj_token": "HKj5dWmf2o6HRlxApHvcbQYynTc",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "BfjpwDdn5iFcsnklI8GcXW8Tnsd",
+     "title": "1.8 现代基座模型架构演进总图与2026年五大阵营横向对比",
+     "obj_token": "ZTmYdtK6Zo0FjQxQWEjcYi2gnxS",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    }
+   ]
+  },
+  {
+   "token": "RYAQwBnYCiNtq5kz4uXckIwbn0d",
+   "title": "2. Pre-training 预训练",
+   "obj_token": "MafvdW7cLo4tnPxp5lGcVkrKnmc",
+   "obj_type": 22,
+   "child_tokens": [
+    "FdLZwMz4eiTKq6klX2lcpMZxnwe",
+    "J4dwwZ462inuiKk6Cs2c2nNBnYf",
+    "RlTkwWHiwiavL9khjlncWsbunFb",
+    "Bqhiwfu3QiJyNSkD40JcDXyCnWc"
+   ],
+   "children": [
+    {
+     "token": "FdLZwMz4eiTKq6klX2lcpMZxnwe",
+     "title": "2.1 预训练定义",
+     "obj_token": "C0BEd0btGolPzGxCuGgc2vU3nCh",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "J4dwwZ462inuiKk6Cs2c2nNBnYf",
+     "title": "2.2 预训练数据",
+     "obj_token": "W55zdUH0moEAyHxEfZzcVoFMn0f",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "RlTkwWHiwiavL9khjlncWsbunFb",
+     "title": "2.3 预训练流程",
+     "obj_token": "RnEXdpOgOoiqEYxGxR8cF04YnLe",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "Bqhiwfu3QiJyNSkD40JcDXyCnWc",
+     "title": "2.4 预训练评估",
+     "obj_token": "DUsudmuSaoCAiUxxZNucpBQ8nNd",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    }
+   ]
+  },
+  {
+   "token": "VWf0wUFZDi7o1VkiCtWcZSLpnrf",
+   "title": "3. Post-training 后训练",
+   "obj_token": "HGBldAKK3oVyMVxN0yZcpuoZn7d",
+   "obj_type": 22,
+   "child_tokens": [
+    "BB26wSDDaiH4DDkCOJDccYzjnVg",
+    "Cz5YwDjdpiPbIFkiqWecXt0EnNb",
+    "TQqTwh2uwiSrqYktIPccTQOcn0g",
+    "NRtiwJNC3iJfn3kG9D6ci8C1ntd",
+    "OYA5wHPWoit8mpkCAqIcdN0hnQK",
+    "EWn4wfNgUi84NSk6M7ocpN8tnub",
+    "Cf97wXNC9iHcVKkJ1J2cTFxFnQd"
+   ],
+   "children": [
+    {
+     "token": "BB26wSDDaiH4DDkCOJDccYzjnVg",
+     "title": "3.1 SFT 监督微调",
+     "obj_token": "XWQ2d2ySyohHS7xVewgclT6un0x",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "Cz5YwDjdpiPbIFkiqWecXt0EnNb",
+     "title": "3.2 RL 强化学习基础",
+     "obj_token": "CAUxdi19tok0kMxz2rbcEpl9ntf",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "TQqTwh2uwiSrqYktIPccTQOcn0g",
+     "title": "3.3 RLHF 基于人类反馈的强化学习",
+     "obj_token": "IPYidblJAoZamQxnY8Lcgdignae",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "NRtiwJNC3iJfn3kG9D6ci8C1ntd",
+     "title": "3.4 DPO 直接偏好优化",
+     "obj_token": "PUNUdMBUAoUF4vxVzRGciD9Wnmb",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "OYA5wHPWoit8mpkCAqIcdN0hnQK",
+     "title": "3.5 PEFT 参数高效微调",
+     "obj_token": "G531d9zIhoPUSWxHz2fc37GLnOb",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "EWn4wfNgUi84NSk6M7ocpN8tnub",
+     "title": "3.6 JUDGE 大模型自动评估",
+     "obj_token": "BCjbdNr4YoNzuvxceUZcNAm8nWb",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "Cf97wXNC9iHcVKkJ1J2cTFxFnQd",
+     "title": "3.7 OPD 在线策略蒸馏",
+     "obj_token": "OxG5dZAlGoBL65xLdC2cKzgZnBv",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    }
+   ]
+  },
+  {
+   "token": "IvvXwbSCSixb7HkJfEdc1SlCn3g",
+   "title": "4. Common Models 常见模型",
+   "obj_token": "URfRdGe0QoU4y4xao1Hc86zYndg",
+   "obj_type": 22,
+   "child_tokens": [
+    "CS5kwhhxeirquCk3bshce7wonnc",
+    "LR9ownt3TibU80kc4ZvcMx0znWf",
+    "JQSwwRczFiUrSekZHi1cRw5anGd",
+    "MnWDw06OOiH9EXkgOvncyNY2nkd",
+    "Isniw0grBihItfkWSDpcUfM7n3b",
+    "JuCBwYypaiLdHNk5MzncR7vQnvh",
+    "VhuTwPHNOiAVzNkYBHlcsdzonEf",
+    "MSt8wo2bjifDrHkbElacVfhcnZG",
+    "SHMCwrs7nif0E6khNSvc42HFnmc"
+   ],
+   "children": [
+    {
+     "token": "CS5kwhhxeirquCk3bshce7wonnc",
+     "title": "4.1 BERT及变体",
+     "obj_token": "SiLadPFZlo5lrSx4zAEckN2fnQh",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "LR9ownt3TibU80kc4ZvcMx0znWf",
+     "title": "4.2 PaLM系列",
+     "obj_token": "YvIHdXI8roD2PRxNymCc6Ff3nge",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "JQSwwRczFiUrSekZHi1cRw5anGd",
+     "title": "4.3 GPT系列",
+     "obj_token": "C7VRdDSGFoKH9ZxO8rKcgWORnog",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "MnWDw06OOiH9EXkgOvncyNY2nkd",
+     "title": "4.4 LLama系列",
+     "obj_token": "Ih05dILuToLD0MxcYt8cFxiWnuI",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "Isniw0grBihItfkWSDpcUfM7n3b",
+     "title": "4.5 GLM系列",
+     "obj_token": "XMQJdLrfFoZ1HAxdBlVc87Nwn89",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "JuCBwYypaiLdHNk5MzncR7vQnvh",
+     "title": "4.6 Qwen系列",
+     "obj_token": "X4aLdEFejoa73px1iy7c9UoenqN",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "VhuTwPHNOiAVzNkYBHlcsdzonEf",
+     "title": "4.7 Deepseek系列",
+     "obj_token": "Wz8EdDKhjoeDwWxzHFAcZAeInve",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "MSt8wo2bjifDrHkbElacVfhcnZG",
+     "title": "4.8 MOE系列",
+     "obj_token": "G74wdEBBToaKokx2NrdcEYYNnhh",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "SHMCwrs7nif0E6khNSvc42HFnmc",
+     "title": "4.9 其他系列",
+     "obj_token": "SjpCdNBCQoyNCux6jBFchZfxnOc",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    }
+   ]
+  },
+  {
+   "token": "T9V3w6xX9id01OkeB9Zcb5t6nmf",
+   "title": "5. Training & Inferring 训练推理优化",
+   "obj_token": "LmhKdpQCHobF1bxUopocBnqBnfh",
+   "obj_type": 22,
+   "child_tokens": [
+    "Sj0ZwyPlxiM5PFkADMacMIk5nGe",
+    "QJxBwuF5diwtslkZzsWc4FDpnyg",
+    "JB6twYZxCigRnGkBMFscVcN5nne",
+    "H1kaw1Gowihetrkx6M3cs7cDnzZ",
+    "BiQowX5gnibi1bkzZGXcaP8inBg",
+    "JLkcwGjUciQUSYkJQgXcTSBInFd",
+    "JMT4wrAKUiZaoHkCONScvVr5nKd"
+   ],
+   "children": [
+    {
+     "token": "Sj0ZwyPlxiM5PFkADMacMIk5nGe",
+     "title": "5.1 训练推理显存占用分析",
+     "obj_token": "VsVEdzEORoX4Ucx0ONYcOQWBnNd",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "QJxBwuF5diwtslkZzsWc4FDpnyg",
+     "title": "5.2 FlashAttention原理",
+     "obj_token": "MwDTdOX32o6Yk4xHZP1c35D1nWd",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "JB6twYZxCigRnGkBMFscVcN5nne",
+     "title": "5.3 PageAttention原理",
+     "obj_token": "Qp09dQxLBoZrWWx8XDCcE59QnUf",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "H1kaw1Gowihetrkx6M3cs7cDnzZ",
+     "title": "5.4 训练框架",
+     "obj_token": "QWqEdz9DfoDZpDxvK6zcaE1YnmX",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "BiQowX5gnibi1bkzZGXcaP8inBg",
+     "title": "5.5 推理框架",
+     "obj_token": "GqbbdM9VUoet1PxyEDrcZ3U5nOd",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "JLkcwGjUciQUSYkJQgXcTSBInFd",
+     "title": "5.6 推理耗时及优化",
+     "obj_token": "Yowed1TlJoTpytxv8R8czqE6n1b",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "JMT4wrAKUiZaoHkCONScvVr5nKd",
+     "title": "5.7 大模型的packing技巧",
+     "obj_token": "G5gpdtknjo7wUxx6U8pcGpFOnfc",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    }
+   ]
+  },
+  {
+   "token": "O2Waw18o6ibAFjk4ilhcMPZ2n6e",
+   "title": "6. Application 大模型应用",
+   "obj_token": "ATOOdUyIFoklmdxhCOJc0qWinZd",
+   "obj_type": 22,
+   "child_tokens": [
+    "D106wyTlEizwX9kO6u5cp2W5nXe",
+    "M79kwi2ZZiZt9wkYtrJcSIsVn9A",
+    "WbKqww9vJi6g82kG7Ficpa4kn4f",
+    "GNOpwyVzqiMmK5ks3sdcUCLvnxP",
+    "PerNwCnPbijnRZkBAZwcztkCnI0",
+    "MwqzwwxT4iixVSk690WcZaC2nxe"
+   ],
+   "children": [
+    {
+     "token": "D106wyTlEizwX9kO6u5cp2W5nXe",
+     "title": "6.1 Prompt Tech 提示技术",
+     "obj_token": "TyKAdI8ppo772Kxc8vscksJanqb",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "M79kwi2ZZiZt9wkYtrJcSIsVn9A",
+     "title": "6.2 LLM-based Agent 基于大模型的智能体",
+     "obj_token": "JQmOdSKZBoFgKLxcUrOcFGqAnWe",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "WbKqww9vJi6g82kG7Ficpa4kn4f",
+     "title": "6.3 RAG 检索增强生成",
+     "obj_token": "ArnOdeZYjoHlYsxS42ZcaYYhn2U",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "GNOpwyVzqiMmK5ks3sdcUCLvnxP",
+     "title": "6.4 RAG优化工作推荐",
+     "obj_token": "VvfldcB0tojWE1xEcjTcLMZunRe",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "PerNwCnPbijnRZkBAZwcztkCnI0",
+     "title": "6.5 Deep Research工作梳理及推荐",
+     "obj_token": "J3FTdSfDloj12cxBCW9cnrrZnLb",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "MwqzwwxT4iixVSk690WcZaC2nxe",
+     "title": "6.6 利用大模型进行数据打标",
+     "obj_token": "Esr0di21Tos1zpx7S7tcFAMznMg",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    }
+   ]
+  },
+  {
+   "token": "D2hQwrWSoimBiDkvtxCcMGgRnKt",
+   "title": "7. Compression 模型压缩（了解）",
+   "obj_token": "WSzWdAQuWoi664xKXG5cq9UAnph",
+   "obj_type": 22,
+   "child_tokens": [
+    "NSqmwLWdbicnp5kJ1QkcC1R9nxe",
+    "VRiBwGbHKiKKOfkSyAvcG9PEnWf",
+    "OeNFwNedFiGp4FkFreHc32jYnPT",
+    "Kt5Gwn5u4ibuKlk1GIBc40HGnOg"
+   ],
+   "children": [
+    {
+     "token": "NSqmwLWdbicnp5kJ1QkcC1R9nxe",
+     "title": "7.1 Quantization 模型量化",
+     "obj_token": "VUuMdvH7roY8saxiVjFcdFn9nxf",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "VRiBwGbHKiKKOfkSyAvcG9PEnWf",
+     "title": "7.2 Pruning 模型剪枝",
+     "obj_token": "H7h9d9ZeyofjHFxLs77c12Dqnef",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "OeNFwNedFiGp4FkFreHc32jYnPT",
+     "title": "7.3 Knowledge Distillation 知识蒸馏",
+     "obj_token": "EIWVdZr89oNBohxw7Z2c0JVQn9f",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "Kt5Gwn5u4ibuKlk1GIBc40HGnOg",
+     "title": "7.4 Low-Rank Factorization 低秩分解",
+     "obj_token": "GdKqdvjgKoLp1qxxQ3VcBqCWnAf",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    }
+   ]
+  },
+  {
+   "token": "Y77JwpwyyiUHU4ki5amcX6lInQe",
+   "title": "8. Papers 论文阅读笔记",
+   "obj_token": "ICsRdxE7KoNKW5xegDSc2o73nec",
+   "obj_type": 22,
+   "child_tokens": [
+    "Ini5wfy20imsnGkYxYdcgW1lnUf",
+    "HtNkwljNHic2MRkBD3hcsxWRnwb",
+    "FF5twAO4miCqeFkG7kxcy157nLe",
+    "StoTwyOv3iY8EqkT9JpcyYM5noc",
+    "Z8Muw3C3biCspSkOTCccFv9Mnbd",
+    "BhwmwPdL8iovL7kHJNkcbzdin0e"
+   ],
+   "children": [
+    {
+     "token": "Ini5wfy20imsnGkYxYdcgW1lnUf",
+     "title": "8.1 技术报告详解",
+     "obj_token": "FKcAd6lfnojab4xkwOTcsMt8n0d",
+     "obj_type": 22,
+     "child_tokens": [
+      "Cy7GwzWv5iCNwkkaQ5HcHuWBn9d",
+      "TCVXw7S3yiCwkEkCnhHcF9r4nAg",
+      "O26QwhymEiIjNTkNhEyc9YVNnkf",
+      "R5tcwZS4oivFNfkG5QTclfeInyg",
+      "GfkpwStAWiT3Uhkr1b5cpJlhnHb",
+      "H7AEwUsbPisYPvkIJRDcy4mCnhJ",
+      "STvSw4ZFHiTM75kh1Olc16Nzn8c",
+      "W9F6wYPZEilIjIkVFwkc9y8en0d",
+      "M2Dmwn7IniGVW5kQGhCcMCRMnUc",
+      "Q7D4wIJzzivOVokZiMjcpSi9nxg",
+      "F2PvwlRAkiCEbukps9ccU8M6nyf",
+      "Ktk9wEYmRipkH0karVFc1rA4nlc",
+      "ZzqzwNtYeiajGwkgur4cOGbinHf",
+      "TAplwHEiYiNxlTkBhgEc0xNbn2e",
+      "XRHdwtafPi7Yf3knro2csSg9nrb",
+      "E7Haw9XJci8Uw7kKyZlcDPpynbf",
+      "EPXow3q3yi8MzdkH9bccc6Fbn5p",
+      "LPqwwr537iSGOxkqnVScFxCynof"
+     ],
+     "children": [
+      {
+       "token": "Cy7GwzWv5iCNwkkaQ5HcHuWBn9d",
+       "title": "8.1.1 Deepseek-R1",
+       "obj_token": "YTrYdsJIcoteiLxzVCpcvzlOnjd",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "TCVXw7S3yiCwkEkCnhHcF9r4nAg",
+       "title": "8.1.2 Kimi-K1.5",
+       "obj_token": "NGEUdsIipo5Oczx7Hc6cGiNpnGU",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "O26QwhymEiIjNTkNhEyc9YVNnkf",
+       "title": "8.1.3 MInimax-01",
+       "obj_token": "MVVHdZFl0oRe9Jx8IYQcFYsUnWe",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "R5tcwZS4oivFNfkG5QTclfeInyg",
+       "title": "8.1.4 Deepseek-GRM",
+       "obj_token": "CiPbdpTPboxWiPxJsnpcX5NBnc6",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "GfkpwStAWiT3Uhkr1b5cpJlhnHb",
+       "title": "8.1.5 Llama4",
+       "obj_token": "PF1gdx2x1oSx5IxPSYEcFh4gn1f",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "H7AEwUsbPisYPvkIJRDcy4mCnhJ",
+       "title": "8.1.6 Seed-Thinking-v1.5",
+       "obj_token": "JpsgdVjjtosz3dxLMIQcwj8mnic",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "STvSw4ZFHiTM75kh1Olc16Nzn8c",
+       "title": "8.1.7 Seed1.5-VL技术报告详解",
+       "obj_token": "G0bRdUwH9oSjPOxdJ9ic5RUinqe",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "W9F6wYPZEilIjIkVFwkc9y8en0d",
+       "title": "8.1.8 QwenLong-L1",
+       "obj_token": "RLMbdIlTYoMSywxo7G7cf6VPnlh",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "M2Dmwn7IniGVW5kQGhCcMCRMnUc",
+       "title": "8.1.9 Seed 1.6",
+       "obj_token": "EQxcdPmLmoQouGxthcfc7OeTnzb",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "Q7D4wIJzzivOVokZiMjcpSi9nxg",
+       "title": "8.1.10 WebSailor",
+       "obj_token": "Fev9d3NvBocNhWxw9aEc5zNpnsb",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "F2PvwlRAkiCEbukps9ccU8M6nyf",
+       "title": "8.1.11 Kimi K2",
+       "obj_token": "Np6WdVUyKojWQHxbYkvcJVnUnDd",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "Ktk9wEYmRipkH0karVFc1rA4nlc",
+       "title": "8.1.12 DeepSeek V3.2",
+       "obj_token": "YZYqdsRqtol0glxEzQ6ce8rCnJg",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "ZzqzwNtYeiajGwkgur4cOGbinHf",
+       "title": "8.1.13 Kimi K2.5",
+       "obj_token": "Tr9bdBr2corWDox4rSacz32rn2d",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "TAplwHEiYiNxlTkBhgEc0xNbn2e",
+       "title": "DeepSeek NSA 解读：三叉戟稀疏注意力",
+       "obj_token": "F7uqdHYSGovvDlx1cl3cjpmdnpc",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "XRHdwtafPi7Yf3knro2csSg9nrb",
+       "title": "DeepSeek-R1技术报告v2增加了什么技术细节？",
+       "obj_token": "LuoSdcHbVoly4MxnvvLca7vpnqb",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "E7Haw9XJci8Uw7kKyZlcDPpynbf",
+       "title": "DeepSeek mHC 技术详解",
+       "obj_token": "EYgZdtiLZobL8oxxH6Ncuvouncb",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "EPXow3q3yi8MzdkH9bccc6Fbn5p",
+       "title": "8.1.14 Kimi K3 技术报告与源码深度解析",
+       "obj_token": "Qv5VdaHclo7fUQxKb5kcBiTIncd",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "LPqwwr537iSGOxkqnVScFxCynof",
+       "title": "8.1.15 DeepSeek-V4.1-Flash 技术报告与源码深度解析",
+       "obj_token": "EGZxdUE7qoFpewxYF4CcfTqxnfd",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      }
+     ]
+    },
+    {
+     "token": "HtNkwljNHic2MRkBD3hcsxWRnwb",
+     "title": "8.2 o1技术路线论文",
+     "obj_token": "HWMgdRXSjoFdZ5xlj9QcGEGkndb",
+     "obj_type": 22,
+     "child_tokens": [
+      "CudSwFhDTixIn6ksp1mc9gnKnKh",
+      "LFSowhzaFiY7V1kiazYc92D8nyh",
+      "N7D4wavLti7RFokKb7nctH7FnBb",
+      "M6B3wR9zOiLfXmkVwRDcq7Cynuf",
+      "Y6HdwTyLWiguLPk851TcFestnGc",
+      "A7ogwGrcOiGmvvkEmvacMIB3n1g",
+      "QDI5waqPaioFZgkocnYcgqw5nTd"
+     ],
+     "children": [
+      {
+       "token": "CudSwFhDTixIn6ksp1mc9gnKnKh",
+       "title": "8.2.1 STaR: Self-Taught Reasoner Bootstrapping Reasoning With Reasoning",
+       "obj_token": "OKm6d93PToFDpqxx7ZActtV1nzh",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "LFSowhzaFiY7V1kiazYc92D8nyh",
+       "title": "8.2.2 Let's Verify Step by Step",
+       "obj_token": "BmQ4dUMMsoGZKtxeg7Uc8VrIn9e",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "N7D4wavLti7RFokKb7nctH7FnBb",
+       "title": "8.2.3 Quiet-STaR: Language Models Can Teach Themselves to Think Before Speaking",
+       "obj_token": "XRgcd8QLvozHt8xsuV8cta8Yn4f",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "M6B3wR9zOiLfXmkVwRDcq7Cynuf",
+       "title": "8.2.4 Accessing GPT-4 level Mathematical Olympiad Solutions via Monte Carlo Tree Self-refine with LLaMa-3 8B",
+       "obj_token": "Zvv2dsb5aoUPBBxEwpicYIrunkh",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "Y6HdwTyLWiguLPk851TcFestnGc",
+       "title": "8.2.5 Monte Carlo Tree Search Boosts Reasoning via Iterative Preference Learning",
+       "obj_token": "GqXjdW5wVoxlF8xgSnacF14Lnyc",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "A7ogwGrcOiGmvvkEmvacMIB3n1g",
+       "title": "8.2.6 Q*: Improving Multi-step Reasoning for LLMs with Deliberative Planning",
+       "obj_token": "JumedNqgBo12a2xPzHtc7Izmnch",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "QDI5waqPaioFZgkocnYcgqw5nTd",
+       "title": "8.2.7 o1-Coder: an o1 Replication for Coding",
+       "obj_token": "LTL1d3z4Yov48IxNAupc5oran8b",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      }
+     ]
+    },
+    {
+     "token": "FF5twAO4miCqeFkG7kxcy157nLe",
+     "title": "8.3 Prompt技术",
+     "obj_token": "NWZXdOeqwozMU2xOq99cr6tVnfd",
+     "obj_type": 22,
+     "child_tokens": [
+      "XEu2wcQ3fiXXuJkKV3fccj5Hnkb",
+      "ACDZwPrvKimD0ik6ZSZcFp1anEd"
+     ],
+     "children": [
+      {
+       "token": "XEu2wcQ3fiXXuJkKV3fccj5Hnkb",
+       "title": "8.3.1 Self-Refine: Iterative Refinement with Self-Feedback",
+       "obj_token": "SKcvdYkx4ol37qx7Cumc2bpFnod",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "ACDZwPrvKimD0ik6ZSZcFp1anEd",
+       "title": "8.3.2 Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+       "obj_token": "NoDNdx0jzoEAXrxF8U0crcVKnkd",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      }
+     ]
+    },
+    {
+     "token": "StoTwyOv3iY8EqkT9JpcyYM5noc",
+     "title": "8.4 LLM-as-Judge",
+     "obj_token": "KLhVdko5ModVWdxCqiwceymhnye",
+     "obj_type": 22,
+     "child_tokens": [
+      "EATkwYxOuiLHo0k4NNac5On6nKd",
+      "EmUGwYRwJijd1KkqRJpcPGKIn5b",
+      "MVhPwpKbKi9X38kfrv8cvQjknSg"
+     ],
+     "children": [
+      {
+       "token": "EATkwYxOuiLHo0k4NNac5On6nKd",
+       "title": "8.4.1 自建评估体系",
+       "obj_token": "I04BddTxio86nSxH07zc9k24nSh",
+       "obj_type": 22,
+       "child_tokens": [
+        "Hr2AwpgHkipFcPk6qbpcPilEnPf",
+        "NOwswXMNWieYjQkh22WcMCSQn5e",
+        "QO1Rw4uTOiW9Rzk9ECcc1014n6b"
+       ],
+       "children": [
+        {
+         "token": "Hr2AwpgHkipFcPk6qbpcPilEnPf",
+         "title": "Are Machine Rationales (Not) Useful to Humans? Measuring and Improving Human Utility of Free-Text Rationales",
+         "obj_token": "GXCddaJESoRpfBxCZWTcAqyDnkf",
+         "obj_type": 22,
+         "child_tokens": [],
+         "children": []
+        },
+        {
+         "token": "NOwswXMNWieYjQkh22WcMCSQn5e",
+         "title": "ROSCOE: A SUITE OF METRICS FOR SCORING STEP-BY STEP REASONING",
+         "obj_token": "IrnldGPZUobyn2x3ryDcOOrPnId",
+         "obj_type": 22,
+         "child_tokens": [],
+         "children": []
+        },
+        {
+         "token": "QO1Rw4uTOiW9Rzk9ECcc1014n6b",
+         "title": "RECEVAL: Evaluating Reasoning Chains via Correctness and Informativeness",
+         "obj_token": "G3qydcYWKoQZb4xpFqacOsshnad",
+         "obj_type": 22,
+         "child_tokens": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "token": "EmUGwYRwJijd1KkqRJpcPGKIn5b",
+       "title": "8.4.2 自训Critical模型",
+       "obj_token": "N9rSdCHZOolD0rxTAancGznLnUe",
+       "obj_type": 22,
+       "child_tokens": [
+        "BBjmwsmpJiqyoEksKcgc7P1rnAc",
+        "Z70SwsLTLiTMr9kq95Ccx3ipnce",
+        "F0j0wBeOhiKgD2kfFn2cTExunNc",
+        "FejLwJ4YkiiWyAkXCfCc1xnfn9d"
+       ],
+       "children": [
+        {
+         "token": "BBjmwsmpJiqyoEksKcgc7P1rnAc",
+         "title": "Shepherd: A Critic for Language Model Generation",
+         "obj_token": "Q1Mbd89q5o57GGxoi0ucbgJSn7e",
+         "obj_type": 22,
+         "child_tokens": [],
+         "children": []
+        },
+        {
+         "token": "Z70SwsLTLiTMr9kq95Ccx3ipnce",
+         "title": "TIGERSCORE: TOWARDS BUILDING EXPLAINABLE METRIC FOR ALL TEXT GENERATION TASKS",
+         "obj_token": "AhqPd4e6yolDwfxoaVScH6Xmn6f",
+         "obj_type": 22,
+         "child_tokens": [],
+         "children": []
+        },
+        {
+         "token": "F0j0wBeOhiKgD2kfFn2cTExunNc",
+         "title": "Digital Socrates: Evaluating LLMs through explanation critiques",
+         "obj_token": "UTHxdyGFIoZBAbxTt2McrEOHnTc",
+         "obj_type": 22,
+         "child_tokens": [],
+         "children": []
+        },
+        {
+         "token": "FejLwJ4YkiiWyAkXCfCc1xnfn9d",
+         "title": "CRITIQUELLM: Scaling LLM-as-Critic for Effective and Explainable Evaluation of Large Language Model Generation",
+         "obj_token": "LKFEdtB6QoyBO5xJ5XXc4NzZnXd",
+         "obj_type": 22,
+         "child_tokens": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "token": "MVhPwpKbKi9X38kfrv8cvQjknSg",
+       "title": "8.4.3 调用强基座模型",
+       "obj_token": "Cep9d3B92oEG1uxUjJWcUWLvnBf",
+       "obj_type": 22,
+       "child_tokens": [
+        "VMcOw03Lkixsc0kYJO3cyLLonPc",
+        "Q6tqwLfrsi1NmMkPVdJcYn8bnAe",
+        "TRYIwHmeDirBvBkkCeGcEm7wnyf"
+       ],
+       "children": [
+        {
+         "token": "VMcOw03Lkixsc0kYJO3cyLLonPc",
+         "title": "LM vs LM: Detecting Factual Errors via Cross Examination",
+         "obj_token": "KLehdT51zoZtWnxYnPjcd0q4nRh",
+         "obj_type": 22,
+         "child_tokens": [],
+         "children": []
+        },
+        {
+         "token": "Q6tqwLfrsi1NmMkPVdJcYn8bnAe",
+         "title": "A Closer Look into Automatic Evaluation Using Large Language Models ",
+         "obj_token": "SF07dH6MVoXI8Kxy1qtcqS9Bndd",
+         "obj_type": 22,
+         "child_tokens": [],
+         "children": []
+        },
+        {
+         "token": "TRYIwHmeDirBvBkkCeGcEm7wnyf",
+         "title": "Large Language Models are not Fair Evaluators",
+         "obj_token": "SnJid56BuoEv3qxsjFTcl5jpn9g",
+         "obj_type": 22,
+         "child_tokens": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "token": "Z8Muw3C3biCspSkOTCccFv9Mnbd",
+     "title": "8.5 拓展阅读",
+     "obj_token": "HzIrdgwkLosy1bx0BiZcec2FnAv",
+     "obj_type": 22,
+     "child_tokens": [
+      "K2r3wqRLSi28ZvktUAncg3hsnEg",
+      "WVzxwVTfpiOAiIkIPvfc98hGnCd",
+      "B7RswxmxwiNFVdkOJr2cqd9CnNe"
+     ],
+     "children": [
+      {
+       "token": "K2r3wqRLSi28ZvktUAncg3hsnEg",
+       "title": "8.5.1 Welcome to the Era of Experience",
+       "obj_token": "HrKvd1mcCoHnNxx4LF4c2C2fn4g",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "WVzxwVTfpiOAiIkIPvfc98hGnCd",
+       "title": "8.5.2 Why We Think",
+       "obj_token": "BOKad4199ouWV1xIOzHce5XVnTd",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "B7RswxmxwiNFVdkOJr2cqd9CnNe",
+       "title": "8.5.3 WorldPM：Qwen在偏好建模的“大模型”新突破",
+       "obj_token": "X6jydetvKoZt9NxL1kgczKmFnEe",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      }
+     ]
+    },
+    {
+     "token": "BhwmwPdL8iovL7kHJNkcbzdin0e",
+     "title": "8.6 工作推荐系列",
+     "obj_token": "UFG7d2ebVovOLKxH6QRcoybanfg",
+     "obj_type": 22,
+     "child_tokens": [
+      "RiMpweCBjiUMM6k5WYscA5e2nbc",
+      "HeoCwLlBWifIKykdYIbcuk8LnTd"
+     ],
+     "children": [
+      {
+       "token": "RiMpweCBjiUMM6k5WYscA5e2nbc",
+       "title": "8.6.1 25年5月LLM reasoning工作推荐",
+       "obj_token": "DYendIhUcokSLux3Ry1cRHkunFf",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "HeoCwLlBWifIKykdYIbcuk8LnTd",
+       "title": "8.6.2 近半年大模型 Agentic RL 训练论文梳理",
+       "obj_token": "LzZQdEAQYoBYu4xtoNIccb83nqg",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I5HDwlFd5iQ2vrkQAE5cPULWnbc",
+   "title": "9. Practice 大模型实践内容",
+   "obj_token": "CNDjd4GSvoJUZax63ric32a4nYc",
+   "obj_type": 22,
+   "child_tokens": [
+    "ZVREwhKlMiYLyVk6jW3c41VonUc",
+    "EM5ewCZqticKokktyuvc4CsvnTc"
+   ],
+   "children": [
+    {
+     "token": "ZVREwhKlMiYLyVk6jW3c41VonUc",
+     "title": "9.1 练习项目",
+     "obj_token": "CmJqdJQGGoF29VxDxS3cYmlNnld",
+     "obj_type": 22,
+     "child_tokens": [
+      "IG2iwGle4iz1zykOWSvcWbgRnyb",
+      "WXLZwj2iVi6deWk4fTNcso49nhd",
+      "NHgUwE1BQi3gozkAWh9cYawMnXb",
+      "MU3MwpOyWipetck2r3xcCv7InCe",
+      "JEPjwD3VhiwyYDkbdkFcb604nwl",
+      "Uv8KwaloIiYx00kqplfcgTqcnrg",
+      "AvB6wp9WFi0mFkkPtHPc7Mmmnvb",
+      "TIECwrGuLipRWzkTJcVcIIxhnEg",
+      "A5TIwY14ViAKeZkLz4IcnU6rnTg",
+      "Z5P5w5Xndiuz2UkUEp3cbEXMnch",
+      "X2H7wDN6KiNdxCkyiZlcoybDnig",
+      "V4ZlwE68lig0PokWehMcPkQLnHc",
+      "Io6sw7aBNiNR19kW2HecvePHnHg",
+      "WP2zwUsu3idLnxk8CcvcnLnInNe"
+     ],
+     "children": [
+      {
+       "token": "IG2iwGle4iz1zykOWSvcWbgRnyb",
+       "title": "9.1.1 nanoGPT：从头训练一个GPT",
+       "obj_token": "ADMudUQHLoPdnVxhaztcCPFpnRd",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "WXLZwj2iVi6deWk4fTNcso49nhd",
+       "title": "9.1.2 OpenRLHF微调教程及代码解析",
+       "obj_token": "MtBldg4W6oJGelxomaycUBHKnVF",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "NHgUwE1BQi3gozkAWh9cYawMnXb",
+       "title": "9.1.3 Qwen2.5-Math-PRM代码复现",
+       "obj_token": "F3esdQrenojkSoxNISNcHo1Unog",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "MU3MwpOyWipetck2r3xcCv7InCe",
+       "title": "9.1.4 从零开始训练大模型（预训练篇）",
+       "obj_token": "F1kRdif4YonSvtxIzcRcI8OSn9b",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "JEPjwD3VhiwyYDkbdkFcb604nwl",
+       "title": "9.1.5 从零开始训练大模型(ReFT篇)",
+       "obj_token": "RM9hdQtRXoE4RhxAmo5cEnY7nPN",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "Uv8KwaloIiYx00kqplfcgTqcnrg",
+       "title": "9.1.6 从零开始训练大模型（SFT篇）",
+       "obj_token": "C8MadjOGooVayIxVVelccLRqnVc",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "AvB6wp9WFi0mFkkPtHPc7Mmmnvb",
+       "title": "9.1.7 从零开始训练大模型（DPO篇）",
+       "obj_token": "LXgDdfKw4oK1o7x7QOIceZFhnGt",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "TIECwrGuLipRWzkTJcVcIIxhnEg",
+       "title": "9.1.8 分类任务上Bert和LLM谁更强",
+       "obj_token": "NpL9do61DogJDQxHctEcQHjwnUe",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "A5TIwY14ViAKeZkLz4IcnU6rnTg",
+       "title": "9.1.9 OpenR 库 PRM+MCTS 实践",
+       "obj_token": "TN1VdnWEcoS2vux3OQwc2w7mnhf",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "Z5P5w5Xndiuz2UkUEp3cbEXMnch",
+       "title": "9.1.10 从零开始训练大模型（蒸馏篇）",
+       "obj_token": "Ew52d8R8MoyXPhxHxVZc79wBnvg",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "X2H7wDN6KiNdxCkyiZlcoybDnig",
+       "title": "9.1.11 白盒蒸馏DeepSeek R1 32B",
+       "obj_token": "YBlzd40rNobbD3xTxQJcG59Wn4b",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "V4ZlwE68lig0PokWehMcPkQLnHc",
+       "title": "9.1.12 基于MCP实现的企业内部工具agent工作流",
+       "obj_token": "K1wTdqx2XoII9Nxh1sKc1Nx8nJf",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "Io6sw7aBNiNR19kW2HecvePHnHg",
+       "title": "9.1.13 基于vllm+fschat的数据合成Agent框架实现",
+       "obj_token": "ZnUNdycm6onY5CxmxNQc6QXrnNe",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "WP2zwUsu3idLnxk8CcvcnLnInNe",
+       "title": "9.1.14 单个文件实现医疗 Agentic RAG",
+       "obj_token": "WQAGdU1rzoLeyAxphFWcwk59n8c",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      }
+     ]
+    },
+    {
+     "token": "EM5ewCZqticKokktyuvc4CsvnTc",
+     "title": "9.2 简历项目",
+     "obj_token": "AR8TdJdeLoZLfbxiF3Rc62oInKh",
+     "obj_type": 22,
+     "child_tokens": [
+      "U1h5wyrzQigEtlkBbskcxgEanHk",
+      "Tx1iwZ8iIiilJGkyyPIc2MnBnQh"
+     ],
+     "children": [
+      {
+       "token": "U1h5wyrzQigEtlkBbskcxgEanHk",
+       "title": "9.2.1 垂直领域多跳 Agentic RAG & RL 简历项目",
+       "obj_token": "PLeFdAy5Joj4nRxZa3CcTr8BnOc",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      },
+      {
+       "token": "Tx1iwZ8iIiilJGkyyPIc2MnBnQh",
+       "title": "9.2.2 基于Agentic 的 code review 简历项目",
+       "obj_token": "EJP7da6qJorVqPxGg46cLx4vnjh",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "token": "LZRawdyeVioL7nkrmw7cHD9jnPf",
+   "title": "10. Interview 大模型面试八股",
+   "obj_token": "NHFrd0ymToVqJQx0Bewc7Z8Anxe",
+   "obj_type": 22,
+   "child_tokens": [
+    "Rs8kwqTUyi4wqikJ9nBcjUCVnBb",
+    "W8qLwgRe3iDxr6kNmplcnYICnxb",
+    "Rk7uwD12ri6QYakRFeYcQ3AXnte",
+    "S5DLwwDbOiKhXfkBgXfchVSCnle",
+    "PNKPwfdDHiVO3IkayL9c5ZCvnBh",
+    "VvDowfXnAiC2LFkouQecpSIUnpg",
+    "A1sZwZSRliD0LZkX285c2sdwnLx"
+   ],
+   "children": [
+    {
+     "token": "Rs8kwqTUyi4wqikJ9nBcjUCVnBb",
+     "title": "10.1 Python相关八股",
+     "obj_token": "EQT2dDTw1oSr6dxAycSc8rlJndh",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "W8qLwgRe3iDxr6kNmplcnYICnxb",
+     "title": "10.2 实习校招秋招春招面经合集",
+     "obj_token": "Vl0UdUiuRo8YC1xo3aSc0Zr0nOc",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "Rk7uwD12ri6QYakRFeYcQ3AXnte",
+     "title": "10.3 Transformer量化分析计算",
+     "obj_token": "EXmTdyaoFoxrjSxc52OcXUjwnFd",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "S5DLwwDbOiKhXfkBgXfchVSCnle",
+     "title": "10.4 八股面经（含答案）",
+     "obj_token": "HPEOdf8RzoPpKOx9Urzc4NOZnOg",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "PNKPwfdDHiVO3IkayL9c5ZCvnBh",
+     "title": "10.5 面试手撕专题",
+     "obj_token": "Mx2hdtoYIodcWHxA1HhcmjhVnHb",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "VvDowfXnAiC2LFkouQecpSIUnpg",
+     "title": "10.6 机器学习深度学习八股（初稿）",
+     "obj_token": "D2RsdMO5rofmVxx1zJwcsElJndd",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "A1sZwZSRliD0LZkX285c2sdwnLx",
+     "title": " 10.8 面试经验总结",
+     "obj_token": "WPYndv8gIoYeWmxWrdeciUh4nKf",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    }
+   ]
+  },
+  {
+   "token": "PEWBw4yuCikG4mkS1HJcQLGMnnb",
+   "title": "11. Agent 智能体专项",
+   "obj_token": "G5RVdRAKFoNc39xLt8wcTkgxnfg",
+   "obj_type": 22,
+   "child_tokens": [
+    "BHUQwJGh1iadUakIgV7cVOG5nmq",
+    "DBduw3ERFizcv2kM7Mlc0pZxnSc",
+    "I4A0wUXXPi4I3Aka9twcestPn5c",
+    "Gg1Mwohg0iGPHbkT3jvciSJ9n1c",
+    "Ol1RwktUBiNlxRkTppkcfEYonIb",
+    "AmDFwIA8diXkD5kvXx5cRPySnGe",
+    "OuFFwJ3sbiaFvPk284Yc46h2n3f"
+   ],
+   "children": [
+    {
+     "token": "BHUQwJGh1iadUakIgV7cVOG5nmq",
+     "title": "11.1 tool-use数据合成",
+     "obj_token": "K4FFdJPB5oPVjux5pPEcTvQlnzS",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "DBduw3ERFizcv2kM7Mlc0pZxnSc",
+     "title": "11.2 Agentic能力优化策略",
+     "obj_token": "BSRudtmAZoeu32xbrYTcyr2Enud",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "I4A0wUXXPi4I3Aka9twcestPn5c",
+     "title": "11.3 Agentic入门项目推荐",
+     "obj_token": "IhhOdlLWDoUgU2xHay0cqqDAnxh",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "Gg1Mwohg0iGPHbkT3jvciSJ9n1c",
+     "title": "11.4 AgenticRL 项目推荐",
+     "obj_token": "Q2vwdNuuco27uLx5Fd1chgfbnah",
+     "obj_type": 22,
+     "child_tokens": [
+      "PcnlwIuPCiBht5kWQ4IcmE1jnme"
+     ],
+     "children": [
+      {
+       "token": "PcnlwIuPCiBht5kWQ4IcmE1jnme",
+       "title": "2025.09-2026.03",
+       "obj_token": "Rfm7defUvoyOzvxtHT5ciyvCnAp",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      }
+     ]
+    },
+    {
+     "token": "Ol1RwktUBiNlxRkTppkcfEYonIb",
+     "title": "11.5 Harness Engineering 认知",
+     "obj_token": "DeCOdhwZ1oMEDNxZT3McznVfnMe",
+     "obj_type": 22,
+     "child_tokens": [
+      "YNbRwShSoiE5zwkSIFycHopingf"
+     ],
+     "children": [
+      {
+       "token": "YNbRwShSoiE5zwkSIFycHopingf",
+       "title": "Claude Code 原理拆解",
+       "obj_token": "W2Oad3jcioVwPex5gcLcEnxgnBd",
+       "obj_type": 22,
+       "child_tokens": [],
+       "children": []
+      }
+     ]
+    },
+    {
+     "token": "AmDFwIA8diXkD5kvXx5cRPySnGe",
+     "title": "Proactive Agent技术发展梳理：不是更主动，而是更会介入",
+     "obj_token": "MhtZdNOkboiQPHxyGAhc5YccnQz",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "OuFFwJ3sbiaFvPk284Yc46h2n3f",
+     "title": "大模型黑盒训练：闭源模型控制与 Harness 原生 Agentic RL",
+     "obj_token": "FiIjdnWyeosQ5vxNTztcYYUan0e",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    }
+   ]
+  },
+  {
+   "token": "NP2uwSWWNi4mKMkJa8dctZrLnGV",
+   "title": "12. Evaluation 大模型评估",
+   "obj_token": "APw9dcx5JoAUq9xiymAcIBypnhf",
+   "obj_type": 22,
+   "child_tokens": [
+    "TQVdwTZS5ibqsKkTpIscDI9Znmh",
+    "PcbFwQu7QixMicktoiHc91Monud",
+    "KlN6wRbhli4VGzkuVyVc9C2XnXg",
+    "Mm8TwT69XiQwW1k1oHScJC35nIc",
+    "Vx4UwZ2gPiRP91kfPjtcF1Hfn2b",
+    "PreHwe7oli6zvMkzJascZ8bEnXc",
+    "ChVEwZG8oikYRhk6W6DctFdynsd"
+   ],
+   "children": [
+    {
+     "token": "TQVdwTZS5ibqsKkTpIscDI9Znmh",
+     "title": "12.1 传统 NLP 评估指标",
+     "obj_token": "AuRcdsld6o8cR7x3TtDcZ540nOR",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "PcbFwQu7QixMicktoiHc91Monud",
+     "title": "12.2 Pretrain 阶段的评估",
+     "obj_token": "Ye4rdpnoSoDxNWxNzn4cuJ1AnOR",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "KlN6wRbhli4VGzkuVyVc9C2XnXg",
+     "title": "12.3 SFT 阶段的评估",
+     "obj_token": "MgtBdOaYho1zEVxPM5PcbzD1nOh",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "Mm8TwT69XiQwW1k1oHScJC35nIc",
+     "title": "12.4 RL 阶段的评估",
+     "obj_token": "OmQkdQzIQo11y9xXfNzcuVCbnlb",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "Vx4UwZ2gPiRP91kfPjtcF1Hfn2b",
+     "title": "12.5 RAG 的评估",
+     "obj_token": "PXMud3uDkolshXx0NtDcRZzynug",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "PreHwe7oli6zvMkzJascZ8bEnXc",
+     "title": "12.6 Agent 的评估",
+     "obj_token": "C9hUdRdmHo6ALRxQNDhcTwb9n2e",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "ChVEwZG8oikYRhk6W6DctFdynsd",
+     "title": "12.7 总结与统一评测框架",
+     "obj_token": "R30jdedAjoehVGxZGZkcP3Lonwe",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    }
+   ]
+  },
+  {
+   "token": "PqbLwr1hIiqoZvkUwNxcpSnNnYd",
+   "title": "13. Research 科研方法论",
+   "obj_token": "K8jCdA6C2o8tIwx0LHzci734nWe",
+   "obj_type": 22,
+   "child_tokens": [
+    "MhTOw8xZAi9yHok6gL4ck00Pn3b",
+    "JQuvwYXjyiNfOLkeUcQcL3MWn3d",
+    "Tmodw6wXxiLyAJk2BGycfvlwnqX"
+   ],
+   "children": [
+    {
+     "token": "MhTOw8xZAi9yHok6gL4ck00Pn3b",
+     "title": "从 idea 到 paper：超详细科研 Skill 工作流分享",
+     "obj_token": "W9UxdV5rHo7dVIxVEAWc7uwinSc",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "JQuvwYXjyiNfOLkeUcQcL3MWn3d",
+     "title": "18篇 ICLR 2027 高分论文总结出的4种真创新",
+     "obj_token": "WESSdmmCRoUdG5xw8MVcbv7znnt",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "Tmodw6wXxiLyAJk2BGycfvlwnqX",
+     "title": "2026下半年找实习和秋招，论文到底还重不重要？",
+     "obj_token": "A3Y9dobfzoI04ExJ9Bjchr1anAd",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    }
+   ]
+  },
+  {
+   "token": "S0YPwP2UUibLFIkXFk6c8vhQnFb",
+   "title": "99. Updating 持续更新内容",
+   "obj_token": "AwigdSeaWoW0GvxRjEacKf5onG3",
+   "obj_type": 22,
+   "child_tokens": [
+    "Y15iw3Ms8ivul8kw7V7ck1MqnKc",
+    "LiBkwUrmMiSCHvkpStLc4d7bnWg",
+    "D5R4w2N0hildlXkvKRicUXGlnAe",
+    "NhU6w7zCDiPLHfk0JFIcXMctnYd",
+    "DiEHw2u7OiTVXOkBhKTcWLiknId",
+    "QowTwT4rkiuwICkGk8IclGCbnjh",
+    "C0NKwFcpPitHNYkuZ7Bcz5Syn4j",
+    "WSZawIyYSiTyFNkwyUKc2mJcnL3",
+    "ZDsxwya3Pi911Sko3mOcP56unXA",
+    "PIBCw9MJziT93ZkSMMBcsyT3n3b",
+    "YbTpwJ14kikQKFk7aDgcNVarnMx",
+    "BWLRwNWmiifn7Vk5995czt5qnrf",
+    "Z4iAwDXz1ioxFQkcxfBcTRz4nAb",
+    "HRVKw66nkirUDKk19ABcSP9InPg",
+    "MvATwZGuHiSRR2k6rOgcaE9mnVd",
+    "BBPSwuO7uiBe6ykwthPce57xnhd",
+    "WFhFwJlFDiq3fpkxTZtctjxgnNg",
+    "OVWqwpU39i2G50kE1zacn9b8nxe",
+    "SwtPw7Q6LibaV7kchCvcxyERnxe",
+    "Uw57wAPW1iHURqkDB5ncffvrnUf",
+    "W0J5w0VTIiVmu8kRxHdcXnJIn7t",
+    "Vx65wF06rieDJVk5GGDcUKBBnMg",
+    "FmJjwW4NFiYs52kBsTxcgKqpnue"
+   ],
+   "children": [
+    {
+     "token": "Y15iw3Ms8ivul8kw7V7ck1MqnKc",
+     "title": "RL又整花活，Rubric for Non-Verifiable RL 是个啥",
+     "obj_token": "HozHdXh16objKzx0uugc4efXntf",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "LiBkwUrmMiSCHvkpStLc4d7bnWg",
+     "title": "Qwen3.5 技术深度解读：迈向原生多模态智能体",
+     "obj_token": "DeANdrxtnodWcNxhjxtcgvIKnrh",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "D5R4w2N0hildlXkvKRicUXGlnAe",
+     "title": "LLM在量化中的研究应用",
+     "obj_token": "Rv0Kd4EvFoaXUfxmzQ3cSv0On7e",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "NhU6w7zCDiPLHfk0JFIcXMctnYd",
+     "title": "DeepSeek Engram 深度解读：当大模型学会查字典而不是硬背书",
+     "obj_token": "DfW2dQ5FgoivoTxKkdzcUpQFnjg",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "DiEHw2u7OiTVXOkBhKTcWLiknId",
+     "title": "DualPath 深度解读：DeepSeek 如何榨干每一块闲置网卡的带宽",
+     "obj_token": "F9ZEdRjifoUrjUxAk55c3LUqnWh",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "QowTwT4rkiuwICkGk8IclGCbnjh",
+     "title": "如何指导大模型写出高质量Prompt ",
+     "obj_token": "An8Gdox0jokzMJx5rtsc7E5ynlh",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "C0NKwFcpPitHNYkuZ7Bcz5Syn4j",
+     "title": "从 Pairwise 最优到多数据源混训配比",
+     "obj_token": "GMT1d3bRSojfPzxZqvgcMIU2nId",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "WSZawIyYSiTyFNkwyUKc2mJcnL3",
+     "title": "多轮工具调用SFT数据清洗与构建工作汇总",
+     "obj_token": "THGKdcrBtoNlk7xNfzucJH0mnnf",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "ZDsxwya3Pi911Sko3mOcP56unXA",
+     "title": "训练时教模型思考，推理时只让它回答：从 DSS 到隐式 CoT 的一条技术路线",
+     "obj_token": "LYIodzqzzoBRE4xd4i8cbauFnLe",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "PIBCw9MJziT93ZkSMMBcsyT3n3b",
+     "title": "KL 放 Reward 还是 Loss 的区别",
+     "obj_token": "DFYQdda89oAXtAxVWe7c5ErPnHf",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "YbTpwJ14kikQKFk7aDgcNVarnMx",
+     "title": " A3C 十年后再被验证：从异步 Actor-Critic 到 LLM 强化学习后训练",
+     "obj_token": "AEJQdPCEwoLG7bxOixacHn6an8g",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "BWLRwNWmiifn7Vk5995czt5qnrf",
+     "title": "8.1.13 DeepSeek-V4 深度解析：用 CSA/HCA、mHC 和全词表 OPD 跑通百万上下文",
+     "obj_token": "J6G1dGn4AoaJeVxG7oZcSm54n5b",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "Z4iAwDXz1ioxFQkcxfBcTRz4nAb",
+     "title": "AI Training AI：从模型自博弈到自动化模型研发",
+     "obj_token": "MOMMdOJYsoMfP8xdgN8c8rmAnqe",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "HRVKw66nkirUDKk19ABcSP9InPg",
+     "title": "逐行 Debug verl GRPO：Classic DataProto 与 V1 TransferQueue 两条数据流",
+     "obj_token": "Q6Dhdh7DyoOroqxBzGVc4JYnn2g",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "MvATwZGuHiSRR2k6rOgcaE9mnVd",
+     "title": "GLM-5.2 为什么换回 PPO：从策略梯度到长程 Agent 强化学习",
+     "obj_token": "GF9YdOy8goqQ06x3qpUcPqhqnth",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "BBPSwuO7uiBe6ykwthPce57xnhd",
+     "title": "如何解决Agent 后训练瓶颈",
+     "obj_token": "RBMvdQOyXoNQSbxzxxbc6k9pnUd",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "WFhFwJlFDiq3fpkxTZtctjxgnNg",
+     "title": "从几 B 到万亿参数的基座模型训练有什么不同？",
+     "obj_token": "IkLndVajnoU0DNxbtkQcWvKUnKe",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "OVWqwpU39i2G50kE1zacn9b8nxe",
+     "title": "RSI 研究进展",
+     "obj_token": "TISjdThQIoc1AWxkACqcQd34nXg",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "SwtPw7Q6LibaV7kchCvcxyERnxe",
+     "title": "秋招谈薪指南",
+     "obj_token": "Z0pDdz4mSo4DBRxdWKNcV7idnab",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "Uw57wAPW1iHURqkDB5ncffvrnUf",
+     "title": "AI Coding 题现场怎么做：一套 workflow，加一道题的完整 prompt",
+     "obj_token": "TmmhdOikKodzusxLlehcoPChnDf",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "W0J5w0VTIiVmu8kRxHdcXnJIn7t",
+     "title": "大火的 RSI 究竟是什么？",
+     "obj_token": "PfQod1hk6oFqoUxMXeRc9GfEnnc",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "Vx65wF06rieDJVk5GGDcUKBBnMg",
+     "title": "拆解 DeepSeek 的 Super-agent：一篇架构文章和它的开源原型",
+     "obj_token": "NBGqdQIpEoGbBhxrJAic6C3wn4f",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    },
+    {
+     "token": "FmJjwW4NFiYs52kBsTxcgKqpnue",
+     "title": "拆解 GLM-5.4 与 Loop Transformer：750B 把中间28层循环两遍，官方称追近 2T–3T 怎么做到的？",
+     "obj_token": "TU9Jd426yoUNqDxzBLgckme8n8b",
+     "obj_type": 22,
+     "child_tokens": [],
+     "children": []
+    }
+   ]
+  }
+ ]
+}

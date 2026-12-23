@@ -495,6 +495,15 @@
       const r = await api.browserLoginStart();
       if (btn) btn.disabled = false;
       if (!document.getElementById('qrBrowser')) return;
+      if (r && r.unsupported) {
+        // Cloudflare Workers cannot launch a desktop browser. Keep the QR flow
+        // visible and show the server-provided guidance without an HTTP error
+        // badge or a dead “reopen window” panel.
+        state.browserOpen = false;
+        panel.hidden = true;
+        setLoginState('error', r.error || '云端部署请使用二维码扫码登录');
+        return;
+      }
       if (!r || r.ok === false) {
         state.browserOpen = false;
         setBrowserText('打开失败：' + ((r && (r.error || r.message)) || '没有找到可用的 Edge / Chrome 浏览器'), 'error');

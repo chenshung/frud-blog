@@ -14,7 +14,7 @@ const files = [
   'docs.js', 'home.css', 'intro.css', 'styles.css', 'workbench.css',
   'admin.css', 'inspiration.css', 'glass.css', 'calm-dark.css',
 ];
-const directories = ['assets', 'js', 'marathon'];
+const directories = ['assets', 'js', 'marathon', 'data/docs'];
 
 for (const file of files) await cp(path.join(root, file), path.join(publicDir, file));
 

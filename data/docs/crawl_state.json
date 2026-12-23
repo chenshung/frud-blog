@@ -1,0 +1,2004 @@
+{
+ "done": {
+  "SUHDwvtwLiyigUkbMk5c49sPnHW": {
+   "title": "1.3 Attention 注意力",
+   "file": "027. 1.3 Attention 注意力.md",
+   "blocks": 157,
+   "chars": 47244,
+   "images": 33,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:02:37.122Z"
+  },
+  "NeAQwqst2iWgXyk6C1QcaEAUnEc": {
+   "title": "大语言模型基础与实践学习笔记",
+   "file": "001. 大语言模型基础与实践学习笔记.md",
+   "blocks": 6,
+   "chars": 3922,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:03:18.061Z"
+  },
+  "IDUYwwda4i3WwLkoScIc53Jfnxe": {
+   "title": "0 ML&DL 机器学习与深度学习简明入门",
+   "file": "002. 0 ML&DL 机器学习与深度学习简明入门.md",
+   "blocks": 3,
+   "chars": 923,
+   "images": 1,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:03:37.543Z"
+  },
+  "ZlJKwInzdi3tLKkjATzcJBvGnyd": {
+   "title": "0.1 ML 线性代数的几何观",
+   "file": "003. 0.1 ML 线性代数的几何观.md",
+   "blocks": 78,
+   "chars": 7551,
+   "images": 8,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:04:01.157Z"
+  },
+  "DqiEw0sFDiSOzLkiP4qcN1Gwnrd": {
+   "title": "0.2 ML 优化理论基础",
+   "file": "004. 0.2 ML 优化理论基础.md",
+   "blocks": 81,
+   "chars": 12073,
+   "images": 7,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:04:25.701Z"
+  },
+  "HojvwkaaCisiJMkG8xqcVIHrnfd": {
+   "title": "0.3 ML KNN 与 KD-Tree",
+   "file": "005. 0.3 ML KNN 与 KD-Tree.md",
+   "blocks": 78,
+   "chars": 15070,
+   "images": 6,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:04:43.968Z"
+  },
+  "Q2s3wg1Y1idT9gkDvv3c0ZUGnyh": {
+   "title": "0.4 ML 线性模型与正则化",
+   "file": "006. 0.4 ML 线性模型与正则化.md",
+   "blocks": 65,
+   "chars": 11348,
+   "images": 6,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:05:05.300Z"
+  },
+  "YFcrwjkLsigW8gkZ5dncTzeFn9c": {
+   "title": "0.5 ML 逻辑回归 (Logistic Regression)",
+   "file": "007. 0.5 ML 逻辑回归 (Logistic Regression).md",
+   "blocks": 84,
+   "chars": 10748,
+   "images": 10,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:05:32.252Z"
+  },
+  "WcBowPpVUi0hAok0sX0c3xE6nig": {
+   "title": "0.6 ML 朴素贝叶斯 (Naive Bayes)",
+   "file": "008. 0.6 ML 朴素贝叶斯 (Naive Bayes).md",
+   "blocks": 93,
+   "chars": 9693,
+   "images": 6,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:05:49.660Z"
+  },
+  "JpJhwHjq7ipulFk3kKicSNGpnjf": {
+   "title": "0.7 ML 支持向量机与核方法 (SVM and Kernels)",
+   "file": "009. 0.7 ML 支持向量机与核方法 (SVM and Kernels).md",
+   "blocks": 69,
+   "chars": 11787,
+   "images": 8,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:06:14.621Z"
+  },
+  "QK3nwxW3WiPjVWkQf9achGF2ngg": {
+   "title": "0.8 ML 决策树与集成学习 (Decision Trees and Ensembles)",
+   "file": "010. 0.8 ML 决策树与集成学习 (Decision Trees and Ensembles).md",
+   "blocks": 59,
+   "chars": 16097,
+   "images": 5,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:06:35.887Z"
+  },
+  "VlDhwr5EmiQasBkGqcgc1QpWnkg": {
+   "title": "0.9 ML 偏差-方差权衡 (Bias-Variance Tradeoff)",
+   "file": "011. 0.9 ML 偏差-方差权衡 (Bias-Variance Tradeoff).md",
+   "blocks": 116,
+   "chars": 13689,
+   "images": 10,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:06:59.431Z"
+  },
+  "SjsswBsxXiEBTkkRVJ3cvTL3nof": {
+   "title": "0.10 ML 评估指标与模型选择",
+   "file": "012. 0.10 ML 评估指标与模型选择.md",
+   "blocks": 149,
+   "chars": 13682,
+   "images": 6,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:07:18.305Z"
+  },
+  "NRzbwPUFFiQqWlkv5TFcmIIfnUb": {
+   "title": "0.11 ML 聚类算法 (Clustering Algorithms)",
+   "file": "013. 0.11 ML 聚类算法 (Clustering Algorithms).md",
+   "blocks": 75,
+   "chars": 23100,
+   "images": 10,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:07:41.657Z"
+  },
+  "BwFewkyWmiRTIIkkPHncyhU7nbg": {
+   "title": "0.12 DL 感知机与多层感知机",
+   "file": "014. 0.12 DL 感知机与多层感知机.md",
+   "blocks": 84,
+   "chars": 13398,
+   "images": 6,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:08:02.074Z"
+  },
+  "H1Tdwt103iGgjgkqdDlcKGHQnXe": {
+   "title": "0.13  DL 张量与计算图",
+   "file": "015. 0.13 DL 张量与计算图.md",
+   "blocks": 117,
+   "chars": 9768,
+   "images": 2,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:08:29.610Z"
+  },
+  "QI9zwu7tNin0FVk12OXcotCtnPh": {
+   "title": "0.14  DL 优化与训练基础",
+   "file": "016. 0.14 DL 优化与训练基础.md",
+   "blocks": 187,
+   "chars": 9662,
+   "images": 3,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:08:53.184Z"
+  },
+  "QA7kwrlWzimOsfkBxD5caM7jnxg": {
+   "title": "0.15  DL 线性回归",
+   "file": "017. 0.15 DL 线性回归.md",
+   "blocks": 289,
+   "chars": 15759,
+   "images": 3,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:09:22.205Z"
+  },
+  "X0OXwS5DjiO8Bgk1MhWcGRD6nfb": {
+   "title": "0.16 DL Softmax回归与多分类",
+   "file": "018. 0.16 DL Softmax回归与多分类.md",
+   "blocks": 303,
+   "chars": 15619,
+   "images": 3,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:09:55.315Z"
+  },
+  "OfxqwfYsei0Ml0k74secQg1rnKh": {
+   "title": "0.17 DL 计算机视觉基础",
+   "file": "019. 0.17 DL 计算机视觉基础.md",
+   "blocks": 127,
+   "chars": 6139,
+   "images": 2,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:10:18.147Z"
+  },
+  "LhD4wh9vPitenbkj83jcOzWInqd": {
+   "title": "0.18 DL 序列建模",
+   "file": "020. 0.18 DL 序列建模.md",
+   "blocks": 62,
+   "chars": 4235,
+   "images": 2,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:10:34.956Z"
+  },
+  "OnMxw4DAniToWqk7OLHcRNMFn1g": {
+   "title": "0.19 DL 注意力与 Transformer",
+   "file": "021. 0.19 DL 注意力与 Transformer.md",
+   "blocks": 89,
+   "chars": 5918,
+   "images": 3,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:10:56.107Z"
+  },
+  "LmHAwQPxvigqqzkM3HVcw6dknad": {
+   "title": "0.20 DL 生成模型",
+   "file": "022. 0.20 DL 生成模型.md",
+   "blocks": 46,
+   "chars": 4240,
+   "images": 2,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:11:18.523Z"
+  },
+  "XjCjwfsnhi3CCykPFOQcQPvHnOe": {
+   "title": "0.21 DL LLM 基础",
+   "file": "023. 0.21 DL LLM 基础.md",
+   "blocks": 48,
+   "chars": 5369,
+   "images": 2,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:11:42.070Z"
+  },
+  "LvUYw3Ryoi3UnmkY1ijcjTzdn3c": {
+   "title": "1. Architecture 大模型整体架构",
+   "file": "024. 1. Architecture 大模型整体架构.md",
+   "blocks": 3,
+   "chars": 980,
+   "images": 2,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:12:00.481Z"
+  },
+  "Ee8uw52C2iYS69kbI89cdHrbnHc": {
+   "title": "1.1 Tokenization 分词",
+   "file": "025. 1.1 Tokenization 分词.md",
+   "blocks": 74,
+   "chars": 34643,
+   "images": 12,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:12:28.138Z"
+  },
+  "UzJswPO7giQJEOk3oLgcePKlnKe": {
+   "title": "1.2 Embedding 词嵌入",
+   "file": "026. 1.2 Embedding 词嵌入.md",
+   "blocks": 32,
+   "chars": 8900,
+   "images": 5,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:12:47.123Z"
+  },
+  "YIUMwAOdzikiAwkNifPcVtOJnDg": {
+   "title": "1.4 FFN & Add & LN 前馈层、残差、层归一化",
+   "file": "028. 1.4 FFN & Add & LN 前馈层、残差、层归一化.md",
+   "blocks": 50,
+   "chars": 11859,
+   "images": 18,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:13:14.729Z"
+  },
+  "UWrpwhKWhigc5DkOqRGcBRLInzb": {
+   "title": "1.5 Positional Encoding 位置编码",
+   "file": "029. 1.5 Positional Encoding 位置编码.md",
+   "blocks": 52,
+   "chars": 15396,
+   "images": 12,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:13:38.690Z"
+  },
+  "Os2swulnTiJuqEkVoarcSZKFnfh": {
+   "title": "1.6 Structure & Decoding 结构和解码",
+   "file": "030. 1.6 Structure & Decoding 结构和解码.md",
+   "blocks": 89,
+   "chars": 19259,
+   "images": 50,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:14:10.970Z"
+  },
+  "K6c7wlHebiqxeRkad05cqeeynbg": {
+   "title": "1.7 Loop Transformer 循环深度架构",
+   "file": "031. 1.7 Loop Transformer 循环深度架构.md",
+   "blocks": 155,
+   "chars": 34784,
+   "images": 13,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:14:58.313Z"
+  },
+  "BfjpwDdn5iFcsnklI8GcXW8Tnsd": {
+   "title": "1.8 现代基座模型架构演进总图与2026年五大阵营横向对比",
+   "file": "032. 1.8 现代基座模型架构演进总图与2026年五大阵营横向对比.md",
+   "blocks": 65,
+   "chars": 20068,
+   "images": 4,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:15:36.321Z"
+  },
+  "RYAQwBnYCiNtq5kz4uXckIwbn0d": {
+   "title": "2. Pre-training 预训练",
+   "file": "033. 2. Pre-training 预训练.md",
+   "blocks": 3,
+   "chars": 457,
+   "images": 1,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:16:10.450Z"
+  },
+  "FdLZwMz4eiTKq6klX2lcpMZxnwe": {
+   "title": "2.1 预训练定义",
+   "file": "034. 2.1 预训练定义.md",
+   "blocks": 3,
+   "chars": 891,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:16:29.854Z"
+  },
+  "J4dwwZ462inuiKk6Cs2c2nNBnYf": {
+   "title": "2.2 预训练数据",
+   "file": "035. 2.2 预训练数据.md",
+   "blocks": 51,
+   "chars": 26984,
+   "images": 5,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:16:59.132Z"
+  },
+  "RlTkwWHiwiavL9khjlncWsbunFb": {
+   "title": "2.3 预训练流程",
+   "file": "036. 2.3 预训练流程.md",
+   "blocks": 63,
+   "chars": 23890,
+   "images": 8,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:17:24.607Z"
+  },
+  "Bqhiwfu3QiJyNSkD40JcDXyCnWc": {
+   "title": "2.4 预训练评估",
+   "file": "037. 2.4 预训练评估.md",
+   "blocks": 16,
+   "chars": 6169,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:17:45.752Z"
+  },
+  "VWf0wUFZDi7o1VkiCtWcZSLpnrf": {
+   "title": "3. Post-training 后训练",
+   "file": "038. 3. Post-training 后训练.md",
+   "blocks": 4,
+   "chars": 951,
+   "images": 1,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:18:09.836Z"
+  },
+  "BB26wSDDaiH4DDkCOJDccYzjnVg": {
+   "title": "3.1 SFT 监督微调",
+   "file": "039. 3.1 SFT 监督微调.md",
+   "blocks": 56,
+   "chars": 26531,
+   "images": 10,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:18:54.411Z"
+  },
+  "Cz5YwDjdpiPbIFkiqWecXt0EnNb": {
+   "title": "3.2 RL 强化学习基础",
+   "file": "040. 3.2 RL 强化学习基础.md",
+   "blocks": 101,
+   "chars": 42444,
+   "images": 7,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:19:41.746Z"
+  },
+  "TQqTwh2uwiSrqYktIPccTQOcn0g": {
+   "title": "3.3 RLHF 基于人类反馈的强化学习",
+   "file": "041. 3.3 RLHF 基于人类反馈的强化学习.md",
+   "blocks": 195,
+   "chars": 57178,
+   "images": 40,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:21:04.519Z"
+  },
+  "NRtiwJNC3iJfn3kG9D6ci8C1ntd": {
+   "title": "3.4 DPO 直接偏好优化",
+   "file": "042. 3.4 DPO 直接偏好优化.md",
+   "blocks": 59,
+   "chars": 21575,
+   "images": 12,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:21:47.379Z"
+  },
+  "OYA5wHPWoit8mpkCAqIcdN0hnQK": {
+   "title": "3.5 PEFT 参数高效微调",
+   "file": "043. 3.5 PEFT 参数高效微调.md",
+   "blocks": 89,
+   "chars": 22496,
+   "images": 21,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:22:16.909Z"
+  },
+  "EWn4wfNgUi84NSk6M7ocpN8tnub": {
+   "title": "3.6 JUDGE 大模型自动评估",
+   "file": "044. 3.6 JUDGE 大模型自动评估.md",
+   "blocks": 24,
+   "chars": 1783,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:22:37.952Z"
+  },
+  "Cf97wXNC9iHcVKkJ1J2cTFxFnQd": {
+   "title": "3.7 OPD 在线策略蒸馏",
+   "file": "045. 3.7 OPD 在线策略蒸馏.md",
+   "blocks": 426,
+   "chars": 50162,
+   "images": 6,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:23:25.647Z"
+  },
+  "IvvXwbSCSixb7HkJfEdc1SlCn3g": {
+   "title": "4. Common Models 常见模型",
+   "file": "046. 4. Common Models 常见模型.md",
+   "blocks": 4,
+   "chars": 1129,
+   "images": 1,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:23:48.530Z"
+  },
+  "CS5kwhhxeirquCk3bshce7wonnc": {
+   "title": "4.1 BERT及变体",
+   "file": "047. 4.1 BERT及变体.md",
+   "blocks": 23,
+   "chars": 5251,
+   "images": 7,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:24:13.258Z"
+  },
+  "LR9ownt3TibU80kc4ZvcMx0znWf": {
+   "title": "4.2 PaLM系列",
+   "file": "048. 4.2 PaLM系列.md",
+   "blocks": 19,
+   "chars": 4280,
+   "images": 8,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:24:39.957Z"
+  },
+  "JQSwwRczFiUrSekZHi1cRw5anGd": {
+   "title": "4.3 GPT系列",
+   "file": "049. 4.3 GPT系列.md",
+   "blocks": 12,
+   "chars": 3853,
+   "images": 2,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:25:01.362Z"
+  },
+  "MnWDw06OOiH9EXkgOvncyNY2nkd": {
+   "title": "4.4 LLama系列",
+   "file": "050. 4.4 LLama系列.md",
+   "blocks": 30,
+   "chars": 5976,
+   "images": 11,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:25:20.150Z"
+  },
+  "Isniw0grBihItfkWSDpcUfM7n3b": {
+   "title": "4.5 GLM系列",
+   "file": "051. 4.5 GLM系列.md",
+   "blocks": 36,
+   "chars": 10071,
+   "images": 7,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:25:42.676Z"
+  },
+  "JuCBwYypaiLdHNk5MzncR7vQnvh": {
+   "title": "4.6 Qwen系列",
+   "file": "052. 4.6 Qwen系列.md",
+   "blocks": 44,
+   "chars": 16686,
+   "images": 3,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:26:01.038Z"
+  },
+  "VhuTwPHNOiAVzNkYBHlcsdzonEf": {
+   "title": "4.7 Deepseek系列",
+   "file": "053. 4.7 Deepseek系列.md",
+   "blocks": 48,
+   "chars": 12674,
+   "images": 6,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:26:42.461Z"
+  },
+  "MSt8wo2bjifDrHkbElacVfhcnZG": {
+   "title": "4.8 MOE系列",
+   "file": "054. 4.8 MOE系列.md",
+   "blocks": 23,
+   "chars": 6831,
+   "images": 6,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:27:09.989Z"
+  },
+  "SHMCwrs7nif0E6khNSvc42HFnmc": {
+   "title": "4.9 其他系列",
+   "file": "055. 4.9 其他系列.md",
+   "blocks": 10,
+   "chars": 663,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:27:25.404Z"
+  },
+  "T9V3w6xX9id01OkeB9Zcb5t6nmf": {
+   "title": "5. Training & Inferring 训练推理优化",
+   "file": "056. 5. Training & Inferring 训练推理优化.md",
+   "blocks": 4,
+   "chars": 878,
+   "images": 1,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:27:47.493Z"
+  },
+  "Sj0ZwyPlxiM5PFkADMacMIk5nGe": {
+   "title": "5.1 训练推理显存占用分析",
+   "file": "057. 5.1 训练推理显存占用分析.md",
+   "blocks": 18,
+   "chars": 4388,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:28:13.818Z"
+  },
+  "QJxBwuF5diwtslkZzsWc4FDpnyg": {
+   "title": "5.2 FlashAttention原理",
+   "file": "058. 5.2 FlashAttention原理.md",
+   "blocks": 42,
+   "chars": 13373,
+   "images": 6,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:28:53.915Z"
+  },
+  "JB6twYZxCigRnGkBMFscVcN5nne": {
+   "title": "5.3 PageAttention原理",
+   "file": "059. 5.3 PageAttention原理.md",
+   "blocks": 14,
+   "chars": 1469,
+   "images": 5,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:29:20.293Z"
+  },
+  "H1kaw1Gowihetrkx6M3cs7cDnzZ": {
+   "title": "5.4 训练框架",
+   "file": "060. 5.4 训练框架.md",
+   "blocks": 113,
+   "chars": 22303,
+   "images": 47,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:30:12.306Z"
+  },
+  "BiQowX5gnibi1bkzZGXcaP8inBg": {
+   "title": "5.5 推理框架",
+   "file": "061. 5.5 推理框架.md",
+   "blocks": 18,
+   "chars": 2820,
+   "images": 3,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:30:38.901Z"
+  },
+  "JLkcwGjUciQUSYkJQgXcTSBInFd": {
+   "title": "5.6 推理耗时及优化",
+   "file": "062. 5.6 推理耗时及优化.md",
+   "blocks": 21,
+   "chars": 4263,
+   "images": 2,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:31:08.542Z"
+  },
+  "JMT4wrAKUiZaoHkCONScvVr5nKd": {
+   "title": "5.7 大模型的packing技巧",
+   "file": "063. 5.7 大模型的packing技巧.md",
+   "blocks": 10,
+   "chars": 2898,
+   "images": 2,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:31:29.035Z"
+  },
+  "O2Waw18o6ibAFjk4ilhcMPZ2n6e": {
+   "title": "6. Application 大模型应用",
+   "file": "064. 6. Application 大模型应用.md",
+   "blocks": 3,
+   "chars": 618,
+   "images": 1,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:31:58.579Z"
+  },
+  "D106wyTlEizwX9kO6u5cp2W5nXe": {
+   "title": "6.1 Prompt Tech 提示技术",
+   "file": "065. 6.1 Prompt Tech 提示技术.md",
+   "blocks": 57,
+   "chars": 20528,
+   "images": 27,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:32:43.428Z"
+  },
+  "M79kwi2ZZiZt9wkYtrJcSIsVn9A": {
+   "title": "6.2 LLM-based Agent 基于大模型的智能体",
+   "file": "066. 6.2 LLM-based Agent 基于大模型的智能体.md",
+   "blocks": 234,
+   "chars": 27675,
+   "images": 44,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:33:32.530Z"
+  },
+  "WbKqww9vJi6g82kG7Ficpa4kn4f": {
+   "title": "6.3 RAG 检索增强生成",
+   "file": "067. 6.3 RAG 检索增强生成.md",
+   "blocks": 224,
+   "chars": 50163,
+   "images": 22,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:34:13.219Z"
+  },
+  "GNOpwyVzqiMmK5ks3sdcUCLvnxP": {
+   "title": "6.4 RAG优化工作推荐",
+   "file": "068. 6.4 RAG优化工作推荐.md",
+   "blocks": 91,
+   "chars": 30844,
+   "images": 32,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:34:50.136Z"
+  },
+  "PerNwCnPbijnRZkBAZwcztkCnI0": {
+   "title": "6.5 Deep Research工作梳理及推荐",
+   "file": "069. 6.5 Deep Research工作梳理及推荐.md",
+   "blocks": 39,
+   "chars": 4346,
+   "images": 6,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:35:19.627Z"
+  },
+  "MwqzwwxT4iixVSk690WcZaC2nxe": {
+   "title": "6.6 利用大模型进行数据打标",
+   "file": "070. 6.6 利用大模型进行数据打标.md",
+   "blocks": 15,
+   "chars": 4825,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:35:48.302Z"
+  },
+  "D2hQwrWSoimBiDkvtxCcMGgRnKt": {
+   "title": "7. Compression 模型压缩（了解）",
+   "file": "071. 7. Compression 模型压缩（了解）.md",
+   "blocks": 3,
+   "chars": 470,
+   "images": 1,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:36:12.800Z"
+  },
+  "NSqmwLWdbicnp5kJ1QkcC1R9nxe": {
+   "title": "7.1 Quantization 模型量化",
+   "file": "072. 7.1 Quantization 模型量化.md",
+   "blocks": 42,
+   "chars": 5014,
+   "images": 13,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:36:37.823Z"
+  },
+  "VRiBwGbHKiKKOfkSyAvcG9PEnWf": {
+   "title": "7.2 Pruning 模型剪枝",
+   "file": "073. 7.2 Pruning 模型剪枝.md",
+   "blocks": 23,
+   "chars": 1454,
+   "images": 8,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:37:04.802Z"
+  },
+  "OeNFwNedFiGp4FkFreHc32jYnPT": {
+   "title": "7.3 Knowledge Distillation 知识蒸馏",
+   "file": "074. 7.3 Knowledge Distillation 知识蒸馏.md",
+   "blocks": 22,
+   "chars": 2723,
+   "images": 3,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:37:26.527Z"
+  },
+  "Kt5Gwn5u4ibuKlk1GIBc40HGnOg": {
+   "title": "7.4 Low-Rank Factorization 低秩分解",
+   "file": "075. 7.4 Low-Rank Factorization 低秩分解.md",
+   "blocks": 1,
+   "chars": 144,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:37:43.955Z"
+  },
+  "Y77JwpwyyiUHU4ki5amcX6lInQe": {
+   "title": "8. Papers 论文阅读笔记",
+   "file": "076. 8. Papers 论文阅读笔记.md",
+   "blocks": 2,
+   "chars": 634,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:38:10.771Z"
+  },
+  "Ini5wfy20imsnGkYxYdcgW1lnUf": {
+   "title": "8.1 技术报告详解",
+   "file": "077. 8.1 技术报告详解.md",
+   "blocks": 2,
+   "chars": 1638,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:38:38.177Z"
+  },
+  "Cy7GwzWv5iCNwkkaQ5HcHuWBn9d": {
+   "title": "8.1.1 Deepseek-R1",
+   "file": "078. 8.1.1 Deepseek-R1.md",
+   "blocks": 31,
+   "chars": 11844,
+   "images": 10,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:39:04.747Z"
+  },
+  "TCVXw7S3yiCwkEkCnhHcF9r4nAg": {
+   "title": "8.1.2 Kimi-K1.5",
+   "file": "079. 8.1.2 Kimi-K1.5.md",
+   "blocks": 37,
+   "chars": 9502,
+   "images": 13,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:39:27.360Z"
+  },
+  "O26QwhymEiIjNTkNhEyc9YVNnkf": {
+   "title": "8.1.3 MInimax-01",
+   "file": "080. 8.1.3 MInimax-01.md",
+   "blocks": 27,
+   "chars": 5535,
+   "images": 8,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:39:49.193Z"
+  },
+  "R5tcwZS4oivFNfkG5QTclfeInyg": {
+   "title": "8.1.4 Deepseek-GRM",
+   "file": "081. 8.1.4 Deepseek-GRM.md",
+   "blocks": 27,
+   "chars": 6294,
+   "images": 10,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:40:25.342Z"
+  },
+  "GfkpwStAWiT3Uhkr1b5cpJlhnHb": {
+   "title": "8.1.5 Llama4",
+   "file": "082. 8.1.5 Llama4.md",
+   "blocks": 22,
+   "chars": 8389,
+   "images": 8,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:40:53.878Z"
+  },
+  "H7AEwUsbPisYPvkIJRDcy4mCnhJ": {
+   "title": "8.1.6 Seed-Thinking-v1.5",
+   "file": "083. 8.1.6 Seed-Thinking-v1.5.md",
+   "blocks": 19,
+   "chars": 8021,
+   "images": 5,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:41:20.688Z"
+  },
+  "STvSw4ZFHiTM75kh1Olc16Nzn8c": {
+   "title": "8.1.7 Seed1.5-VL技术报告详解",
+   "file": "084. 8.1.7 Seed1.5-VL技术报告详解.md",
+   "blocks": 25,
+   "chars": 3363,
+   "images": 4,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:41:40.946Z"
+  },
+  "W9F6wYPZEilIjIkVFwkc9y8en0d": {
+   "title": "8.1.8 QwenLong-L1",
+   "file": "085. 8.1.8 QwenLong-L1.md",
+   "blocks": 28,
+   "chars": 6873,
+   "images": 11,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:42:10.930Z"
+  },
+  "M2Dmwn7IniGVW5kQGhCcMCRMnUc": {
+   "title": "8.1.9 Seed 1.6",
+   "file": "086. 8.1.9 Seed 1.6.md",
+   "blocks": 12,
+   "chars": 2818,
+   "images": 6,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:42:29.578Z"
+  },
+  "Q7D4wIJzzivOVokZiMjcpSi9nxg": {
+   "title": "8.1.10 WebSailor",
+   "file": "087. 8.1.10 WebSailor.md",
+   "blocks": 45,
+   "chars": 6732,
+   "images": 4,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:42:49.042Z"
+  },
+  "F2PvwlRAkiCEbukps9ccU8M6nyf": {
+   "title": "8.1.11 Kimi K2",
+   "file": "088. 8.1.11 Kimi K2.md",
+   "blocks": 28,
+   "chars": 11029,
+   "images": 8,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:43:23.646Z"
+  },
+  "Ktk9wEYmRipkH0karVFc1rA4nlc": {
+   "title": "8.1.12 DeepSeek V3.2",
+   "file": "089. 8.1.12 DeepSeek V3.2.md",
+   "blocks": 273,
+   "chars": 27931,
+   "images": 14,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:44:09.629Z"
+  },
+  "ZzqzwNtYeiajGwkgur4cOGbinHf": {
+   "title": "8.1.13 Kimi K2.5",
+   "file": "090. 8.1.13 Kimi K2.5.md",
+   "blocks": 89,
+   "chars": 11664,
+   "images": 7,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:44:39.660Z"
+  },
+  "TAplwHEiYiNxlTkBhgEc0xNbn2e": {
+   "title": "DeepSeek NSA 解读：三叉戟稀疏注意力",
+   "file": "091. DeepSeek NSA 解读：三叉戟稀疏注意力.md",
+   "blocks": 218,
+   "chars": 24973,
+   "images": 17,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:45:21.337Z"
+  },
+  "XRHdwtafPi7Yf3knro2csSg9nrb": {
+   "title": "DeepSeek-R1技术报告v2增加了什么技术细节？",
+   "file": "092. DeepSeek-R1技术报告v2增加了什么技术细节？.md",
+   "blocks": 235,
+   "chars": 19289,
+   "images": 20,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:45:51.461Z"
+  },
+  "E7Haw9XJci8Uw7kKyZlcDPpynbf": {
+   "title": "DeepSeek mHC 技术详解",
+   "file": "093. DeepSeek mHC 技术详解.md",
+   "blocks": 194,
+   "chars": 23659,
+   "images": 16,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:46:24.654Z"
+  },
+  "EPXow3q3yi8MzdkH9bccc6Fbn5p": {
+   "title": "8.1.14 Kimi K3 技术报告与源码深度解析",
+   "file": "094. 8.1.14 Kimi K3 技术报告与源码深度解析.md",
+   "blocks": 143,
+   "chars": 32278,
+   "images": 18,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:47:00.996Z"
+  },
+  "LPqwwr537iSGOxkqnVScFxCynof": {
+   "title": "8.1.15 DeepSeek-V4.1-Flash 技术报告与源码深度解析",
+   "file": "095. 8.1.15 DeepSeek-V4.1-Flash 技术报告与源码深度解析.md",
+   "blocks": 140,
+   "chars": 42313,
+   "images": 17,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:47:33.025Z"
+  },
+  "HtNkwljNHic2MRkBD3hcsxWRnwb": {
+   "title": "8.2 o1技术路线论文",
+   "file": "096. 8.2 o1技术路线论文.md",
+   "blocks": 6,
+   "chars": 1858,
+   "images": 2,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:47:54.385Z"
+  },
+  "CudSwFhDTixIn6ksp1mc9gnKnKh": {
+   "title": "8.2.1 STaR: Self-Taught Reasoner Bootstrapping Reasoning With Reasoning",
+   "file": "097. 8.2.1 STaR Self-Taught Reasoner Bootstrapping Reasoning With Reasoning.md",
+   "blocks": 22,
+   "chars": 4717,
+   "images": 11,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:48:24.681Z"
+  },
+  "LFSowhzaFiY7V1kiazYc92D8nyh": {
+   "title": "8.2.2 Let's Verify Step by Step",
+   "file": "098. 8.2.2 Let's Verify Step by Step.md",
+   "blocks": 21,
+   "chars": 6054,
+   "images": 6,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:48:51.369Z"
+  },
+  "N7D4wavLti7RFokKb7nctH7FnBb": {
+   "title": "8.2.3 Quiet-STaR: Language Models Can Teach Themselves to Think Before Speaking",
+   "file": "099. 8.2.3 Quiet-STaR Language Models Can Teach Themselves to Think Before .md",
+   "blocks": 21,
+   "chars": 5839,
+   "images": 8,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:49:18.092Z"
+  },
+  "M6B3wR9zOiLfXmkVwRDcq7Cynuf": {
+   "title": "8.2.4 Accessing GPT-4 level Mathematical Olympiad Solutions via Monte Carlo Tree Self-refine with LLaMa-3 8B",
+   "file": "100. 8.2.4 Accessing GPT-4 level Mathematical Olympiad Solutions via Monte .md",
+   "blocks": 31,
+   "chars": 4758,
+   "images": 10,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:49:43.546Z"
+  },
+  "Y6HdwTyLWiguLPk851TcFestnGc": {
+   "title": "8.2.5 Monte Carlo Tree Search Boosts Reasoning via Iterative Preference Learning",
+   "file": "101. 8.2.5 Monte Carlo Tree Search Boosts Reasoning via Iterative Preferenc.md",
+   "blocks": 25,
+   "chars": 8794,
+   "images": 7,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:50:07.727Z"
+  },
+  "A7ogwGrcOiGmvvkEmvacMIB3n1g": {
+   "title": "8.2.6 Q*: Improving Multi-step Reasoning for LLMs with Deliberative Planning",
+   "file": "102. 8.2.6 Q Improving Multi-step Reasoning for LLMs with Deliberative Plan.md",
+   "blocks": 19,
+   "chars": 7867,
+   "images": 5,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:50:31.075Z"
+  },
+  "QDI5waqPaioFZgkocnYcgqw5nTd": {
+   "title": "8.2.7 o1-Coder: an o1 Replication for Coding",
+   "file": "103. 8.2.7 o1-Coder an o1 Replication for Coding.md",
+   "blocks": 27,
+   "chars": 6356,
+   "images": 9,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:50:53.621Z"
+  },
+  "FF5twAO4miCqeFkG7kxcy157nLe": {
+   "title": "8.3 Prompt技术",
+   "file": "104. 8.3 Prompt技术.md",
+   "blocks": 1,
+   "chars": 273,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:51:10.860Z"
+  },
+  "XEu2wcQ3fiXXuJkKV3fccj5Hnkb": {
+   "title": "8.3.1 Self-Refine: Iterative Refinement with Self-Feedback",
+   "file": "105. 8.3.1 Self-Refine Iterative Refinement with Self-Feedback.md",
+   "blocks": 16,
+   "chars": 1687,
+   "images": 6,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:51:29.232Z"
+  },
+  "ACDZwPrvKimD0ik6ZSZcFp1anEd": {
+   "title": "8.3.2 Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+   "file": "106. 8.3.2 Tree of Thoughts Deliberate Problem Solving with Large Language .md",
+   "blocks": 49,
+   "chars": 8896,
+   "images": 11,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:51:47.928Z"
+  },
+  "StoTwyOv3iY8EqkT9JpcyYM5noc": {
+   "title": "8.4 LLM-as-Judge",
+   "file": "107. 8.4 LLM-as-Judge.md",
+   "blocks": 8,
+   "chars": 1258,
+   "images": 1,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:52:05.687Z"
+  },
+  "EATkwYxOuiLHo0k4NNac5On6nKd": {
+   "title": "8.4.1 自建评估体系",
+   "file": "108. 8.4.1 自建评估体系.md",
+   "blocks": 2,
+   "chars": 536,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:52:24.560Z"
+  },
+  "Hr2AwpgHkipFcPk6qbpcPilEnPf": {
+   "title": "Are Machine Rationales (Not) Useful to Humans? Measuring and Improving Human Utility of Free-Text Rationales",
+   "file": "109. Are Machine Rationales (Not) Useful to Humans Measuring and Improving .md",
+   "blocks": 13,
+   "chars": 2357,
+   "images": 3,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:52:45.535Z"
+  },
+  "NOwswXMNWieYjQkh22WcMCSQn5e": {
+   "title": "ROSCOE: A SUITE OF METRICS FOR SCORING STEP-BY STEP REASONING",
+   "file": "110. ROSCOE A SUITE OF METRICS FOR SCORING STEP-BY STEP REASONING.md",
+   "blocks": 10,
+   "chars": 1856,
+   "images": 1,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:53:02.358Z"
+  },
+  "QO1Rw4uTOiW9Rzk9ECcc1014n6b": {
+   "title": "RECEVAL: Evaluating Reasoning Chains via Correctness and Informativeness",
+   "file": "111. RECEVAL Evaluating Reasoning Chains via Correctness and Informativenes.md",
+   "blocks": 16,
+   "chars": 1646,
+   "images": 3,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:53:22.120Z"
+  },
+  "EmUGwYRwJijd1KkqRJpcPGKIn5b": {
+   "title": "8.4.2 自训Critical模型",
+   "file": "112. 8.4.2 自训Critical模型.md",
+   "blocks": 2,
+   "chars": 685,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:53:39.275Z"
+  },
+  "BBjmwsmpJiqyoEksKcgc7P1rnAc": {
+   "title": "Shepherd: A Critic for Language Model Generation",
+   "file": "113. Shepherd A Critic for Language Model Generation.md",
+   "blocks": 13,
+   "chars": 1206,
+   "images": 3,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:53:56.698Z"
+  },
+  "Z70SwsLTLiTMr9kq95Ccx3ipnce": {
+   "title": "TIGERSCORE: TOWARDS BUILDING EXPLAINABLE METRIC FOR ALL TEXT GENERATION TASKS",
+   "file": "114. TIGERSCORE TOWARDS BUILDING EXPLAINABLE METRIC FOR ALL TEXT GENERATION.md",
+   "blocks": 16,
+   "chars": 1914,
+   "images": 3,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:54:14.839Z"
+  },
+  "F0j0wBeOhiKgD2kfFn2cTExunNc": {
+   "title": "Digital Socrates: Evaluating LLMs through explanation critiques",
+   "file": "115. Digital Socrates Evaluating LLMs through explanation critiques.md",
+   "blocks": 24,
+   "chars": 2678,
+   "images": 6,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:54:30.573Z"
+  },
+  "FejLwJ4YkiiWyAkXCfCc1xnfn9d": {
+   "title": "CRITIQUELLM: Scaling LLM-as-Critic for Effective and Explainable Evaluation of Large Language Model Generation",
+   "file": "116. CRITIQUELLM Scaling LLM-as-Critic for Effective and Explainable Evalua.md",
+   "blocks": 17,
+   "chars": 1922,
+   "images": 4,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:54:48.926Z"
+  },
+  "MVhPwpKbKi9X38kfrv8cvQjknSg": {
+   "title": "8.4.3 调用强基座模型",
+   "file": "117. 8.4.3 调用强基座模型.md",
+   "blocks": 1,
+   "chars": 376,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:55:15.636Z"
+  },
+  "VMcOw03Lkixsc0kYJO3cyLLonPc": {
+   "title": "LM vs LM: Detecting Factual Errors via Cross Examination",
+   "file": "118. LM vs LM Detecting Factual Errors via Cross Examination.md",
+   "blocks": 12,
+   "chars": 1098,
+   "images": 2,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:55:41.727Z"
+  },
+  "Q6tqwLfrsi1NmMkPVdJcYn8bnAe": {
+   "title": "A Closer Look into Automatic Evaluation Using Large Language Models ",
+   "file": "119. A Closer Look into Automatic Evaluation Using Large Language Models.md",
+   "blocks": 12,
+   "chars": 1772,
+   "images": 2,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:56:04.333Z"
+  },
+  "TRYIwHmeDirBvBkkCeGcEm7wnyf": {
+   "title": "Large Language Models are not Fair Evaluators",
+   "file": "120. Large Language Models are not Fair Evaluators.md",
+   "blocks": 10,
+   "chars": 1073,
+   "images": 2,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:56:29.162Z"
+  },
+  "Z8Muw3C3biCspSkOTCccFv9Mnbd": {
+   "title": "8.5 拓展阅读",
+   "file": "121. 8.5 拓展阅读.md",
+   "blocks": 2,
+   "chars": 316,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:56:58.798Z"
+  },
+  "K2r3wqRLSi28ZvktUAncg3hsnEg": {
+   "title": "8.5.1 Welcome to the Era of Experience",
+   "file": "122. 8.5.1 Welcome to the Era of Experience.md",
+   "blocks": 70,
+   "chars": 9145,
+   "images": 2,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:57:19.773Z"
+  },
+  "WVzxwVTfpiOAiIkIPvfc98hGnCd": {
+   "title": "8.5.2 Why We Think",
+   "file": "123. 8.5.2 Why We Think.md",
+   "blocks": 32,
+   "chars": 4496,
+   "images": 2,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:57:45.071Z"
+  },
+  "B7RswxmxwiNFVdkOJr2cqd9CnNe": {
+   "title": "8.5.3 WorldPM：Qwen在偏好建模的“大模型”新突破",
+   "file": "124. 8.5.3 WorldPM：Qwen在偏好建模的“大模型”新突破.md",
+   "blocks": 21,
+   "chars": 1718,
+   "images": 4,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:58:12.678Z"
+  },
+  "BhwmwPdL8iovL7kHJNkcbzdin0e": {
+   "title": "8.6 工作推荐系列",
+   "file": "125. 8.6 工作推荐系列.md",
+   "blocks": 1,
+   "chars": 196,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:58:42.018Z"
+  },
+  "RiMpweCBjiUMM6k5WYscA5e2nbc": {
+   "title": "8.6.1 25年5月LLM reasoning工作推荐",
+   "file": "126. 8.6.1 25年5月LLM reasoning工作推荐.md",
+   "blocks": 28,
+   "chars": 2253,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:59:05.338Z"
+  },
+  "HeoCwLlBWifIKykdYIbcuk8LnTd": {
+   "title": "8.6.2 近半年大模型 Agentic RL 训练论文梳理",
+   "file": "127. 8.6.2 近半年大模型 Agentic RL 训练论文梳理.md",
+   "blocks": 17,
+   "chars": 4766,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:59:20.660Z"
+  },
+  "I5HDwlFd5iQ2vrkQAE5cPULWnbc": {
+   "title": "9. Practice 大模型实践内容",
+   "file": "128. 9. Practice 大模型实践内容.md",
+   "blocks": 2,
+   "chars": 149,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:59:38.539Z"
+  },
+  "ZVREwhKlMiYLyVk6jW3c41VonUc": {
+   "title": "9.1 练习项目",
+   "file": "129. 9.1 练习项目.md",
+   "blocks": 2,
+   "chars": 561,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T12:59:56.587Z"
+  },
+  "IG2iwGle4iz1zykOWSvcWbgRnyb": {
+   "title": "9.1.1 nanoGPT：从头训练一个GPT",
+   "file": "130. 9.1.1 nanoGPT：从头训练一个GPT.md",
+   "blocks": 39,
+   "chars": 20968,
+   "images": 4,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:00:18.803Z"
+  },
+  "WXLZwj2iVi6deWk4fTNcso49nhd": {
+   "title": "9.1.2 OpenRLHF微调教程及代码解析",
+   "file": "131. 9.1.2 OpenRLHF微调教程及代码解析.md",
+   "blocks": 184,
+   "chars": 58354,
+   "images": 8,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:00:46.907Z"
+  },
+  "NHgUwE1BQi3gozkAWh9cYawMnXb": {
+   "title": "9.1.3 Qwen2.5-Math-PRM代码复现",
+   "file": "132. 9.1.3 Qwen2.5-Math-PRM代码复现.md",
+   "blocks": 27,
+   "chars": 33695,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:01:04.502Z"
+  },
+  "MU3MwpOyWipetck2r3xcCv7InCe": {
+   "title": "9.1.4 从零开始训练大模型（预训练篇）",
+   "file": "133. 9.1.4 从零开始训练大模型（预训练篇）.md",
+   "blocks": 33,
+   "chars": 27615,
+   "images": 1,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:01:21.618Z"
+  },
+  "JEPjwD3VhiwyYDkbdkFcb604nwl": {
+   "title": "9.1.5 从零开始训练大模型(ReFT篇)",
+   "file": "134. 9.1.5 从零开始训练大模型(ReFT篇).md",
+   "blocks": 40,
+   "chars": 22833,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:01:36.924Z"
+  },
+  "Uv8KwaloIiYx00kqplfcgTqcnrg": {
+   "title": "9.1.6 从零开始训练大模型（SFT篇）",
+   "file": "135. 9.1.6 从零开始训练大模型（SFT篇）.md",
+   "blocks": 26,
+   "chars": 25673,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:01:53.619Z"
+  },
+  "AvB6wp9WFi0mFkkPtHPc7Mmmnvb": {
+   "title": "9.1.7 从零开始训练大模型（DPO篇）",
+   "file": "136. 9.1.7 从零开始训练大模型（DPO篇）.md",
+   "blocks": 30,
+   "chars": 3024,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:02:13.147Z"
+  },
+  "TIECwrGuLipRWzkTJcVcIIxhnEg": {
+   "title": "9.1.8 分类任务上Bert和LLM谁更强",
+   "file": "137. 9.1.8 分类任务上Bert和LLM谁更强.md",
+   "blocks": 36,
+   "chars": 11485,
+   "images": 1,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:02:32.456Z"
+  },
+  "A5TIwY14ViAKeZkLz4IcnU6rnTg": {
+   "title": "9.1.9 OpenR 库 PRM+MCTS 实践",
+   "file": "138. 9.1.9 OpenR 库 PRM+MCTS 实践.md",
+   "blocks": 44,
+   "chars": 20505,
+   "images": 5,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:02:53.760Z"
+  },
+  "Z5P5w5Xndiuz2UkUEp3cbEXMnch": {
+   "title": "9.1.10 从零开始训练大模型（蒸馏篇）",
+   "file": "139. 9.1.10 从零开始训练大模型（蒸馏篇）.md",
+   "blocks": 27,
+   "chars": 28693,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:03:14.266Z"
+  },
+  "X2H7wDN6KiNdxCkyiZlcoybDnig": {
+   "title": "9.1.11 白盒蒸馏DeepSeek R1 32B",
+   "file": "140. 9.1.11 白盒蒸馏DeepSeek R1 32B.md",
+   "blocks": 45,
+   "chars": 18865,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:03:30.860Z"
+  },
+  "V4ZlwE68lig0PokWehMcPkQLnHc": {
+   "title": "9.1.12 基于MCP实现的企业内部工具agent工作流",
+   "file": "141. 9.1.12 基于MCP实现的企业内部工具agent工作流.md",
+   "blocks": 99,
+   "chars": 20624,
+   "images": 6,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:03:48.840Z"
+  },
+  "Io6sw7aBNiNR19kW2HecvePHnHg": {
+   "title": "9.1.13 基于vllm+fschat的数据合成Agent框架实现",
+   "file": "142. 9.1.13 基于vllm+fschat的数据合成Agent框架实现.md",
+   "blocks": 46,
+   "chars": 11335,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:04:08.635Z"
+  },
+  "WP2zwUsu3idLnxk8CcvcnLnInNe": {
+   "title": "9.1.14 单个文件实现医疗 Agentic RAG",
+   "file": "143. 9.1.14 单个文件实现医疗 Agentic RAG.md",
+   "blocks": 220,
+   "chars": 17377,
+   "images": 15,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:04:30.283Z"
+  },
+  "EM5ewCZqticKokktyuvc4CsvnTc": {
+   "title": "9.2 简历项目",
+   "file": "144. 9.2 简历项目.md",
+   "blocks": 2,
+   "chars": 153,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:04:49.818Z"
+  },
+  "U1h5wyrzQigEtlkBbskcxgEanHk": {
+   "title": "9.2.1 垂直领域多跳 Agentic RAG & RL 简历项目",
+   "file": "145. 9.2.1 垂直领域多跳 Agentic RAG & RL 简历项目.md",
+   "blocks": 1310,
+   "chars": 159908,
+   "images": 9,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:06:41.281Z"
+  },
+  "Tx1iwZ8iIiilJGkyyPIc2MnBnQh": {
+   "title": "9.2.2 基于Agentic 的 code review 简历项目",
+   "file": "146. 9.2.2 基于Agentic 的 code review 简历项目.md",
+   "blocks": 312,
+   "chars": 52296,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:07:08.073Z"
+  },
+  "LZRawdyeVioL7nkrmw7cHD9jnPf": {
+   "title": "10. Interview 大模型面试八股",
+   "file": "147. 10. Interview 大模型面试八股.md",
+   "blocks": 2,
+   "chars": 637,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:07:29.326Z"
+  },
+  "Rs8kwqTUyi4wqikJ9nBcjUCVnBb": {
+   "title": "10.1 Python相关八股",
+   "file": "148. 10.1 Python相关八股.md",
+   "blocks": 62,
+   "chars": 24031,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:07:49.474Z"
+  },
+  "W8qLwgRe3iDxr6kNmplcnYICnxb": {
+   "title": "10.2 实习校招秋招春招面经合集",
+   "file": "149. 10.2 实习校招秋招春招面经合集.md",
+   "blocks": 1302,
+   "chars": 52498,
+   "images": 4,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:08:33.761Z"
+  },
+  "Rk7uwD12ri6QYakRFeYcQ3AXnte": {
+   "title": "10.3 Transformer量化分析计算",
+   "file": "150. 10.3 Transformer量化分析计算.md",
+   "blocks": 21,
+   "chars": 4282,
+   "images": 1,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:09:00.769Z"
+  },
+  "S5DLwwDbOiKhXfkBgXfchVSCnle": {
+   "title": "10.4 八股面经（含答案）",
+   "file": "151. 10.4 八股面经（含答案）.md",
+   "blocks": 845,
+   "chars": 142750,
+   "images": 57,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:10:17.605Z"
+  },
+  "PNKPwfdDHiVO3IkayL9c5ZCvnBh": {
+   "title": "10.5 面试手撕专题",
+   "file": "152. 10.5 面试手撕专题.md",
+   "blocks": 100,
+   "chars": 62892,
+   "images": 1,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:10:46.801Z"
+  },
+  "VvDowfXnAiC2LFkouQecpSIUnpg": {
+   "title": "10.6 机器学习深度学习八股（初稿）",
+   "file": "153. 10.6 机器学习深度学习八股（初稿）.md",
+   "blocks": 320,
+   "chars": 20517,
+   "images": 41,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:11:12.574Z"
+  },
+  "A1sZwZSRliD0LZkX285c2sdwnLx": {
+   "title": " 10.8 面试经验总结",
+   "file": "154. 10.8 面试经验总结.md",
+   "blocks": 33,
+   "chars": 4287,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:11:34.615Z"
+  },
+  "PEWBw4yuCikG4mkS1HJcQLGMnnb": {
+   "title": "11. Agent 智能体专项",
+   "file": "155. 11. Agent 智能体专项.md",
+   "blocks": 2,
+   "chars": 691,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:11:55.690Z"
+  },
+  "BHUQwJGh1iadUakIgV7cVOG5nmq": {
+   "title": "11.1 tool-use数据合成",
+   "file": "156. 11.1 tool-use数据合成.md",
+   "blocks": 17,
+   "chars": 3450,
+   "images": 9,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:12:20.747Z"
+  },
+  "DBduw3ERFizcv2kM7Mlc0pZxnSc": {
+   "title": "11.2 Agentic能力优化策略",
+   "file": "157. 11.2 Agentic能力优化策略.md",
+   "blocks": 28,
+   "chars": 3462,
+   "images": 4,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:12:44.236Z"
+  },
+  "I4A0wUXXPi4I3Aka9twcestPn5c": {
+   "title": "11.3 Agentic入门项目推荐",
+   "file": "158. 11.3 Agentic入门项目推荐.md",
+   "blocks": 20,
+   "chars": 1418,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:12:59.754Z"
+  },
+  "Gg1Mwohg0iGPHbkT3jvciSJ9n1c": {
+   "title": "11.4 AgenticRL 项目推荐",
+   "file": "159. 11.4 AgenticRL 项目推荐.md",
+   "blocks": 154,
+   "chars": 14196,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:13:21.928Z"
+  },
+  "PcnlwIuPCiBht5kWQ4IcmE1jnme": {
+   "title": "2025.09-2026.03",
+   "file": "160. 2025.09-2026.03.md",
+   "blocks": 19,
+   "chars": 5312,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:13:39.435Z"
+  },
+  "Ol1RwktUBiNlxRkTppkcfEYonIb": {
+   "title": "11.5 Harness Engineering 认知",
+   "file": "161. 11.5 Harness Engineering 认知.md",
+   "blocks": 55,
+   "chars": 4476,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:14:01.326Z"
+  },
+  "YNbRwShSoiE5zwkSIFycHopingf": {
+   "title": "Claude Code 原理拆解",
+   "file": "162. Claude Code 原理拆解.md",
+   "blocks": 32,
+   "chars": 5213,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:14:16.970Z"
+  },
+  "AmDFwIA8diXkD5kvXx5cRPySnGe": {
+   "title": "Proactive Agent技术发展梳理：不是更主动，而是更会介入",
+   "file": "163. Proactive Agent技术发展梳理：不是更主动，而是更会介入.md",
+   "blocks": 30,
+   "chars": 5443,
+   "images": 5,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:14:34.867Z"
+  },
+  "OuFFwJ3sbiaFvPk284Yc46h2n3f": {
+   "title": "大模型黑盒训练：闭源模型控制与 Harness 原生 Agentic RL",
+   "file": "164. 大模型黑盒训练：闭源模型控制与 Harness 原生 Agentic RL.md",
+   "blocks": 92,
+   "chars": 12616,
+   "images": 5,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:15:01.837Z"
+  },
+  "NP2uwSWWNi4mKMkJa8dctZrLnGV": {
+   "title": "12. Evaluation 大模型评估",
+   "file": "165. 12. Evaluation 大模型评估.md",
+   "blocks": 2,
+   "chars": 319,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:15:22.621Z"
+  },
+  "TQVdwTZS5ibqsKkTpIscDI9Znmh": {
+   "title": "12.1 传统 NLP 评估指标",
+   "file": "166. 12.1 传统 NLP 评估指标.md",
+   "blocks": 71,
+   "chars": 6985,
+   "images": 5,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:15:49.286Z"
+  },
+  "PcbFwQu7QixMicktoiHc91Monud": {
+   "title": "12.2 Pretrain 阶段的评估",
+   "file": "167. 12.2 Pretrain 阶段的评估.md",
+   "blocks": 68,
+   "chars": 9996,
+   "images": 3,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:16:16.128Z"
+  },
+  "KlN6wRbhli4VGzkuVyVc9C2XnXg": {
+   "title": "12.3 SFT 阶段的评估",
+   "file": "168. 12.3 SFT 阶段的评估.md",
+   "blocks": 76,
+   "chars": 6834,
+   "images": 3,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:16:42.692Z"
+  },
+  "Mm8TwT69XiQwW1k1oHScJC35nIc": {
+   "title": "12.4 RL 阶段的评估",
+   "file": "169. 12.4 RL 阶段的评估.md",
+   "blocks": 143,
+   "chars": 19705,
+   "images": 4,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:17:14.049Z"
+  },
+  "Vx4UwZ2gPiRP91kfPjtcF1Hfn2b": {
+   "title": "12.5 RAG 的评估",
+   "file": "170. 12.5 RAG 的评估.md",
+   "blocks": 137,
+   "chars": 15381,
+   "images": 4,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:17:42.038Z"
+  },
+  "PreHwe7oli6zvMkzJascZ8bEnXc": {
+   "title": "12.6 Agent 的评估",
+   "file": "171. 12.6 Agent 的评估.md",
+   "blocks": 145,
+   "chars": 18533,
+   "images": 4,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:18:10.172Z"
+  },
+  "ChVEwZG8oikYRhk6W6DctFdynsd": {
+   "title": "12.7 总结与统一评测框架",
+   "file": "172. 12.7 总结与统一评测框架.md",
+   "blocks": 105,
+   "chars": 15036,
+   "images": 3,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:18:36.065Z"
+  },
+  "PqbLwr1hIiqoZvkUwNxcpSnNnYd": {
+   "title": "13. Research 科研方法论",
+   "file": "173. 13. Research 科研方法论.md",
+   "blocks": 2,
+   "chars": 408,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:18:57.827Z"
+  },
+  "MhTOw8xZAi9yHok6gL4ck00Pn3b": {
+   "title": "从 idea 到 paper：超详细科研 Skill 工作流分享",
+   "file": "174. 从 idea 到 paper：超详细科研 Skill 工作流分享.md",
+   "blocks": 38,
+   "chars": 8344,
+   "images": 16,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:19:18.090Z"
+  },
+  "JQuvwYXjyiNfOLkeUcQcL3MWn3d": {
+   "title": "18篇 ICLR 2027 高分论文总结出的4种真创新",
+   "file": "175. 18篇 ICLR 2027 高分论文总结出的4种真创新.md",
+   "blocks": 155,
+   "chars": 27567,
+   "images": 2,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:19:48.377Z"
+  },
+  "Tmodw6wXxiLyAJk2BGycfvlwnqX": {
+   "title": "2026下半年找实习和秋招，论文到底还重不重要？",
+   "file": "176. 2026下半年找实习和秋招，论文到底还重不重要？.md",
+   "blocks": 59,
+   "chars": 8370,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:20:06.050Z"
+  },
+  "S0YPwP2UUibLFIkXFk6c8vhQnFb": {
+   "title": "99. Updating 持续更新内容",
+   "file": "177. 99. Updating 持续更新内容.md",
+   "blocks": 3,
+   "chars": 4012,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:20:26.339Z"
+  },
+  "Y15iw3Ms8ivul8kw7V7ck1MqnKc": {
+   "title": "RL又整花活，Rubric for Non-Verifiable RL 是个啥",
+   "file": "178. RL又整花活，Rubric for Non-Verifiable RL 是个啥.md",
+   "blocks": 28,
+   "chars": 4481,
+   "images": 5,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:20:46.057Z"
+  },
+  "LiBkwUrmMiSCHvkpStLc4d7bnWg": {
+   "title": "Qwen3.5 技术深度解读：迈向原生多模态智能体",
+   "file": "179. Qwen3.5 技术深度解读：迈向原生多模态智能体.md",
+   "blocks": 285,
+   "chars": 37978,
+   "images": 14,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:21:19.859Z"
+  },
+  "D5R4w2N0hildlXkvKRicUXGlnAe": {
+   "title": "LLM在量化中的研究应用",
+   "file": "180. LLM在量化中的研究应用.md",
+   "blocks": 46,
+   "chars": 2807,
+   "images": 4,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:21:40.994Z"
+  },
+  "NhU6w7zCDiPLHfk0JFIcXMctnYd": {
+   "title": "DeepSeek Engram 深度解读：当大模型学会查字典而不是硬背书",
+   "file": "181. DeepSeek Engram 深度解读：当大模型学会查字典而不是硬背书.md",
+   "blocks": 168,
+   "chars": 20421,
+   "images": 16,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:22:03.828Z"
+  },
+  "DiEHw2u7OiTVXOkBhKTcWLiknId": {
+   "title": "DualPath 深度解读：DeepSeek 如何榨干每一块闲置网卡的带宽",
+   "file": "182. DualPath 深度解读：DeepSeek 如何榨干每一块闲置网卡的带宽.md",
+   "blocks": 179,
+   "chars": 16049,
+   "images": 13,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:22:30.636Z"
+  },
+  "QowTwT4rkiuwICkGk8IclGCbnjh": {
+   "title": "如何指导大模型写出高质量Prompt ",
+   "file": "183. 如何指导大模型写出高质量Prompt.md",
+   "blocks": 76,
+   "chars": 2979,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:22:51.389Z"
+  },
+  "C0NKwFcpPitHNYkuZ7Bcz5Syn4j": {
+   "title": "从 Pairwise 最优到多数据源混训配比",
+   "file": "184. 从 Pairwise 最优到多数据源混训配比.md",
+   "blocks": 94,
+   "chars": 6055,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:23:17.902Z"
+  },
+  "WSZawIyYSiTyFNkwyUKc2mJcnL3": {
+   "title": "多轮工具调用SFT数据清洗与构建工作汇总",
+   "file": "185. 多轮工具调用SFT数据清洗与构建工作汇总.md",
+   "blocks": 212,
+   "chars": 20535,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:23:40.770Z"
+  },
+  "ZDsxwya3Pi911Sko3mOcP56unXA": {
+   "title": "训练时教模型思考，推理时只让它回答：从 DSS 到隐式 CoT 的一条技术路线",
+   "file": "186. 训练时教模型思考，推理时只让它回答：从 DSS 到隐式 CoT 的一条技术路线.md",
+   "blocks": 39,
+   "chars": 3589,
+   "images": 7,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:23:59.529Z"
+  },
+  "PIBCw9MJziT93ZkSMMBcsyT3n3b": {
+   "title": "KL 放 Reward 还是 Loss 的区别",
+   "file": "187. KL 放 Reward 还是 Loss 的区别.md",
+   "blocks": 243,
+   "chars": 13796,
+   "images": 5,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:24:25.545Z"
+  },
+  "YbTpwJ14kikQKFk7aDgcNVarnMx": {
+   "title": " A3C 十年后再被验证：从异步 Actor-Critic 到 LLM 强化学习后训练",
+   "file": "188. A3C 十年后再被验证：从异步 Actor-Critic 到 LLM 强化学习后训练.md",
+   "blocks": 142,
+   "chars": 13806,
+   "images": 8,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:24:56.186Z"
+  },
+  "BWLRwNWmiifn7Vk5995czt5qnrf": {
+   "title": "8.1.13 DeepSeek-V4 深度解析：用 CSA/HCA、mHC 和全词表 OPD 跑通百万上下文",
+   "file": "189. 8.1.13 DeepSeek-V4 深度解析：用 CSA HCA、mHC 和全词表 OPD 跑通百万上下文.md",
+   "blocks": 119,
+   "chars": 27739,
+   "images": 16,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:25:19.215Z"
+  },
+  "Z4iAwDXz1ioxFQkcxfBcTRz4nAb": {
+   "title": "AI Training AI：从模型自博弈到自动化模型研发",
+   "file": "190. AI Training AI：从模型自博弈到自动化模型研发.md",
+   "blocks": 62,
+   "chars": 5786,
+   "images": 5,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:25:41.432Z"
+  },
+  "HRVKw66nkirUDKk19ABcSP9InPg": {
+   "title": "逐行 Debug verl GRPO：Classic DataProto 与 V1 TransferQueue 两条数据流",
+   "file": "191. 逐行 Debug verl GRPO：Classic DataProto 与 V1 TransferQueue 两条数据流.md",
+   "blocks": 119,
+   "chars": 39317,
+   "images": 4,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:26:11.308Z"
+  },
+  "MvATwZGuHiSRR2k6rOgcaE9mnVd": {
+   "title": "GLM-5.2 为什么换回 PPO：从策略梯度到长程 Agent 强化学习",
+   "file": "192. GLM-5.2 为什么换回 PPO：从策略梯度到长程 Agent 强化学习.md",
+   "blocks": 504,
+   "chars": 46324,
+   "images": 15,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:27:04.673Z"
+  },
+  "BBPSwuO7uiBe6ykwthPce57xnhd": {
+   "title": "如何解决Agent 后训练瓶颈",
+   "file": "193. 如何解决Agent 后训练瓶颈.md",
+   "blocks": 114,
+   "chars": 11952,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:27:24.327Z"
+  },
+  "WFhFwJlFDiq3fpkxTZtctjxgnNg": {
+   "title": "从几 B 到万亿参数的基座模型训练有什么不同？",
+   "file": "194. 从几 B 到万亿参数的基座模型训练有什么不同？.md",
+   "blocks": 126,
+   "chars": 12208,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:27:47.411Z"
+  },
+  "OVWqwpU39i2G50kE1zacn9b8nxe": {
+   "title": "RSI 研究进展",
+   "file": "195. RSI 研究进展.md",
+   "blocks": 80,
+   "chars": 5280,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:28:06.436Z"
+  },
+  "SwtPw7Q6LibaV7kchCvcxyERnxe": {
+   "title": "秋招谈薪指南",
+   "file": "196. 秋招谈薪指南.md",
+   "blocks": 159,
+   "chars": 10651,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:28:24.819Z"
+  },
+  "Uw57wAPW1iHURqkDB5ncffvrnUf": {
+   "title": "AI Coding 题现场怎么做：一套 workflow，加一道题的完整 prompt",
+   "file": "197. AI Coding 题现场怎么做：一套 workflow，加一道题的完整 prompt.md",
+   "blocks": 165,
+   "chars": 13914,
+   "images": 0,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:28:46.727Z"
+  },
+  "W0J5w0VTIiVmu8kRxHdcXnJIn7t": {
+   "title": "大火的 RSI 究竟是什么？",
+   "file": "198. 大火的 RSI 究竟是什么？.md",
+   "blocks": 133,
+   "chars": 23750,
+   "images": 8,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:29:15.642Z"
+  },
+  "Vx65wF06rieDJVk5GGDcUKBBnMg": {
+   "title": "拆解 DeepSeek 的 Super-agent：一篇架构文章和它的开源原型",
+   "file": "199. 拆解 DeepSeek 的 Super-agent：一篇架构文章和它的开源原型.md",
+   "blocks": 171,
+   "chars": 18678,
+   "images": 6,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:29:36.696Z"
+  },
+  "FmJjwW4NFiYs52kBsTxcgKqpnue": {
+   "title": "拆解 GLM-5.4 与 Loop Transformer：750B 把中间28层循环两遍，官方称追近 2T–3T 怎么做到的？",
+   "file": "200. 拆解 GLM-5.4 与 Loop Transformer：750B 把中间28层循环两遍，官方称追近 2T–3T 怎么做到的？.md",
+   "blocks": 96,
+   "chars": 19547,
+   "images": 8,
+   "imgFail": 0,
+   "boards": 0,
+   "at": "2026-12-22T13:30:02.863Z"
+  }
+ }
+}

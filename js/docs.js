@@ -69,6 +69,28 @@
       return e[name] || fallback;
     }
 
+    /* GitHub Pages and other static hosts do not expose the Node docs API.
+     * The build process also emits a browser-readable catalog and pre-rendered
+     * article JSON, so the same reader works without a server-side runtime. */
+    async function staticRequest(path) {
+      const url = new URL(path, document.baseURI).href;
+      const res = await fetch(url, { cache: 'no-store', headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }
+
+    async function loadStaticCatalog() {
+      return staticRequest('data/docs/catalog.json');
+    }
+
+    async function loadStaticArticle(id) {
+      const data = await staticRequest('data/docs/articles/' + encodeURIComponent(id) + '.json');
+      if (data && typeof data.html === 'string') {
+        data.html = data.html.replace(/(["'(])\/docs-img\//g, '$1data/docs/images/');
+      }
+      return data;
+    }
+
     function ensureCatalog() {
       if (cat) return Promise.resolve(cat);
       if (catPromise) return catPromise;
@@ -80,7 +102,19 @@
           updateCounts();
           return cat;
         })
-        .catch(err => { catPromise = null; throw err; });
+        .catch(async err => {
+          try {
+            const data = await loadStaticCatalog();
+            if (!data || !data.ok) throw new Error((data && data.error) || '静态目录加载失败');
+            cat = data;
+            indexCatalog();
+            updateCounts();
+            return cat;
+          } catch (_) {
+            catPromise = null;
+            throw err;
+          }
+        });
       return catPromise;
     }
 
@@ -326,7 +360,13 @@
 
       try {
         const ep = endpoint('article', '/api/blog/docs/article');
-        const data = await api.request(ep + '?id=' + encodeURIComponent(id), { timeout: 20000 });
+        let data;
+        try {
+          data = await api.request(ep + '?id=' + encodeURIComponent(id), { timeout: 20000 });
+          if (!data || !data.ok) throw new Error((data && data.error) || '笔记读取失败');
+        } catch (_) {
+          data = await loadStaticArticle(id);
+        }
         if (token !== loadSeq) return; // 快速连点时只认最后一次
         if (!data || !data.ok) throw new Error((data && data.error) || '笔记读取失败');
         if (!open) return;

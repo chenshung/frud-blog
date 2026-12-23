@@ -20,7 +20,10 @@ identifiers, browser profiles, and track logs are excluded.
 - `/api/blog/*` serves content, posts, notes, interactions, and health APIs.
 - `/api/marathon/*` proxies to the Marathon Radar Worker.
 
-The current Worker does not implement the local Node music-login process or
-image upload endpoint. Large intro videos above the Workers 25 MiB per-file
-limit are also excluded from the static bundle and should move to R2 or
-Cloudflare Stream.
+The Worker supports网易云二维码登录 and stores the short-lived login session in
+the `BLOG_DATA` KV namespace. The local Node service additionally supports an
+independent desktop-browser scan window. That browser-window fallback is not
+available in the Worker environment, so cloud visitors should use the QR code.
+The image upload endpoint is still disabled. Large intro videos above the
+Workers 25 MiB per-file limit are also excluded from the static bundle and
+should move to R2 or Cloudflare Stream.
