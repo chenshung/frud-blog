@@ -519,12 +519,15 @@
         return;
       }
       if (r.mode === 'mirror' && r.openUrl) {
-        const opened = window.open(r.openUrl, 'frudQrLogin', 'width=460,height=640,menubar=no,toolbar=no,location=no');
+        // 部署在 /blog/ 等子路径时，服务端返回的是站点根路径，需补上前缀
+        const prefix = location.pathname.replace(/\/[^/]*$/, '');
+        const openPath = r.openUrl.charAt(0) === '/' ? prefix + r.openUrl : r.openUrl;
+        const opened = window.open(openPath, 'frudQrLogin', 'width=460,height=640,menubar=no,toolbar=no,location=no');
         if (opened) {
           state.browserWin = opened;
           try { opened.focus(); } catch (e) { /* 忽略 */ }
         } else if (link) {
-          link.href = r.openUrl;
+          link.href = openPath;
           link.hidden = false;
         }
         showQrMask('browser', '已打开大二维码窗口', '请用网易云 App 扫码并确认登录');
