@@ -31,7 +31,7 @@
     const target = document.getElementById('page-' + name);
     if (!target) return;
     pages.forEach(p => p.classList.toggle('active', p === target));
-    const navPage = name === 'marathon' ? 'workbench' : name;
+    const navPage = name === 'marathon' || name === 'study' ? 'workbench' : name;
     navLinks.forEach(a => a.classList.toggle('active', a.dataset.page === navPage));
     // 首页为「首屏画布 + 桌面」。离开首页时清掉画布滚动状态（导航恢复实色）
     document.body.classList.toggle('home-active', name === 'home');
@@ -43,16 +43,20 @@
     document.body.classList.toggle('docs-reading', name === 'docs' && !!(docsModule && docsModule.isOpen && docsModule.isOpen()));
     if (history.replaceState) history.replaceState(null, '', '#' + name);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.body.classList.toggle('marathon-active', name === 'marathon');
+    const embed = name === 'marathon' || name === 'study';
+    document.body.classList.toggle('marathon-active', embed);
     document.body.classList.toggle('workbench-active', name === 'workbench');
-    window.dispatchEvent(new Event(name === 'marathon' ? 'marathon:page-visible' : 'marathon:page-hidden'));
+    if (name === 'marathon') window.dispatchEvent(new Event('marathon:page-visible'));
+    else window.dispatchEvent(new Event('marathon:page-hidden'));
+    if (name === 'study') window.dispatchEvent(new Event('study:page-visible'));
+    else window.dispatchEvent(new Event('study:page-hidden'));
     if (name === 'projects' && window.BlogProjectInspiration) window.BlogProjectInspiration.refreshSaved();
     if (window.BlogEffects) window.BlogEffects.refresh();
   }
 
   window.addEventListener('hashchange', () => {
     const name = location.hash.slice(1) || 'home';
-    if (['marathon', 'workbench'].includes(name) || document.querySelector('#page-workbench.active, #page-marathon.active')) {
+    if (['marathon', 'workbench', 'study'].includes(name) || document.querySelector('#page-workbench.active, #page-marathon.active, #page-study.active')) {
       showPage(name.split('/')[0]);
       if (name.startsWith('docs/') && docsModule) docsModule.openFolder({ docId: decodeURIComponent(name.slice(5)) });
     }

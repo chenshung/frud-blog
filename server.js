@@ -1496,6 +1496,12 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(302, { Location: '/marathon/index.html' + url.search, 'Cache-Control': 'no-store' });
       return res.end();
     }
+    if (pathname === '/study' || pathname === '/study/') {
+      // 相对 Location：兼容 /blog/study/ 子路径反代
+      const loc = pathname.endsWith('/') ? 'index.html' + url.search : '/study/index.html' + url.search;
+      res.writeHead(302, { Location: loc, 'Cache-Control': 'no-store' });
+      return res.end();
+    }
     if (pathname === '/api/marathon' || pathname.startsWith('/api/marathon/')) return await handleMarathonApi(req, res, url);
     if (pathname.startsWith('/api/')) return await handleApi(req, res, pathname, url.searchParams);
     // 知识专栏配图（长缓存）

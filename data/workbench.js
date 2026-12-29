@@ -7,5 +7,13 @@ window.WORKBENCH_APPS = [
     kind: '智能体',
     page: 'marathon',
     description: '浏览全国赛历，在地图上找比赛，对比赛程与报名时间。'
+  },
+  {
+    title: '333 学习工作台',
+    kind: '软件',
+    page: 'study',
+    icon: '📚',
+    launch: '进入学习工作台　→',
+    description: '333 教育综合 · 36 章精读全文、思维导图、速记总览与荧光笔划重点。'
   }
 ];

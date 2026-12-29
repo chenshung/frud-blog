@@ -38,6 +38,7 @@
     const url = page ? '#' + page : address(app.url);
     if (!url || (page && !get('page-' + page))) return;
     const radar = page === 'marathon';
+    const launch = app.launch || (radar ? '进入跑马雷达　→' : '进入应用　→');
     const article = element('article', '', radar ? 'wb-card wb-radar' : 'wb-card');
     const link = element('a');
     link.href = url;
@@ -52,7 +53,7 @@
     const icon = element('span', app.icon || (radar ? '🏃' : app.kind === '智能体' ? '✳' : '⌘'), 'wb-app-icon');
     const description = app.description || (page ? '' : new URL(url).host);
     link.append(type, icon, element('h2', app.title), element('p', description),
-      element('span', page ? '进入跑马雷达　→' : '打开应用　↗', 'wb-launch'));
+      element('span', page ? launch : '打开应用　↗', 'wb-launch'));
     article.append(link);
     if (index >= 0) {
       const edit = element('button', '•••', 'wb-edit');
