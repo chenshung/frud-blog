@@ -1425,69 +1425,67 @@ async function handleApi(req, res, pathname, query) {
   return send(res, 404, { error: 'api not found', path: pathname });
 }
 
-const MARATHON_API_HOST = 'marathon-radar-api.marathon-radar.workers.dev';
-const MARATHON_SNAPSHOT_FILE = path.join(ROOT, 'data', 'marathon-snapshot.json');
-let marathonSnapshotPromise = null;
-function loadMarathonSnapshot() {
-  if (!marathonSnapshotPromise) {
-    marathonSnapshotPromise = fs.promises.readFile(MARATHON_SNAPSHOT_FILE, 'utf8')
-      .then(raw => JSON.parse(raw))
-      .catch(() => null);
+// 跑马雷达数据仓库：赛事数据由采集端（原 Cloudflare 采集 Worker，境外节点）写入
+// data/marathon/*.json 后同步到本服务器。workers.dev 在中国大陆被 DNS 污染 + SNI 阻断，
+// 访客浏览器与服务端都直连不到，所以这里改为同源读取本地仓库，不再依赖外域接口。
+const MARATHON_STORE_DIR = path.join(ROOT, 'data', 'marathon');
+const MARATHON_FILES = { events: 'events.json', status: 'status.json' };
+
+async function readMarathonStore(kind) {
+  const name = MARATHON_FILES[kind];
+  if (!name) return null;
+  const file = path.join(MARATHON_STORE_DIR, name);
+  try {
+    const stat = await fs.promises.stat(file);
+    const raw = await fs.promises.readFile(file, 'utf8');
+    return { data: JSON.parse(raw), mtime: stat.mtimeMs };
+  } catch (error) {
+    console.error('[marathon store]', kind, error.message);
+    return null;
   }
-  return marathonSnapshotPromise;
 }
 
-function fallbackMarathon(res, upstreamPath) {
-  if (res.destroyed || res.headersSent) return;
-  loadMarathonSnapshot().then(snap => {
-    if (res.destroyed || res.headersSent) return;
-    const kind = upstreamPath.startsWith('/api/status') ? 'status' : upstreamPath.startsWith('/api/events') ? 'events' : '';
-    if (snap && kind && snap[kind]) {
-      res.writeHead(200, {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'no-store',
-        'X-Marathon-Source': 'snapshot'
-      });
-      return res.end(JSON.stringify(snap[kind]));
-    }
+async function serveMarathonStore(req, res, kind) {
+  const hit = await readMarathonStore(kind);
+  if (!hit) {
     res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-    res.end(JSON.stringify({ error: '赛事数据服务暂不可用', fallback: false }));
+    return res.end(JSON.stringify({ error: '赛事数据仓库为空，请稍后重试' }));
+  }
+  const body = JSON.stringify(hit.data);
+  res.writeHead(200, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'Content-Length': Buffer.byteLength(body),
+    'X-Marathon-Source': 'local-store',
+    'X-Marathon-Updated-At': new Date(hit.mtime).toISOString()
   });
+  return res.end(req.method === 'HEAD' ? undefined : body);
 }
 
-function proxyMarathonApi(req, res, url) {
-  const suffix = url.pathname.replace(/^\/api\/marathon(?=\/|$)/, '') || '/events';
-  const upstreamPath = (suffix === '/' ? '/api/events' : suffix.startsWith('/api/') ? suffix : '/api' + suffix) + url.search;
-  const upstreamHeaders = {
-    'Content-Type': req.headers['content-type'] || 'application/json',
-    'Accept': req.headers.accept || 'application/json',
-    'Accept-Encoding': 'identity'
-  };
-  const upstream = https.request({
-    hostname: MARATHON_API_HOST, port: 443, path: upstreamPath,
-    method: req.method,
-    headers: upstreamHeaders
-  }, upstreamRes => {
-    if ((upstreamRes.statusCode || 502) >= 400) {
-      upstreamRes.resume();
-      return fallbackMarathon(res, upstreamPath);
-    }
-    const headers = {
-      'Content-Type': upstreamRes.headers['content-type'] || 'application/json; charset=utf-8',
-      'Cache-Control': 'no-store'
-    };
-    if (upstreamRes.headers['content-encoding']) headers['Content-Encoding'] = upstreamRes.headers['content-encoding'];
-    res.writeHead(upstreamRes.statusCode || 200, headers);
-    upstreamRes.pipe(res);
-  });
-  upstream.setTimeout(6000, () => upstream.destroy(new Error('上游请求超时')));
-  res.on('close', () => { if (!res.writableEnded) upstream.destroy(); });
-  upstream.on('error', error => {
-    if (res.destroyed) return;
-    console.error('[marathon proxy]', error.message || error.code || 'upstream error');
-    fallbackMarathon(res, upstreamPath);
-  });
-  req.pipe(upstream);
+async function handleMarathonApi(req, res, url) {
+  const suffix = (url.pathname.replace(/^\/api\/marathon(?=\/|$)/, '') || '/events').replace(/\/+$/, '') || '/events';
+  const method = req.method || 'GET';
+  // 前端探测接口：GET /api/marathon/events、/api/marathon/status；旧前端也会请求 /api/marathon/api/events
+  if (suffix === '/events' || suffix === '/api/events') {
+    if (method !== 'GET' && method !== 'HEAD') return send(res, 405, { error: 'method not allowed' });
+    return serveMarathonStore(req, res, 'events');
+  }
+  if (suffix === '/status' || suffix === '/api/status') {
+    if (method !== 'GET' && method !== 'HEAD') return send(res, 405, { error: 'method not allowed' });
+    return serveMarathonStore(req, res, 'status');
+  }
+  // 采集端只在境外可控环境运行；站内「更新赛事信息」改为重新读取服务器上的最新仓库，
+  // 返回最近一次采集状态（finishedAt 均为真实采集时间），前端随后会重新拉取 events。
+  if ((suffix === '/refresh' || suffix === '/api/refresh') && method === 'POST') {
+    const hit = await readMarathonStore('status');
+    if (!hit) return send(res, 503, { error: '赛事采集服务暂不可用，请稍后重试' });
+    return send(res, 200, Object.assign({}, hit.data, { servedFrom: 'local-store' }));
+  }
+  // 城市配图：站内已内置本地图片，这里返回空映射让前端直接走本地回退。
+  if ((suffix === '/city-images' || suffix === '/api/city-images') && (method === 'GET' || method === 'HEAD')) {
+    return send(res, 200, {});
+  }
+  return send(res, 404, { error: 'marathon api not found', path: url.pathname });
 }
 
 const server = http.createServer(async (req, res) => {
@@ -1499,7 +1497,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(302, { Location: '/marathon/index.html' + url.search, 'Cache-Control': 'no-store' });
       return res.end();
     }
-    if (pathname === '/api/marathon' || pathname.startsWith('/api/marathon/')) return proxyMarathonApi(req, res, url);
+    if (pathname === '/api/marathon' || pathname.startsWith('/api/marathon/')) return await handleMarathonApi(req, res, url);
     if (pathname.startsWith('/api/')) return await handleApi(req, res, pathname, url.searchParams);
     // 知识专栏配图（长缓存）
     if (pathname.startsWith('/docs-img/')) return docs.serveImage(req, res, pathname.slice('/docs-img/'.length));
