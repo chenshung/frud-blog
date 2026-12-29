@@ -60,13 +60,17 @@ function writeContent(data) {
 
 function send(res, code, data, type) {
   const body = type === 'text' ? String(data) : JSON.stringify(data);
-  res.writeHead(code, {
+  const origin = String((res.req && res.req.headers && res.req.headers.origin) || '');
+  const trusted = /^https:\/\/(chenshung\.github\.io|wangcaiwork\.icu|www\.wangcaiwork\.icu)$/i.test(origin);
+  const cors = trusted
+    ? { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Credentials': 'true', 'Vary': 'Origin' }
+    : { 'Access-Control-Allow-Origin': '*' };
+  res.writeHead(code, Object.assign({
     'Content-Type': type === 'text' ? 'text/plain; charset=utf-8' : 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
-    'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type,Authorization'
-  });
+  }, cors));
   res.end(body);
 }
 
@@ -425,29 +429,34 @@ async function startBrowserLogin() {
   const exe = findLoginBrowser();
   if (!exe) {
     // 无桌面浏览器（如 Linux 服务器）时回退到同会话的大二维码镜像窗口，
-    // 与 Cloudflare Worker 的登录兜底保持一致，不需要复制 Cookie。
-    try {
-      const jar = await warmNeteaseCookies('');
-      const up = await eapiPost('/api/login/qrcode/unikey', { type: 3, noCheckToken: true }, jar);
-      const json = await up.json();
-      if (json && json.unikey) {
-        const key = String(json.unikey);
-        const cookie = mergeCookieString(jar, collectSetCookie(up.headers));
-        qrSessions.set(key, { cookie, type: 3, at: Date.now(), lastAt: 0, lastResult: null, polls: 0 });
-        st.mirrorKey = key;
-        st.state = 'waiting';
-        st.error = '';
-        st.profile = null;
-        st.startedAt = Date.now();
-        return {
-          ok: true, mode: 'mirror', state: 'waiting', key,
-          qrUrl: 'https://music.163.com/login?codekey=' + encodeURIComponent(key),
-          openUrl: '/qr-login.html?key=' + encodeURIComponent(key), expiresIn: 300
-        };
-      }
-    } catch (e) { /* 获取二维码失败则走原有错误提示 */ }
+    // 与 Worker 的登录兜底保持一致，不需要复制 Cookie；出站偶发失败重试一次。
+    let mirrored = null;
+    for (let attempt = 0; attempt < 2 && !mirrored; attempt++) {
+      try {
+        const jar = await warmNeteaseCookies('');
+        const up = await eapiPost('/api/login/qrcode/unikey', { type: 3, noCheckToken: true }, jar);
+        const json = await up.json();
+        if (json && json.unikey) {
+          mirrored = { key: String(json.unikey), cookie: mergeCookieString(jar, collectSetCookie(up.headers)) };
+        }
+      } catch (e) { /* retry */ }
+    }
+    if (mirrored) {
+      const key = mirrored.key;
+      qrSessions.set(key, { cookie: mirrored.cookie, type: 3, at: Date.now(), lastAt: 0, lastResult: null, polls: 0 });
+      st.mirrorKey = key;
+      st.state = 'waiting';
+      st.error = '';
+      st.profile = null;
+      st.startedAt = Date.now();
+      return {
+        ok: true, mode: 'mirror', state: 'waiting', key,
+        qrUrl: 'https://music.163.com/login?codekey=' + encodeURIComponent(key),
+        openUrl: '/qr-login.html?key=' + encodeURIComponent(key), expiresIn: 300
+      };
+    }
     st.state = 'error';
-    st.error = '没有找到本机的 Edge 或 Chrome 浏览器';
+    st.error = '扫码窗口创建失败，网络波动请重试';
     return { ok: false, state: st.state, error: st.error };
   }
   try { fs.mkdirSync(LOGIN_PROFILE_DIR, { recursive: true }); } catch (e) { /* 忽略 */ }

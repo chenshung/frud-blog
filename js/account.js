@@ -30,7 +30,7 @@
       loggedIn: false, profile: null, playlists: [], likedIds: [], likedSongs: [],
       view: 'playlists', expanded: expandedPref, activePlaylistId: '', detailCache: {},
       plToken: 0, viewToken: 0,
-      pollTimer: null, browserTimer: null, browserOpen: false, browserWin: null, channel: 3
+      pollTimer: null, browserTimer: null, browserOpen: false, browserWin: null, browserMode: '', channel: 3
     };
 
     function shell() {
@@ -415,6 +415,7 @@
         try { state.browserWin.close(); } catch (e) { /* 忽略 */ }
       }
       state.browserWin = null;
+      state.browserMode = '';
       if (!modal) return;
       if (!animated) { modal.classList.remove('show', 'closing'); return; }
       modal.classList.add('closing');
@@ -481,6 +482,7 @@
     function cancelBrowserFlow() {
       stopBrowserPoll();
       state.browserOpen = false;
+      state.browserMode = '';
       if (state.browserWin && !state.browserWin.closed) {
         try { state.browserWin.close(); } catch (e) { /* 忽略 */ }
       }
@@ -519,6 +521,7 @@
         return;
       }
       if (r.mode === 'mirror' && r.openUrl) {
+        state.browserMode = 'mirror';
         // 部署在 /blog/ 等子路径时，服务端返回的是站点根路径，需补上前缀
         const prefix = location.pathname.replace(/\/[^/]*$/, '');
         const openPath = r.openUrl.charAt(0) === '/' ? prefix + r.openUrl : r.openUrl;
@@ -536,6 +539,7 @@
         scheduleBrowserPoll();
         return;
       }
+      state.browserMode = '';
       showQrMask('browser', '请在浏览器窗口扫码', '已打开独立的网易云官方登录窗口');
       setLoginState('waiting', '已打开浏览器窗口，请在弹出的窗口里扫码并确认登录…');
       setBrowserText('等待窗口中扫码并确认…', 'waiting');
@@ -581,8 +585,11 @@
         setBrowserText('已检测到登录，正在验证账号…', 'waiting');
         setLoginState('waiting', '已检测到登录，正在验证账号…');
       } else {
-        setBrowserText('等待窗口中扫码并确认…', 'waiting');
-        setLoginState('waiting', '已打开浏览器窗口，请在弹出的窗口里扫码并确认登录…');
+        const mirror = state.browserMode === 'mirror';
+        setBrowserText(mirror ? '等待扫码窗口中确认…' : '等待窗口中扫码并确认…', 'waiting');
+        setLoginState('waiting', mirror
+          ? '已打开独立扫码窗口，请用网易云 App 扫码并确认登录…'
+          : '已打开浏览器窗口，请在弹出的窗口里扫码并确认登录…');
       }
       scheduleBrowserPoll();
     }
@@ -623,6 +630,7 @@
       stopPoll();
       stopBrowserPoll();
       state.browserOpen = false;
+      state.browserMode = '';
       hideQrMask();
       state.loggedIn = true;
       state.profile = profile || state.profile || null;
