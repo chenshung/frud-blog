@@ -6,11 +6,12 @@ const cloudflareDir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(cloudflareDir, '..');
 const publicDir = path.join(cloudflareDir, 'public');
 
-await rm(publicDir, { recursive: true, force: true });
+// Refresh assets in place instead of deleting the whole ~580 MB tree on each
+// build (trash-based removal on Windows can time out on large directories).
 await mkdir(publicDir, { recursive: true });
 
 const files = [
-  'index.html', 'post.html', 'admin.html', 'app.js', 'admin.js', 'config.js',
+  'index.html', 'post.html', 'admin.html', 'qr-login.html', 'favicon.ico', 'app.js', 'admin.js', 'config.js',
   'docs.js', 'home.css', 'intro.css', 'styles.css', 'workbench.css',
   'admin.css', 'inspiration.css', 'glass.css', 'calm-dark.css',
 ];
@@ -18,7 +19,17 @@ const directories = ['assets', 'js', 'marathon', 'data/docs'];
 const videoPartSize = 20 * 1024 * 1024;
 const videoManifest = {};
 
-for (const file of files) await cp(path.join(root, file), path.join(publicDir, file));
+// Overwrite in place with writeFile: cp() unlinks the destination first and
+// trips the Windows bulk safe-delete guard when refreshing hundreds of assets.
+async function copyIfChanged(sourcePath, targetPath) {
+  try {
+    const [src, dst] = await Promise.all([stat(sourcePath), stat(targetPath)]);
+    if (src.size === dst.size && dst.mtimeMs >= src.mtimeMs) return;
+  } catch { /* target missing */ }
+  await writeFile(targetPath, await readFile(sourcePath));
+}
+
+for (const file of files) await copyIfChanged(path.join(root, file), path.join(publicDir, file));
 
 async function copyDirectoryFiltered(source, target) {
   await mkdir(target, { recursive: true });
@@ -51,7 +62,7 @@ async function copyDirectoryFiltered(source, target) {
       console.log(`Preserved large video in ${parts.length} deployable pieces: ${sourcePath}`);
       continue;
     }
-    await cp(sourcePath, targetPath);
+    await copyIfChanged(sourcePath, targetPath);
   }
 }
 

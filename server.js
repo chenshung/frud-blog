@@ -8,6 +8,8 @@
 'use strict';
 
 const http = require('http');
+const https = require('https');
+const zlib = require('zlib');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -97,11 +99,18 @@ function serveStatic(req, res, pathname) {
     }
     const ext = path.extname(file).toLowerCase();
     const type = MIME[ext] || 'application/octet-stream';
+    const hasVersion = /[?&]v=/.test(req.url || '');
+    const etag = `W/"${stat.size}-${Math.floor(stat.mtimeMs)}"`;
     const headers = {
       'Content-Type': type,
       'Accept-Ranges': 'bytes',
-      'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=600'
+      'ETag': etag,
+      'Cache-Control': ext === '.html' ? 'no-cache' : hasVersion ? 'public, max-age=31536000, immutable' : 'public, max-age=3600'
     };
+    if (req.headers['if-none-match'] === etag) {
+      res.writeHead(304, { 'Cache-Control': headers['Cache-Control'], 'ETag': etag });
+      return res.end();
+    }
     // 视频需要 Range 支持：浏览器拖动进度与 Safari 起播都依赖 206 Partial Content
     const range = req.headers.range;
     if (range) {
@@ -123,6 +132,16 @@ function serveStatic(req, res, pathname) {
         if (req.method === 'HEAD') return res.end();
         return fs.createReadStream(file, { start, end }).pipe(res);
       }
+    }
+    const compressible = new Set(['.html', '.css', '.js', '.json', '.svg', '.xml', '.txt', '.md']);
+    const wantsGzip = req.method === 'GET' && stat.size > 1024
+      && compressible.has(ext) && /\bgzip\b/i.test(req.headers['accept-encoding'] || '');
+    if (wantsGzip) {
+      res.writeHead(200, Object.assign({}, headers, {
+        'Content-Encoding': 'gzip',
+        'Vary': 'Accept-Encoding'
+      }));
+      return fs.createReadStream(file).pipe(zlib.createGzip({ level: 6 })).pipe(res);
     }
     res.writeHead(200, Object.assign({}, headers, { 'Content-Length': stat.size }));
     if (req.method === 'HEAD') return res.end();
@@ -308,7 +327,8 @@ const browserLogin = {
   profile: null,
   error: '',
   intentional: false,
-  startedAt: 0
+  startedAt: 0,
+  mirrorKey: ''
 };
 
 function findLoginBrowser() {
@@ -330,6 +350,10 @@ function findLoginBrowser() {
 
 function closeLoginBrowser() {
   const st = browserLogin;
+  if (st.mirrorKey) {
+    try { qrSessions.delete(st.mirrorKey); } catch (e) { /* 忽略 */ }
+    st.mirrorKey = '';
+  }
   if (st.pollTimer) { clearTimeout(st.pollTimer); st.pollTimer = null; }
   try { if (st.ws && st.ws.readyState === 1) st.ws.close(); } catch (e) { /* 忽略 */ }
   st.ws = null;
@@ -400,6 +424,28 @@ async function startBrowserLogin() {
 
   const exe = findLoginBrowser();
   if (!exe) {
+    // 无桌面浏览器（如 Linux 服务器）时回退到同会话的大二维码镜像窗口，
+    // 与 Cloudflare Worker 的登录兜底保持一致，不需要复制 Cookie。
+    try {
+      const jar = await warmNeteaseCookies('');
+      const up = await eapiPost('/api/login/qrcode/unikey', { type: 3, noCheckToken: true }, jar);
+      const json = await up.json();
+      if (json && json.unikey) {
+        const key = String(json.unikey);
+        const cookie = mergeCookieString(jar, collectSetCookie(up.headers));
+        qrSessions.set(key, { cookie, type: 3, at: Date.now(), lastAt: 0, lastResult: null, polls: 0 });
+        st.mirrorKey = key;
+        st.state = 'waiting';
+        st.error = '';
+        st.profile = null;
+        st.startedAt = Date.now();
+        return {
+          ok: true, mode: 'mirror', state: 'waiting', key,
+          qrUrl: 'https://music.163.com/login?codekey=' + encodeURIComponent(key),
+          openUrl: '/qr-login.html?key=' + encodeURIComponent(key), expiresIn: 300
+        };
+      }
+    } catch (e) { /* 获取二维码失败则走原有错误提示 */ }
     st.state = 'error';
     st.error = '没有找到本机的 Edge 或 Chrome 浏览器';
     return { ok: false, state: st.state, error: st.error };
@@ -585,7 +631,9 @@ function sessionCookieHeader() {
 
 /* ---------- 歌词：LRC 解析 + 网易云歌词代理（内存缓存） ---------- */
 const LYRIC_CACHE_TTL = 6 * 3600 * 1000;
+const ALT_LYRIC_CACHE_TTL = 7 * 24 * 3600 * 1000;
 const lyricCache = new Map();
+const altLyricCache = new Map();
 const LYRIC_CREDIT_RE = /^(?:作词|作曲|编曲|制作人|制作助理|制作协力|制作统筹|音乐总监|音乐统筹|乐队总监|和声编写|和声|配唱制作人|配唱|人声编辑|人声|录音师|录音工程|录音助理|录音棚|混音师|混音工程|混音助理|混音|母带工程|母带|吉他|贝斯|鼓|键盘|钢琴|弦乐|小提琴|中提琴|大提琴|长笛|小号|萨克斯|OP|SP|出品人|出品|总策划|策划|监制|总监制|企划|统筹|营销|推广|宣发|发行|版权|词|曲)\s*[:：]/i;
 const LRC_TIME_RE = /\[(\d{1,3}):(\d{1,2})(?:[.:](\d{1,3}))?\]/g;
 
@@ -627,9 +675,107 @@ function parseLrc(raw) {
   return { meta: meta, lines: timed.concat(plain) };
 }
 
-async function fetchNeteaseLyric(id) {
+function normalizeSongName(name) {
+  return String(name || '').toLowerCase()
+    .replace(/[（(].*?[）)]/g, '')
+    .replace(/[\s\-_'"`.,，。!！?？:：&/\\|]+/g, '')
+    .trim();
+}
+
+async function fetchJsonSafe(url, timeoutMs = 9000) {
+  try {
+    const up = await neteaseFetch(url, timeoutMs);
+    if (!up.ok) return null;
+    return await up.json();
+  } catch (e) { return null; }
+}
+
+/* 下架 / 未收录歌词补查：先找网易云同曲其他版本，再查 LRCLIB 公开歌词库 */
+async function backfillLyric(id, title, artist) {
+  const cacheKey = id || (normalizeSongName(title) + '|' + normalizeSongName(artist));
+  const hit = altLyricCache.get(cacheKey);
+  if (hit && Date.now() - hit.at < ALT_LYRIC_CACHE_TTL) return hit.data;
+  if (!title && /^\d+$/.test(id)) {
+    const detail = await fetchJsonSafe('https://music.163.com/api/v3/song/detail?c=' +
+      encodeURIComponent(JSON.stringify([{ id: Number(id) }])));
+    const song = (detail && detail.songs && detail.songs[0]) || null;
+    if (song) {
+      title = song.name || '';
+      artist = (song.ar || song.artists || []).map(a => a.name).join(' / ');
+    }
+  }
+  if (!title) return null;
+  const wantedName = normalizeSongName(title);
+  const wantedArtist = normalizeSongName(artist);
+
+  const q = encodeURIComponent((title + ' ' + artist).trim());
+  const search = await fetchJsonSafe('https://music.163.com/api/search/get/web?s=' + q + '&type=1&offset=0&limit=8');
+  const candidates = (((search && search.result && search.result.songs) || []).filter(s => {
+    if (normalizeSongName(s.name) !== wantedName) return false;
+    const names = (s.artists || s.ar || []).map(x => normalizeSongName(x.name)).filter(Boolean);
+    return !wantedArtist || !names.length || names.some(na => na === wantedArtist);
+  })).slice(0, 4);
+  for (const cand of candidates) {
+    const altId = String(cand.id);
+    if (altId === id) continue;
+    const body = await fetchJsonSafe('https://music.163.com/api/song/lyric?id=' + encodeURIComponent(altId) + '&lv=1&kv=1&tv=-1');
+    const raw = (body && body.lrc && body.lrc.lyric) || '';
+    if (!raw.trim()) continue;
+    const parsed = parseLrc(raw);
+    if (!parsed.lines.length) continue;
+    const out = {
+      id: id, source: 'netease-alt', altId: altId, altTitle: cand.name,
+      lyricMeta: parsed.meta, lines: parsed.lines, lyrics: parsed.lines.map(l => l.text)
+    };
+    altLyricCache.set(cacheKey, { at: Date.now(), data: out });
+    return out;
+  }
+
+  if (artist) {
+    const firstArtist = String(artist).split(' / ')[0].trim();
+    const lrclib = await fetchJsonSafe('https://lrclib.net/api/get?artist_name=' +
+      encodeURIComponent(firstArtist) + '&track_name=' + encodeURIComponent(title));
+    const raw = String((lrclib && (lrclib.syncedLyrics || lrclib.plainLyrics)) || '').trim();
+    if (raw && lrclib && !lrclib.instrumental) {
+      const parsed = lrclib.syncedLyrics
+        ? parseLrc(raw)
+        : { meta: [], lines: raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(text => ({ time: null, text })) };
+      if (parsed.lines.length) {
+        const out = {
+          id: id, source: 'lrclib', altTitle: lrclib.trackName || title,
+          lyricMeta: parsed.meta, lines: parsed.lines, lyrics: parsed.lines.map(l => l.text)
+        };
+        altLyricCache.set(cacheKey, { at: Date.now(), data: out });
+        return out;
+      }
+    }
+  }
+
+  // 3) LRCLIB title search (covers romanized artist names like "Lin You Jia")
+  const found = await fetchJsonSafe('https://lrclib.net/api/search?q=' + encodeURIComponent(title));
+  if (Array.isArray(found)) {
+    for (const item of found) {
+      if (normalizeSongName(item && item.trackName) !== wantedName || (item && item.instrumental)) continue;
+      const raw = String((item && (item.syncedLyrics || item.plainLyrics)) || '').trim();
+      if (!raw) continue;
+      const parsed = item.syncedLyrics
+        ? parseLrc(raw)
+        : { meta: [], lines: raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(text => ({ time: null, text })) };
+      if (!parsed.lines.length) continue;
+      const out = {
+        id: id, source: 'lrclib', altTitle: item.trackName, altArtist: item.artistName,
+        lyricMeta: parsed.meta, lines: parsed.lines, lyrics: parsed.lines.map(l => l.text)
+      };
+      altLyricCache.set(cacheKey, { at: Date.now(), data: out });
+      return out;
+    }
+  }
+  return null;
+}
+
+async function fetchNeteaseLyric(id, title, artist) {
   const hit = lyricCache.get(id);
-  if (hit && Date.now() - hit.at < LYRIC_CACHE_TTL) return hit.data;
+  if (hit && Date.now() - hit.at < LYRIC_CACHE_TTL && !hit.data.missing) return hit.data;
   const apiUrl = 'https://music.163.com/api/song/lyric?id=' + encodeURIComponent(id) + '&lv=1&kv=1&tv=-1';
   let json = null;
   try {
@@ -643,11 +789,18 @@ async function fetchNeteaseLyric(id) {
   }
   const raw = (json.lrc && json.lrc.lyric) || '';
   if (!raw.trim()) {
+    if (!json.nolyric) {
+      const filled = await backfillLyric(id, title, artist);
+      if (filled) {
+        lyricCache.set(id, { at: Date.now(), data: filled });
+        return filled;
+      }
+    }
     const out = {
       id: id, source: 'netease', lyricMeta: [], lines: [], lyrics: [], missing: true,
       message: json.nolyric ? '纯音乐，请欣赏' : '这首歌暂时没有歌词'
     };
-    lyricCache.set(id, { at: Date.now(), data: out });
+    // 不缓存缺失结果，待同曲版本或歌词上架后可自动补回
     return out;
   }
   const parsed = parseLrc(raw);
@@ -918,6 +1071,53 @@ async function handleApi(req, res, pathname, query) {
 
   if (pathname === '/api/blog/music/login/browser/status' && method === 'GET') {
     const st = browserLogin;
+    if (st.mirrorKey) {
+      if (Date.now() - st.startedAt > 5 * 60 * 1000) {
+        st.state = 'expired'; st.mirrorKey = ''; st.error = '扫码窗口已超时，请重新打开';
+      } else if (st.state === 'waiting' || st.state === 'verifying') {
+        const key = st.mirrorKey;
+        const qs = qrSessions.get(key) || { cookie: '', type: 3, at: Date.now(), lastAt: 0, lastResult: null, polls: 0 };
+        try {
+          const up = await eapiPost('/api/login/qrcode/client/login', { key, type: 3, noCheckToken: true }, qs.cookie);
+          qs.cookie = mergeCookieString(qs.cookie, collectSetCookie(up.headers));
+          const json = await up.json();
+          if (json.code === 803) {
+            const bodyCookie = json && json.cookie ? (Array.isArray(json.cookie) ? json.cookie.join('; ') : String(json.cookie)) : '';
+            const fullCookie = mergeCookieString(qs.cookie, bodyCookie);
+            const musicU = extractMusicU(fullCookie);
+            if (musicU) {
+              let profile = json.profile || null;
+              if (!profile) {
+                try {
+                  const acc = await neteaseFetch('https://music.163.com/api/w/nuser/account/get', 8000, fullCookie);
+                  profile = (await acc.json()).profile || null;
+                } catch (e) { /* 头像昵称失败不影响登录 */ }
+              }
+              writeSession(musicU, profile || json.profile || null, fullCookie);
+              st.state = 'success'; st.profile = profile || json.profile || null; st.mirrorKey = ''; st.error = '';
+            } else {
+              st.state = 'error'; st.mirrorKey = ''; st.error = '登录成功但未取到凭证，请重试';
+            }
+            qrSessions.delete(key);
+          } else if (json.code === 802) {
+            st.state = 'verifying';
+            qrSessions.set(key, qs);
+          } else if (json.code === 800 || json.code === 8821) {
+            st.state = 'expired'; st.mirrorKey = ''; st.error = json.message || '二维码已失效，请重新打开';
+            qrSessions.delete(key);
+          } else {
+            qrSessions.set(key, qs);
+          }
+        } catch (e) { /* 网络波动，保持 waiting */ }
+      }
+      return send(res, 200, {
+        state: st.state,
+        running: st.state === 'waiting' || st.state === 'verifying',
+        loggedIn: st.state === 'success',
+        profile: st.profile || null,
+        error: st.error || ''
+      });
+    }
     const alive = !!(st.proc && st.proc.exitCode === null);
     return send(res, 200, {
       state: st.state,
@@ -930,6 +1130,13 @@ async function handleApi(req, res, pathname, query) {
 
   if (pathname === '/api/blog/music/login/browser/cancel' && method === 'POST') {
     browserLogin.intentional = true;
+    if (browserLogin.mirrorKey) {
+      qrSessions.delete(browserLogin.mirrorKey);
+      browserLogin.mirrorKey = '';
+      browserLogin.state = 'idle';
+      browserLogin.error = '';
+      return send(res, 200, { ok: true });
+    }
     closeLoginBrowser();
     browserLogin.state = 'idle';
     browserLogin.error = '';
@@ -1161,7 +1368,7 @@ async function handleApi(req, res, pathname, query) {
 
   if (pathname === '/api/blog/music/lyric' && method === 'GET') {
     const id = String(query.get('id') || '').trim();
-    if (!id) return send(res, 200, { id, lyricMeta: [], lines: [], lyrics: [], missing: true });
+    if (!id && !String(query.get('title') || '').trim()) return send(res, 200, { id, lyricMeta: [], lines: [], lyrics: [], missing: true });
     // 1) 本地曲目自带歌词优先（演示曲目）
     const tracks = (data.music && data.music.tracks) || [];
     const track = tracks.find(t => (t.neteaseId && String(t.neteaseId) === id) ||
@@ -1174,10 +1381,20 @@ async function handleApi(req, res, pathname, query) {
         lyrics: lines.map(l => l.text)
       });
     }
-    // 2) 网易云曲目：按 song id 取真实歌词（带缓存）
-    if (!/^\d+$/.test(id)) return send(res, 200, { id, lyricMeta: [], lines: [], lyrics: [], missing: true });
+    // 2) 网易云曲目：按 song id 取真实歌词；下架/未收录时走同曲与 LRCLIB 补查
+    const title = String(query.get('title') || '').trim() || (track && track.title) || '';
+    const artist = String(query.get('artist') || '').trim() || (track && track.artist) || '';
+    if (!/^\d+$/.test(id)) {
+      if (!title) return send(res, 200, { id, lyricMeta: [], lines: [], lyrics: [], missing: true });
+      try {
+        const filled = await backfillLyric('', title, artist);
+        return send(res, 200, filled || { id, lyricMeta: [], lines: [], lyrics: [], missing: true });
+      } catch (e) {
+        return send(res, 200, { id, lyricMeta: [], lines: [], lyrics: [], error: e.message || '歌词补查失败' });
+      }
+    }
     try {
-      const lyric = await fetchNeteaseLyric(id);
+      const lyric = await fetchNeteaseLyric(id, title, artist);
       return send(res, 200, lyric);
     } catch (e) {
       return send(res, 200, { id, lyricMeta: [], lines: [], lyrics: [], error: e.message || '歌词获取失败' });
@@ -1199,32 +1416,67 @@ async function handleApi(req, res, pathname, query) {
   return send(res, 404, { error: 'api not found', path: pathname });
 }
 
+const MARATHON_API_HOST = 'marathon-radar-api.marathon-radar.workers.dev';
+const MARATHON_SNAPSHOT_FILE = path.join(ROOT, 'data', 'marathon-snapshot.json');
+let marathonSnapshotPromise = null;
+function loadMarathonSnapshot() {
+  if (!marathonSnapshotPromise) {
+    marathonSnapshotPromise = fs.promises.readFile(MARATHON_SNAPSHOT_FILE, 'utf8')
+      .then(raw => JSON.parse(raw))
+      .catch(() => null);
+  }
+  return marathonSnapshotPromise;
+}
+
+function fallbackMarathon(res, upstreamPath) {
+  if (res.destroyed || res.headersSent) return;
+  loadMarathonSnapshot().then(snap => {
+    if (res.destroyed || res.headersSent) return;
+    const kind = upstreamPath.startsWith('/api/status') ? 'status' : upstreamPath.startsWith('/api/events') ? 'events' : '';
+    if (snap && kind && snap[kind]) {
+      res.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Marathon-Source': 'snapshot'
+      });
+      return res.end(JSON.stringify(snap[kind]));
+    }
+    res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify({ error: '赛事数据服务暂不可用', fallback: false }));
+  });
+}
+
 function proxyMarathonApi(req, res, url) {
   const suffix = url.pathname.replace(/^\/api\/marathon(?=\/|$)/, '') || '/events';
   const upstreamPath = (suffix === '/' ? '/api/events' : suffix.startsWith('/api/') ? suffix : '/api' + suffix) + url.search;
-  const upstream = http.request({
-    hostname: '127.0.0.1', port: 8000, path: upstreamPath,
+  const upstreamHeaders = {
+    'Content-Type': req.headers['content-type'] || 'application/json',
+    'Accept': req.headers.accept || 'application/json',
+    'Accept-Encoding': 'identity'
+  };
+  const upstream = https.request({
+    hostname: MARATHON_API_HOST, port: 443, path: upstreamPath,
     method: req.method,
-    headers: {
-      'Content-Type': req.headers['content-type'] || 'application/json',
-      'Accept': req.headers.accept || 'application/json'
-    }
+    headers: upstreamHeaders
   }, upstreamRes => {
-    res.writeHead(upstreamRes.statusCode || 502, {
+    if ((upstreamRes.statusCode || 502) >= 400) {
+      upstreamRes.resume();
+      return fallbackMarathon(res, upstreamPath);
+    }
+    const headers = {
       'Content-Type': upstreamRes.headers['content-type'] || 'application/json; charset=utf-8',
       'Cache-Control': 'no-store'
-    });
+    };
+    if (upstreamRes.headers['content-encoding']) headers['Content-Encoding'] = upstreamRes.headers['content-encoding'];
+    res.writeHead(upstreamRes.statusCode || 200, headers);
     upstreamRes.pipe(res);
   });
-  upstream.setTimeout(upstreamPath === '/api/crawl' ? 300000 : 15000, () => upstream.destroy(new Error('上游请求超时')));
+  upstream.setTimeout(6000, () => upstream.destroy(new Error('上游请求超时')));
   res.on('close', () => { if (!res.writableEnded) upstream.destroy(); });
   upstream.on('error', error => {
     if (res.destroyed) return;
-    console.error('[marathon proxy]', error.message);
-    if (!res.headersSent) {
-      res.writeHead(502, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-    }
-    res.end(JSON.stringify({ error: '赛事数据服务暂不可用' }));
+    console.error('[marathon proxy]', error.message || error.code || 'upstream error');
+    fallbackMarathon(res, upstreamPath);
   });
   req.pipe(upstream);
 }

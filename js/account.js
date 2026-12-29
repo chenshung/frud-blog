@@ -30,7 +30,7 @@
       loggedIn: false, profile: null, playlists: [], likedIds: [], likedSongs: [],
       view: 'playlists', expanded: expandedPref, activePlaylistId: '', detailCache: {},
       plToken: 0, viewToken: 0,
-      pollTimer: null, browserTimer: null, browserOpen: false, channel: 3
+      pollTimer: null, browserTimer: null, browserOpen: false, browserWin: null, channel: 3
     };
 
     function shell() {
@@ -411,6 +411,10 @@
         state.browserOpen = false;
         api.browserLoginCancel();
       }
+      if (state.browserWin && !state.browserWin.closed) {
+        try { state.browserWin.close(); } catch (e) { /* 忽略 */ }
+      }
+      state.browserWin = null;
       if (!modal) return;
       if (!animated) { modal.classList.remove('show', 'closing'); return; }
       modal.classList.add('closing');
@@ -441,8 +445,9 @@
             <button id="qrBrowserBtn" class="ghost">改用浏览器窗口扫码</button>
           </div>
           <div class="qr-browser" id="qrBrowser" hidden>
-            <p class="qr-browser-tip"><b>已打开独立的网易云登录窗口</b><br>请在弹出的窗口里用网易云 App 扫码并确认登录；成功后这里会自动完成，不需要复制任何内容。</p>
-            <div class="qr-browser-state" id="qrBrowserState">正在打开登录窗口…</div>
+            <p class="qr-browser-tip"><b>改用独立扫码窗口</b><br>云端会打开本站的大二维码窗口，本地会打开独立的网易云登录窗口；用网易云 App 扫码确认后自动完成，不需要复制任何内容。</p>
+            <div class="qr-browser-state" id="qrBrowserState">正在打开扫码窗口…</div>
+            <a id="qrBrowserOpenLink" href="#" target="_blank" rel="noopener" hidden style="margin:8px 0;font-size:12.5px;text-decoration:underline">若未自动弹出，点此打开扫码窗口 ↗</a>
             <div class="qr-browser-actions">
               <button id="qrBrowserReopen" type="button">重新打开窗口</button>
               <button id="qrBrowserCancel" type="button">取消</button>
@@ -476,6 +481,10 @@
     function cancelBrowserFlow() {
       stopBrowserPoll();
       state.browserOpen = false;
+      if (state.browserWin && !state.browserWin.closed) {
+        try { state.browserWin.close(); } catch (e) { /* 忽略 */ }
+      }
+      state.browserWin = null;
       const panel = document.getElementById('qrBrowser');
       if (panel) panel.hidden = true;
       api.browserLoginCancel();
@@ -484,21 +493,20 @@
     async function startBrowserFlow() {
       const panel = document.getElementById('qrBrowser');
       const btn = document.getElementById('qrBrowserReopen');
+      const link = document.getElementById('qrBrowserOpenLink');
       if (!panel) return;
       stopPoll();
       stopBrowserPoll();
       panel.hidden = false;
       state.browserOpen = true;
-      setBrowserText('正在打开登录窗口…', 'waiting');
+      setBrowserText('正在打开扫码窗口…', 'waiting');
       if (btn) btn.disabled = true;
-      setLoginState('waiting', '正在打开浏览器窗口…');
+      if (link) link.hidden = true;
+      setLoginState('waiting', '正在打开扫码窗口…');
       const r = await api.browserLoginStart();
       if (btn) btn.disabled = false;
       if (!document.getElementById('qrBrowser')) return;
       if (r && r.unsupported) {
-        // Cloudflare Workers cannot launch a desktop browser. Keep the QR flow
-        // visible and show the server-provided guidance without an HTTP error
-        // badge or a dead “reopen window” panel.
         state.browserOpen = false;
         panel.hidden = true;
         setLoginState('error', r.error || '云端部署请使用二维码扫码登录');
@@ -507,7 +515,22 @@
       if (!r || r.ok === false) {
         state.browserOpen = false;
         setBrowserText('打开失败：' + ((r && (r.error || r.message)) || '没有找到可用的 Edge / Chrome 浏览器'), 'error');
-        setLoginState('error', (r && (r.error || r.message)) || '打开浏览器窗口失败，请重试');
+        setLoginState('error', (r && (r.error || r.message)) || '打开扫码窗口失败，请重试');
+        return;
+      }
+      if (r.mode === 'mirror' && r.openUrl) {
+        const opened = window.open(r.openUrl, 'frudQrLogin', 'width=460,height=640,menubar=no,toolbar=no,location=no');
+        if (opened) {
+          state.browserWin = opened;
+          try { opened.focus(); } catch (e) { /* 忽略 */ }
+        } else if (link) {
+          link.href = r.openUrl;
+          link.hidden = false;
+        }
+        showQrMask('browser', '已打开大二维码窗口', '请用网易云 App 扫码并确认登录');
+        setLoginState('waiting', '已打开独立扫码窗口，请用网易云 App 扫码并确认登录…');
+        setBrowserText(opened ? '等待扫码窗口中确认…' : '浏览器拦截了弹窗，请点上方链接打开扫码窗口', 'waiting');
+        scheduleBrowserPoll();
         return;
       }
       showQrMask('browser', '请在浏览器窗口扫码', '已打开独立的网易云官方登录窗口');
@@ -535,14 +558,14 @@
       }
       if (r.state === 'closed') {
         state.browserOpen = false;
-        setBrowserText('登录窗口已关闭；可点「重新打开窗口」再试', 'error');
-        setLoginState('error', '登录窗口已关闭，请重新打开窗口扫码');
+        setBrowserText('扫码窗口已关闭；可点「重新打开窗口」再试', 'error');
+        setLoginState('error', '扫码窗口已关闭，请重新打开窗口扫码');
         return;
       }
       if (r.state === 'expired') {
         state.browserOpen = false;
-        setBrowserText((r.error || '登录窗口已超时') + '，可点「重新打开窗口」再试', 'error');
-        setLoginState('error', '浏览器窗口已超时，请重新打开窗口扫码');
+        setBrowserText((r.error || '扫码窗口已超时') + '，可点「重新打开窗口」再试', 'error');
+        setLoginState('error', '扫码窗口已超时，请重新打开窗口扫码');
         return;
       }
       if (r.state === 'error') {
@@ -739,6 +762,10 @@
     async function mount() {
       if (!enabled || !shell()) return;
       document.addEventListener('blog:musicchange', syncCurrent);
+      window.addEventListener('message', function (e) {
+        if (e.origin !== location.origin || !e.data || e.data.type !== 'frud:music-login') return;
+        if (e.data.state === 'reopen' && document.getElementById('qrBrowserReopen')) startBrowserFlow();
+      });
       const res = await api.loginStatus();
       state.loggedIn = !!res.loggedIn;
       state.profile = res.profile || null;
