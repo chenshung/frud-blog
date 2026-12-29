@@ -142,6 +142,15 @@ blockquote,.callout{margin:12px 0;padding:13px 17px;border-radius:4px 9px 9px 4p
 .mindmap-fig figcaption:before{content:"";width:9px;height:9px;border-radius:3px;background:var(--acc);transform:rotate(45deg)}
 .mindmap-scroll{overflow:auto;max-height:680px;border-radius:9px;background:#fcfcf8;-webkit-overflow-scrolling:touch}
 .mindmap-fig svg{display:block;width:100%;height:auto;min-width:var(--mw,620px);stroke:none}
+.bookview{padding-bottom:6px}
+.booktools{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 4px;margin-bottom:8px;background:var(--paper);border-bottom:1px solid var(--line)}
+.booktools small{color:var(--sub)}
+.bookpages{display:flex;flex-direction:column;align-items:center;gap:16px;background:#e9ebe4;border-radius:10px;padding:14px}
+.bookpage{margin:0;width:min(100%,880px)}
+.bookpage img{display:block;width:100%;height:auto;border-radius:4px;background:#fff;box-shadow:0 2px 10px rgba(20,30,25,.16)}
+.bookpage figcaption{margin-top:5px;text-align:center;font-size:12px;color:var(--sub)}
+[data-theme=dark] .bookpages{background:#1d1924}
+@media print{.booktools{display:none}}
 .mindmap-fig figcaption small{margin-left:auto;font-weight:400;font-size:12px;color:var(--sub)}
 mark.hl{color:inherit;padding:.1em 0;border-radius:3px;background:linear-gradient(transparent 52%,var(--hl-bg) 52%)}
 mark.hl-y{--hl-bg:#ffe37d}
@@ -723,7 +732,7 @@ function sectionNav(c){
 function lesson(){
   const c=C(),l=c.lesson||{},key=ckey(c),next=cs[cs.indexOf(c)+1],heads=[],body=markdown(l.body,heads);
   return `<div class="desk"><article class="sheet paper"><header>
-    <div class="between"><span class="kicker">${esc(c.subject)}　/　第 ${esc(c.num)} 章 · 精读全文</span><div class="tools"><span class="hl-hint" title="在正文中按住鼠标选中文字，即可弹出荧光笔选择颜色；再次选中并点「清除」可取消">${ico('pen')}选中文字可划荧光笔</span>${star(key)}${btn('sources','随章资料','','','book')}${btn('note','笔记',key,'ghost','pen')}</div></div>
+    <div class="between"><span class="kicker">${esc(c.subject)}　/　第 ${esc(c.num)} 章 · 精读全文</span><div class="tools"><span class="hl-hint" title="在正文中按住鼠标选中文字，即可弹出荧光笔选择颜色；再次选中并点「清除」可取消">${ico('pen')}选中文字可划荧光笔</span>${star(key)}${btn('bookview','原书排版','','','grid')}${btn('sources','随章资料','','','book')}${btn('note','笔记',key,'ghost','pen')}</div></div>
     <h1>${esc(c.title)}</h1>${l.title&&l.title!==c.title?`<p class="meta">${esc(l.title)}</p>`:''}
     <div class="flex" style="margin-top:10px">${(l.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>${sectionNav(c)}</header>
     <div class="prose">${body||empty('本章精读尚未载入，可先打开随章资料。')}</div>
@@ -752,7 +761,7 @@ function desk(){
   const c=C();
   return `<div class="subjects" aria-label="切换学科">${subjects.map((s,i)=>`<button data-act="subject" data-val="${i}" style="--tone:${tones[i%4][0]}" aria-pressed="${c.subject===s}"><i class="dot"></i>${esc(s)}<span class="meta">${cs.filter(x=>x.subject===s).length} 章</span></button>`).join('')}</div>
     <div class="layout">${chapterList()}<main style="min-width:0"><div class="modes">
-    ${btn('toc','目录','','mobile','list')}${[['read','精读全文','book'],['brief','速记总览','list'],['quiz','逐题练习','pen'],['sheet','整页练习','page']].map(([v,t,i])=>toggle('mode',t,v,P.mode===v,i)).join('')}
+    ${btn('toc','目录','','mobile','list')}${[['read','精读全文','book'],['brief','速记总览','list'],['quiz','逐题练习','pen'],['sheet','整页练习','page']].map(([v,t,i])=>toggle('mode',t,v,P.mode===v,i)).join('')}<button type="button" class="ghost" data-act="bookview" title="按原书扫描页连续阅读（与 PDF 排版一致，含表格、思维导图与提点）">${ico('grid')}原书排版</button>
     <span class="grow"></span>${btn('font','字号','','ghost wide')}</div>
     ${P.mode==='read'?lesson():P.mode==='brief'?briefView():P.mode==='quiz'?practice():sheet()}</main></div>`;
 }
@@ -1768,12 +1777,28 @@ function moveQ(q){
 function jumpQ(){
   const f=$('#qNo');if(f?.value&&f.reportValidity())moveQ(pool()[+f.value-1]);
 }
+function openBook(){
+  const c=C(), refs=c.refs||[];
+  const ref=refs.find(r=>/知识清单/.test(r.label||''))||refs[0];
+  if(!ref){say('本章暂未关联教材原页');return}
+  const d=doc.get(+ref.doc);
+  if(!d){say('未找到对应资料');return}
+  const imgs=[];
+  for(let p=+ref.start;p<=+ref.end;p++) imgs.push(`<figure class="bookpage"><img data-scan="${+ref.doc}-${p}" alt="第 ${p} 页"><figcaption>第 ${p} 页</figcaption></figure>`);
+  modal('原书排版 · '+d.name,`<div class="bookview"><div class="booktools"><span>原版扫描页 · 与 PDF 排版一致（含表格、思维导图与提点框）</span><small>共 ${imgs.length} 页 · 第 ${+ref.start}–${+ref.end} 页</small></div><div class="bookpages">${imgs.join('')}</div></div>`,true);
+  const box=$('#popup .bookpages');
+  box?.querySelectorAll('img[data-scan]').forEach(img=>{
+    const [id,p]=img.dataset.scan.split('-').map(Number);
+    loadScan(img,id,p,()=>{const fig=img.closest('.bookpage');if(fig)fig.classList.add('missing')});
+  });
+}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button[data-act]');
   if(!b||b.disabled)return;
   const {act:a,val:v}=b.dataset,root=b.closest('.reader'),r=readers.get(root),c=C();
   switch(a){
     
+    case 'bookview':openBook();break;
     case 'sectionPage':{const [id,p]=v.split(',').map(Number);openReader(id,p,1,doc.get(id).pages);break}
     case 'jumpSelf':$('#self-test')?.scrollIntoView();break;
     case 'theme':{
