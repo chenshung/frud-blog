@@ -1425,9 +1425,8 @@ async function handleApi(req, res, pathname, query) {
   return send(res, 404, { error: 'api not found', path: pathname });
 }
 
-// 跑马雷达数据仓库：赛事数据由采集端（原 Cloudflare 采集 Worker，境外节点）写入
-// data/marathon/*.json 后同步到本服务器。workers.dev 在中国大陆被 DNS 污染 + SNI 阻断，
-// 访客浏览器与服务端都直连不到，所以这里改为同源读取本地仓库，不再依赖外域接口。
+// 跑马雷达数据仓库：赛事数据存放于本地 data/marathon/*.json，由定时刷新脚本更新，
+// 这里同源读取，前端不再跨域请求任何外部接口。
 const MARATHON_STORE_DIR = path.join(ROOT, 'data', 'marathon');
 const MARATHON_FILES = { events: 'events.json', status: 'status.json' };
 

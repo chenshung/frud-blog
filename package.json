@@ -1,8 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "cloudflare:build": "node cloudflare/build.mjs",
-    "cloudflare:deploy": "pnpm cloudflare:build && pnpm dlx wrangler deploy --config cloudflare/wrangler.toml"
+    "start": "node server.js"
   },
   "dependencies": {
     "katex": "^0.16.47",

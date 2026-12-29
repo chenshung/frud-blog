@@ -5,11 +5,6 @@ data/music-session.json
 data/music-device.json
 data/track-log.jsonl
 
-# Generated Cloudflare output
-cloudflare/public/
-cloudflare/.wrangler/
-.wrangler/
-
 # Local secrets and logs
 .env
 .env.*
